@@ -1,0 +1,89 @@
+.menu{
+    height: 2.813rem;
+    width: 30rem;
+    background-color: #73C8BE;
+    text-align: center;
+}
+
+
+.menu-opciones{
+    text-decoration: none;
+    color: white;
+    font-size: 1.2em;
+    margin-right: 4%;
+    padding-top: 2%;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.payload{
+    background-color: #9ED9D2;
+    height: 55rem;
+    border-radius: 0px 0px 4% 4%;
+    margin-bottom: 3%;
+}
+
+.payload-bienvenida{
+    color: #FFFFFF;
+    padding-left: 21%;
+    padding-top: 5%;
+    width: 17em;
+}
+
+.payload-bienvenida_titulo{
+    font-size: 2em;
+}
+
+.seccion-productos_navegador{
+    background-color: #FFC281;
+    height: 4.813rem;
+    margin-bottom: 6%;
+    position: sticky;
+    z-index: 10;
+    top: 0;
+}
+
+.seccion-productos_botonFiltrar{
+    border-radius: 30px;
+    font-size: 1.4em;
+    width: 6.6em;
+    height: 1.8em;
+    cursor: pointer;
+    color: white;
+    background-color: transparent;
+    border: 2px solid white;
+    margin-top: 4%;
+    margin-left: 2%;
+    box-shadow: black 1px 1px 2px;
+}
+
+.contenedor-productos{
+    box-shadow: rgba(0, 0, 0, 0.423) 1px 1px 7px 1px;
+    text-align: center;
+    width: 14rem;
+    height: 20rem;
+    margin-left: 2.2%;
+    margin-bottom: 9%;
+    border-radius: 6% 6%;
+    display: inline-block;
+}
+
+.contenedor-productos_botonVerMas{
+    border-radius: 30px;
+    width: 9em;
+    height: 1.8em;
+    transition: 0.2s;
+    color: grey;
+    border: 1px solid rgba(0, 0, 0, 0.413);
+}
+
+.contenedor-productos_botonVerMas:hover{
+    background-color: #FFC281;
+    color: white;
+    border: none;
+}
+
+.footer{
+    background-color: #9ED9D2;
+    height: 8.375rem;
+}
