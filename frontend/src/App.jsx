@@ -1,15 +1,20 @@
 import React from 'react';
 import './App.css';
 
+
 import Producto from './componentes/Producto';
+import BotonFiltrar from './componentes/BotonFiltrar';
+import BiotoolsHeader from '../imagenes/BIOTOOLS-19.svg'
+import BiotoolsFooter from '../imagenes/BIOTOOLS-22.svg'
+
 
 function App() {
 
   return (
     <> 
       <header className='cabecera'>
-        {/* <img className='cabecera-imagen_logo'/>
-        <img className='cabecera-imagen_icono'/>
+        <img className='cabecera-imagen_logo' src={BiotoolsHeader}/>
+        {/* <img className='cabecera-imagen_icono'/>
         <img className='cabecera-imagen_icono'/> */}
 
         <nav className='menu'>
@@ -29,7 +34,7 @@ function App() {
 
         <div className='seccion-productos'>
           <nav className='seccion-productos_navegador'>
-            <button className='seccion-productos_botonFiltrar'>Filtrar</button>
+            <BotonFiltrar />
             {/* <img className='seccion-productos_iconos'/>
             <img className='seccion-productos_iconos'/> */}
           </nav>
@@ -48,8 +53,8 @@ function App() {
         </div>
 
         <footer className='footer'>
-          {/* <img className='footer-logo'/>
-          <div className='redes'></div> */}
+          <img className='cabecera-imagen_logo' src={BiotoolsFooter}/>
+          {/* <div className='redes'></div> */}
         </footer>
     </>
   )

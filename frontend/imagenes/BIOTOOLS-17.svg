@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820.41 834.56">
+  <defs>
+    <style>
+      .cls-1 {
+        letter-spacing: .07em;
+      }
+
+      .cls-2 {
+        stroke-width: 16.77px;
+      }
+
+      .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8, .cls-9, .cls-10 {
+        fill: none;
+        stroke: #73c8be;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .cls-11 {
+        letter-spacing: .07em;
+      }
+
+      .cls-12 {
+        font-family: Nunito-SemiBold, Nunito;
+        font-size: 74.97px;
+        font-weight: 600;
+      }
+
+      .cls-12, .cls-13 {
+        fill: #777;
+      }
+
+      .cls-3 {
+        stroke-width: 16.73px;
+      }
+
+      .cls-14 {
+        letter-spacing: .05em;
+      }
+
+      .cls-4 {
+        stroke-width: 16.74px;
+      }
+
+      .cls-15 {
+        fill: #fff;
+      }
+
+      .cls-5 {
+        stroke-width: 16.61px;
+      }
+
+      .cls-13 {
+        font-family: Nunito-Bold, Nunito;
+        font-size: 60.57px;
+        font-weight: 700;
+      }
+
+      .cls-6 {
+        stroke-width: 16.64px;
+      }
+
+      .cls-16 {
+        letter-spacing: .03em;
+      }
+
+      .cls-7 {
+        stroke-width: 16.84px;
+      }
+
+      .cls-17 {
+        letter-spacing: .07em;
+      }
+
+      .cls-18 {
+        letter-spacing: .07em;
+      }
+
+      .cls-19 {
+        fill: #73c8be;
+      }
+
+      .cls-20 {
+        letter-spacing: .06em;
+      }
+
+      .cls-8 {
+        stroke-width: 16.78px;
+      }
+
+      .cls-9 {
+        stroke-width: 16.51px;
+      }
+
+      .cls-10 {
+        stroke-width: 15.63px;
+      }
+    </style>
+  </defs>
+  <text class="cls-12" transform="translate(142.68 595.16)"><tspan class="cls-11" x="0" y="0">P</tspan><tspan class="cls-1" x="53.75" y="0">R</tspan><tspan class="cls-11" x="109.76" y="0">ODU</tspan><tspan class="cls-18" x="295.98" y="0">C</tspan><tspan class="cls-16" x="351.53" y="0">T</tspan><tspan class="cls-11" x="399.66" y="0">OS </tspan></text>
+  <text class="cls-13" transform="translate(142.48 669.56)"><tspan class="cls-17" x="0" y="0">TE</tspan><tspan class="cls-20" x="82.86" y="0">R</tspan><tspan class="cls-17" x="128.16" y="0">APÉUTI</tspan><tspan class="cls-14" x="375.52" y="0">C</tspan><tspan class="cls-17" x="419.86" y="0">OS</tspan></text>
+  <path class="cls-10" d="M302.79,160.67c.28,7.09.73,19.09,1.19,33.99.94,30.08,1.22,49.28,2.31,103.17.23,11.15.54,26.34.79,38.27"/>
+  <path class="cls-3" d="M152.26,140.02v190.12c12.6,3.8,50.74,13.56,83.67-5.1,12.83-7.27,18.66-15.34,20.08-17.37,13.35-19.2,11.28-44.47,2.57-61.88-7.21-14.43-20.29-25.71-31.07-29.01-4.81-1.47-6.72-1.1-29.03-.59-36.3.83-38.37,0-38.37,0,0,.08,44.37,6.92,72.18-11.91,3.67-2.48,17.78-12.03,19.12-27.22,1.05-11.9-6.28-21.08-8.44-23.8-14.82-18.58-50.79-22.99-90.7-13.24Z"/>
+  <path class="cls-15" d="M200.61,352.76h-13.08c.09-11.78.18-23.56.26-35.34,4.87-1.31,9.75-2.62,14.62-3.93-.6,13.09-1.2,26.18-1.8,39.27Z"/>
+  <g>
+    <path class="cls-6" d="M215.23,287.56c-20.66,124.15-16.36,190.82,12.9,200.01,13.24,4.16,31.6-3.46,55.07-22.85"/>
+    <path class="cls-7" d="M165.56,371.68c32.77-2.4,65.54-4.79,98.32-7.19"/>
+    <ellipse class="cls-4" cx="362.37" cy="434.43" rx="56.35" ry="47.18" transform="translate(-195.04 531.04) rotate(-60)"/>
+    <ellipse class="cls-8" cx="489.29" cy="434.45" rx="54.55" ry="48.86" transform="translate(-27.58 835.69) rotate(-79.42)"/>
+    <path class="cls-9" d="M564.51,288.11c1.69,7.97,3.99,20.35,5.46,35.65,2.35,24.47,1.45,44.94.25,70.43-.88,18.6.7,37.29-.63,55.86-.28,3.95-1.01,13.13,3.47,23.2,3.26,7.34,8.06,12.38,11.58,15.47"/>
+    <path class="cls-2" d="M671.51,389.69c-8.83-9.29-22.25-12.21-33.19-7.43-10.3,4.5-17.45,15.42-16.41,25.7.99,9.85,9.23,16.44,13.61,19.94.95.76,1.38,1.04,15.42,9.11,11.51,6.62,12.71,7.29,14.95,9.11,5.72,4.66,10.55,8.59,11.86,14.95,1.79,8.69-3.93,17.35-9.75,21.92-7.63,5.99-16.17,5.91-20.87,5.8-13.28-.31-22.78-7.25-26.59-10.41"/>
+  </g>
+  <circle class="cls-19" cx="522.46" cy="328.42" r="15.91"/>
+  <path class="cls-5" d="M492.7,224.82c.97,4.58,10.78,54.64-22.07,87.31-5.06,5.03-24.37,24.24-52.91,23.46-13.86-.38-24.59-5.33-30.58-8.71,0,0-13.24-7.77-22.85-22.74-23.77-37.05-16.61-139.65,36.53-163.49,18.3-8.21,36-4.36,38.45-3.8,23.87,5.51,40.77,26.55,47.87,44.13.58,1.45,1.01,2.65,1.29,3.45"/>
+</svg>
