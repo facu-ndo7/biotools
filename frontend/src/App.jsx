@@ -4,8 +4,8 @@ import './App.css';
 
 import Producto from './componentes/Producto';
 import BotonFiltrar from './componentes/BotonFiltrar';
-import BiotoolsHeader from '../imagenes/BIOTOOLS-19.svg'
-import BiotoolsFooter from '../imagenes/BIOTOOLS-22.svg'
+import BiotoolsHeader from './imagenes/BIOTOOLS-19.svg'
+import BiotoolsFooter from './imagenes/BIOTOOLS-22.svg'
 
 
 function App() {
