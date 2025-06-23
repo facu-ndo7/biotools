@@ -1,7 +1,7 @@
 import React from 'react';
 import './App.css';
 
-
+import Register from './componentes/LoginRegister';
 import Producto from './componentes/Producto';
 import BotonFiltrar from './componentes/BotonFiltrar';
 import BiotoolsHeader from './imagenes/BIOTOOLS-19.svg'
@@ -12,6 +12,8 @@ function App() {
 
   return (
     <> 
+      <Register />
+
       <header className='cabecera'>
         <img className='cabecera-imagen_logo' src={BiotoolsHeader}/>
         {/* <img className='cabecera-imagen_icono'/>

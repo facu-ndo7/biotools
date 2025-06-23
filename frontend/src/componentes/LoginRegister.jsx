@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 
-function LoginRegister () {
+function Register () {
 
     const usuario = useRef()
     const contrasena = useRef()
@@ -16,9 +16,9 @@ function LoginRegister () {
                                         headers:{"Content-Type": "application/json"},
                                         body: JSON.stringify({
                                         "usuario": usuario,
+                                        "contrasena": contrasena,
                                         "correo": correo,
-                                        "telefono": telefono,
-                                        "contrasena": contrasena
+                                        "telefono": telefono
                                         })
                                     })
             
@@ -27,28 +27,31 @@ function LoginRegister () {
             }
 
             const respuesta = await solicitud.json()
-            return respuesta
+
+            if (solicitud.ok && respuesta['token']) {
+                localStorage.setItem('token', respuesta['token']);
+            } else {
+                throw new Error("Error al obtener el token");
+            }
+
+
         }
         catch(error) {
             console.log(error.stack)
+            console.log('Error en el registro: ' + error.message)
         }
     }
 
     return(
         <>
-        <h2>Loggearte:</h2>
-        <input type="text" ref={usuario} placeholder="Usuario"/>
-        <input type="password" ref={contrasena} placeholder="Contraseña"/>
-        <button>Iniciar Sesion</button>
-
         <h2>Registrarte:</h2>
         <input type="text" ref={usuario} placeholder="Usuario"/>
         <input type="email" ref={correo} placeholder="Correo electronico"/>
         <input type="number" ref={numero} placeholder="Telefono"/>
         <input type="password" ref={contrasena} placeholder="Contraseña"/>
-        <button onClick={() => registrarUsuario(usuario, correo, numero, contrasena)}>Entrar</button>
+        <button onClick={() => registrarUsuario(usuario.current.value, correo.current.value, numero.current.value, contrasena.current.value)}>Entrar</button>
         </>
     )
 }
 
-export default LoginRegister;
+export default Register;
