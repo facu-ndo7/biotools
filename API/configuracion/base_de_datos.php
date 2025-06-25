@@ -1,4 +1,5 @@
 <?php
+require __DIR__ . '/headers.php';
 $servidor = 'localhost';
 $usuario = 'facu';
 $contrasena = 'kakakakakakaka';
@@ -9,6 +10,4 @@ $conexion = mysqli_connect($servidor, $usuario, $contrasena, $baseDatos);
 if (!$conexion) {
     die("Error de conexión: " . mysqli_connect_error());
 }
-
-echo 'Conexion exitosa';
 ?>

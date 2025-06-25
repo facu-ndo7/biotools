@@ -1,15 +1,12 @@
 import React, { useRef } from "react";
 
-function Register () {
+//solucionar
 
-    const usuario = useRef()
-    const contrasena = useRef()
-    const correo = useRef()
-    const numero = useRef()
+function Register () {
 
     class ErrorRegistrar extends Error {}
 
-    async function registrarUsuario ({usuario, correo, telefono, contrasena}) {
+    async function registrarUsuario (usuario, correo, telefono, contrasena) {
         try{
             const solicitud = await fetch('http://localhost:8080/API/index.php/registrar', {
                                         method: "POST",
@@ -21,26 +18,25 @@ function Register () {
                                         "telefono": telefono
                                         })
                                     })
-            
+
             if (!solicitud.ok) {
-                throw new ErrorRegistrar('No se ha podido registrar al usuario')
-            }
+                throw new ErrorRegistrar('No se han enviado las credenciales')
 
-            const respuesta = await solicitud.json()
-
-            if (solicitud.ok && respuesta['token']) {
-                localStorage.setItem('token', respuesta['token']);
             } else {
-                throw new Error("Error al obtener el token");
+                const respuesta = await solicitud.json()
+                console.log('Este es tu token: ' + respuesta['token'])
             }
-
-
         }
         catch(error) {
-            console.log(error.stack)
-            console.log('Error en el registro: ' + error.message)
+            console.error(error.message)
+            console.error(error.name)
         }
     }
+
+    const usuario = useRef()
+    const contrasena = useRef()
+    const correo = useRef()
+    const numero = useRef()
 
     return(
         <>

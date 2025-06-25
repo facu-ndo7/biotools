@@ -1,0 +1,41 @@
+import React, { useEffect } from "react";
+import { Routes, Route, useLocation } from 'react-router-dom';
+
+import Inicio from "./Inicio";
+import Productos from "./Productos";
+import Pedidos from "./Pedidos";
+import Clientes from "./Clientes";
+import Reclamos from "./Reclamos";
+
+function Administrador () {
+    const ubicacionActual = useLocation();
+
+    //arreglar colores
+    useEffect(() => {
+        switch (ubicacionActual.pathname) {
+            case '/pedidos':
+                document.body.style.background = '#FFC281';
+                break;
+            case '/clientes':
+                document.body.style.background = 'linear-gradient(90deg,rgba(209, 193, 220, 1) 29%, rgba(163, 179, 204, 1) 80%, rgba(146, 174, 198, 1) 100%, rgba(164, 198, 169, 1) 93%, rgba(115, 200, 190, 1) 100%);';
+                break;
+            case '/reclamos':
+                document.body.style.background = 'pink';
+                break;
+            default:
+                document.body.style.background= 'linear-gradient(90deg,rgba(115, 200, 190, 1) 100%, rgba(164, 198, 169, 1) 65%, rgba(255, 194, 129, 1) 0%)';
+        }
+    }, [ubicacionActual.pathname]);
+
+    return (
+        <Routes>
+            <Route path='/' element={<Inicio />} />
+            <Route path='/productos' element={<Productos />} />
+            <Route path='/pedidos' element={<Pedidos />} />
+            <Route path='/clientes' element={<Clientes />} />
+            <Route path='/reclamos' element={<Reclamos />} />
+        </Routes>
+    );
+}
+
+export default Administrador;
