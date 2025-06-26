@@ -11,19 +11,19 @@ function Inicio () {
 
     return(
         <>
-            <div>
-                <h1>¡Hola!</h1>
-                <h1>Administrador</h1>
+
+            <div className="contenedor-saludos">
+                <h1 className="contenedor-saludos_saludo">¡Hola!</h1>
+                <h1 className="contenedor-saludos_saludo" id="saludoAdministrador">ADMINISTRADOR</h1>
             </div>
 
-            <div>
-                <button onClick={() => navegarA('productos')}>Productos</button>
-                <button onClick={() => navegarA('pedidos')}>Pedidos</button>
-                <button onClick={() => navegarA('clientes')}>Clientes</button>
-                <button onClick={() => navegarA('reclamos')}>Reclamos y consultas</button>
+            <div className="contenedor-opciones">
+                <button className="contenedor-opciones_opcion" onClick={() => navegarA('productos')}>PRODUCTOS</button>
+                <button className="contenedor-opciones_opcion" onClick={() => navegarA('pedidos')}>PEDIDOS</button>
+                <button className="contenedor-opciones_opcion" onClick={() => navegarA('clientes')}>CLIENTES</button>
+                <button className="contenedor-opciones_opcion" onClick={() => navegarA('reclamos')}>RECLAMOS Y CONSULTAS</button>
+                <button className="contenedor-opciones_opcion" id="botonSalir">Salir</button>
             </div>
-
-            <button>Salir</button>
         </>
     )
 }

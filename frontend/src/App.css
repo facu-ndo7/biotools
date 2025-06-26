@@ -19,7 +19,6 @@
     padding-top: 2%;
     cursor: pointer;
     display: inline-block;
-    font-family: "Nunito";
 }
 
 .payload{
@@ -114,4 +113,52 @@
 .footer{
     background-color: #9ED9D2;
     height: 8.375rem;
+}
+
+/* SECCION ADMINISTRADOR */
+
+.logo-administrador{
+    width: 8.2rem;
+    margin-bottom: 5%;
+    margin-top: 3%;
+}
+
+.contenedor-saludos{
+    text-align: center;
+}
+
+.contenedor-saludos_saludo{
+    color: white;
+}
+
+#saludoAdministrador{
+    color: #73C8BE;
+    background-color: white;
+    width: 9em;
+    border-radius: 20px 20px 20px 20px;
+    margin: auto;
+}
+
+.contenedor-opciones{
+    text-align: center;
+    margin: auto;
+    width: 51.2%;
+    margin-top: 20%;
+}
+
+.contenedor-opciones_opcion{
+    color: white;
+    background-color: #73C8BE;
+    border-radius: 20px 20px 20px 20px;
+    width: 10em;
+    display: block;
+    border: solid #26a599 1px;
+    font-size: 1.6em;
+    margin-bottom: 6%;
+    cursor: pointer;
+}
+
+#botonSalir{
+    margin-top: 45%;
+    background-color: #FFC281;
 }

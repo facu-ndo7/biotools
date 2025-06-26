@@ -7,6 +7,8 @@ import Pedidos from "./Pedidos";
 import Clientes from "./Clientes";
 import Reclamos from "./Reclamos";
 
+import logo from '../../imagenes/BIOTOOLS-22.svg'
+
 function Administrador () {
     const ubicacionActual = useLocation();
 
@@ -28,6 +30,12 @@ function Administrador () {
     }, [ubicacionActual.pathname]);
 
     return (
+        <>
+        <header>
+            <img className="logo-administrador" src={logo}/>
+        </header>
+
+
         <Routes>
             <Route path='/' element={<Inicio />} />
             <Route path='/productos' element={<Productos />} />
@@ -35,6 +43,7 @@ function Administrador () {
             <Route path='/clientes' element={<Clientes />} />
             <Route path='/reclamos' element={<Reclamos />} />
         </Routes>
+        </>
     );
 }
 
