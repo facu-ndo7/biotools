@@ -117,7 +117,19 @@
 
 /* SECCION ADMINISTRADOR */
 
-.logo-administrador{
+.cabecera-administrador{
+    display: flex;
+}
+
+#cabecera-administrador_icono{
+    width: 3rem;
+    height: 3rem;
+    margin-top: 3.5%;
+    margin-left: 58%;
+    cursor: pointer;
+}
+
+.cabecera-administrador_logo{
     width: 8.2rem;
     margin-bottom: 5%;
     margin-top: 3%;
@@ -161,4 +173,17 @@
 #botonSalir{
     margin-top: 45%;
     background-color: #FFC281;
+}
+
+.productos{
+    text-align: center;
+    color: #73C8BE;
+    background-color: white;
+    width: 8em;
+    border-radius: 20px 20px 20px 20px;
+    margin-left: 6%;
+}
+
+.iconoagregar{
+    background-color: rgb(255, 255, 255);
 }

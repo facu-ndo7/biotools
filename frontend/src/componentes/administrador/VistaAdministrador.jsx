@@ -8,6 +8,7 @@ import Clientes from "./Clientes";
 import Reclamos from "./Reclamos";
 
 import logo from '../../imagenes/BIOTOOLS-22.svg'
+import menu from '../../iconos/icono_menu.png'
 
 function Administrador () {
     const ubicacionActual = useLocation();
@@ -31,8 +32,9 @@ function Administrador () {
 
     return (
         <>
-        <header>
-            <img className="logo-administrador" src={logo}/>
+        <header className="cabecera-administrador">
+            <img className="cabecera-administrador_logo" src={logo}/>
+            <img id="cabecera-administrador_icono" src={menu} />
         </header>
 
 
