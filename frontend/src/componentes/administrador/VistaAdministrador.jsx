@@ -6,6 +6,7 @@ import Productos from "./Productos";
 import Pedidos from "./Pedidos";
 import Clientes from "./Clientes";
 import Reclamos from "./Reclamos";
+import AgregarProducto from "./AgregarProducto";
 
 import logo from '../../imagenes/BIOTOOLS-22.svg'
 import menu from '../../iconos/icono_menu.png'
@@ -44,6 +45,7 @@ function Administrador () {
             <Route path='/pedidos' element={<Pedidos />} />
             <Route path='/clientes' element={<Clientes />} />
             <Route path='/reclamos' element={<Reclamos />} />
+            <Route path='/agregar-productos' element={<AgregarProducto />} />
         </Routes>
         </>
     );

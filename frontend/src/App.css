@@ -181,9 +181,62 @@
     background-color: white;
     width: 8em;
     border-radius: 20px 20px 20px 20px;
+    margin-top: 5%;
     margin-left: 6%;
 }
 
-.iconoagregar{
-    background-color: rgb(255, 255, 255);
+.boton_agregar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background-color: #3498db;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  margin-left: 45%;
+  margin-top: 13%;
+}
+
+.nuevo-producto{
+    text-align: center;
+    color: #73C8BE;
+    background-color: white;
+    width: 8em;
+    border-radius: 20px 20px 20px 20px;
+    margin-left: 6%;
+}
+
+.area-imagen{
+    border: solid black 2px;
+    width: 90vw;
+    height: 36vh;
+    margin: auto;
+    margin-top: 2%;
+    border-radius: 12% 12% 12% 12%;
+    cursor: pointer;
+}
+
+.input-subir{
+    display: none;
+}
+
+.imagen-cargada{
+    width: 100%;
+    height: 100%;
+    border-radius: 12% 12% 12% 12%;
+    object-fit: cover;
+}
+
+.boton_imagen{
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: none;
+    background-color: #3498db;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    margin-left: 39%;
+    margin-top: 28%;
 }

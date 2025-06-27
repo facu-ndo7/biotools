@@ -1,13 +1,14 @@
 import React from "react";
+import { useNavigate } from 'react-router-dom'
 
-import agregar from '../../iconos/icono_agregar.png'
 
 function Productos () {
+    const navegar = useNavigate()
+
     return(
         <>
             <h1 className="productos">PRODUCTOS</h1>
-
-            <img className="iconoagregar" src={agregar}/>
+            <button onClick={() => navegar('/agregar-productos')} class="boton_agregar">+</button>
         </>
     )
 }
