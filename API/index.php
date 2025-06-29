@@ -5,5 +5,7 @@ $solicitud = $_SERVER['REQUEST_URI'];
 
 if (strpos($solicitud, '/registrar') !== false){
     require 'controladores/usuarios/registrar.php';
-};
+} else if (strpos($solicitud, '/agregar') !== false) {
+    require 'controladores/productos/agregar.php';
+}
 ?>

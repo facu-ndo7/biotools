@@ -8,7 +8,7 @@ function Productos () {
     return(
         <>
             <h1 className="productos">PRODUCTOS</h1>
-            <button onClick={() => navegar('/agregar-productos')} class="boton_agregar">+</button>
+            <button onClick={() => navegar('/agregar-productos')} className="boton_agregar">+</button>
         </>
     )
 }
