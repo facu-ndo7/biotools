@@ -300,10 +300,14 @@
     margin: 5% auto; /* centra horizontalmente */
   }
 
-  .boton_agregar,
-  .boton_imagen {
+  .boton_agregar{
     margin-left: calc(48% - 30px); /* centra el botón redondo horizontalmente */
-    margin-top: 3em;
+    margin-top: 2em;
+  }
+
+  .boton_imagen {
+    margin-left: calc((98vw / 2) - (90px / 2));
+    margin-top: 20%;
   }
 
   .area-imagen {
