@@ -259,3 +259,65 @@
     border: none;
     resize: none;
 }
+
+
+@media (max-width: 768px) {
+
+  .cabecera-administrador {
+    flex-direction: column; /* apila logo e icono */
+    align-items: center;    /* centra contenido */
+    width: 100vw;
+  }
+
+  #cabecera-administrador_icono {
+    margin-left: 0;
+    margin-top: 1rem;
+  }
+
+  .cabecera-administrador_logo {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    width: 6rem; /* logo más pequeño en móviles */
+  }
+
+  .contenedor-opciones {
+    width: 90%;          /* más ancho en pantallas chicas */
+    margin-top: 10%;
+  }
+
+  .contenedor-opciones_opcion {
+    width: 100%;         /* botones ocupan todo el ancho disponible */
+    font-size: 1.4em;    /* fuente un poco más pequeña para pantallas reducidas */
+  }
+
+  #botonSalir {
+    margin-top: 20%;
+  }
+
+  .productos,
+  .nuevo-producto {
+    width: 90%;
+    margin: 5% auto; /* centra horizontalmente */
+  }
+
+  .boton_agregar,
+  .boton_imagen {
+    margin-left: calc(50% - 30px); /* centra el botón redondo horizontalmente */
+    margin-top: 2rem;
+  }
+
+  .area-imagen {
+    width: 95vw;    /* casi todo el ancho disponible */
+    height: auto;   /* altura automática para adaptarse a contenido */
+    margin-top: 1rem;
+  }
+
+  .contenedor-descripciones {
+    width: 95vw;
+    height: auto;   /* altura automática */
+  }
+
+  .contenedor-descripciones_input {
+    font-size: 1.2em; /* reducí tamaño de fuente */
+  }
+}
