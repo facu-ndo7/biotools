@@ -1,3 +1,5 @@
+/* SECCION USUARIO */
+
 .cabecera-imagen_logo{
     width: 10em;
     padding-left: 4%;
@@ -119,6 +121,7 @@
 
 .cabecera-administrador{
     display: flex;
+    width: 89vw;
 }
 
 #cabecera-administrador_icono{
