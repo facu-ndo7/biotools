@@ -1,6 +1,9 @@
 import {React, useRef, useState} from "react";
+import { useNavigate } from 'react-router-dom';
 
 function AgregarProducto () {
+
+    const navegarA = useNavigate();
 
     const nombre = useRef()
     const descripcion = useRef()
@@ -18,7 +21,6 @@ function AgregarProducto () {
 
             lector.onload = (evento) => {
                 setImagen(evento.target.result)
-                console.log(evento.target.result)
             }
 
             lector.readAsDataURL(archivo);
@@ -42,6 +44,8 @@ function AgregarProducto () {
                 console.error("No se ha añadido el producto")
             } else {
                 console.log("Producto añadido con éxito")
+
+                navegarA('/productos');
             }
         })
         .catch(error => {

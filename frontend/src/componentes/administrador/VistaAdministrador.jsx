@@ -27,7 +27,7 @@ function Administrador () {
                 document.body.style.background = 'pink';
                 break;
             default:
-                document.body.style.background= 'linear-gradient(90deg,rgba(115, 200, 190, 1) 100%, rgba(164, 198, 169, 1) 65%, rgba(255, 194, 129, 1) 0%)';
+                document.body.style.background = 'linear-gradient(90deg,rgba(115, 200, 190, 1) 100%, rgba(164, 198, 169, 1) 65%, rgba(255, 194, 129, 1) 0%)';
         }
     }, [ubicacionActual.pathname]);
 
