@@ -216,7 +216,7 @@
     height: 36vh;
     margin: auto;
     margin-top: 2%;
-    border-radius: 12% 12% 12% 12%;
+    border-radius: 12px 12px 12px 12px;
     cursor: pointer;
 }
 
@@ -227,7 +227,7 @@
 .imagen-cargada{
     width: 100%;
     height: 100%;
-    border-radius: 12% 12% 12% 12%;
+    border-radius: 12px 12px 12px 12px;
     object-fit: cover;
 }
 
@@ -264,8 +264,6 @@
 @media (max-width: 768px) {
 
   .cabecera-administrador {
-    flex-direction: column; /* apila logo e icono */
-    align-items: center;    /* centra contenido */
     width: 100vw;
   }
 
@@ -286,8 +284,10 @@
   }
 
   .contenedor-opciones_opcion {
-    width: 100%;         /* botones ocupan todo el ancho disponible */
+    width: 75%;         /* botones ocupan todo el ancho disponible */
     font-size: 1.4em;    /* fuente un poco más pequeña para pantallas reducidas */
+    margin: auto;
+    margin-bottom: 5%;
   }
 
   #botonSalir {
@@ -302,13 +302,13 @@
 
   .boton_agregar,
   .boton_imagen {
-    margin-left: calc(50% - 30px); /* centra el botón redondo horizontalmente */
-    margin-top: 2rem;
+    margin-left: calc(48% - 30px); /* centra el botón redondo horizontalmente */
+    margin-top: 3em;
   }
 
   .area-imagen {
     width: 95vw;    /* casi todo el ancho disponible */
-    height: auto;   /* altura automática para adaptarse a contenido */
+    height: 30vh;   /* altura automática para adaptarse a contenido */
     margin-top: 1rem;
   }
 
