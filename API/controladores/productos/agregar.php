@@ -34,7 +34,6 @@ if (preg_match('/^data:image\/(\w+);base64,/', $data['productoFoto'], $tipo)) { 
 
     if (file_put_contents($rutaArchivo, $dataURL_binario) !== false) {
         require 'configuracion/base_de_datos.php';
-        echo ' facu sos un genio total';
 
         $rutaRelativa = 'imagenes/' . $nombreArchivo;
 

@@ -169,7 +169,7 @@
   border-radius: 20px;
   width: 75%;
   display: block;
-  border: solid #26a599 1px;
+  border: none;
   font-size: 1.4em;
   margin: auto;
   margin-bottom: 5%;
@@ -254,7 +254,9 @@
   border-radius: 20px;
   border: none;
   resize: none;
+  outline: none;
 }
+
 
 .contenedor-descripciones_boton{
   margin: auto;
@@ -269,4 +271,19 @@
   background-color: #3498db;
   color: white;
   cursor: pointer;
+}
+
+.contenedor-producto{
+  border: solid black 2px;
+  width: 45vw;
+  height: 30vh;
+  display: inline-block;
+  margin-left: 3%;
+  background-color: white;
+  margin-bottom: 3%;
+}
+
+.contenedor-producto_imagen{
+  width: 45vw;
+  height: 30vh;
 }

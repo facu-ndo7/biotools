@@ -19,15 +19,33 @@ function Administrador () {
         switch (ubicacionActual.pathname) {
             case '/pedidos':
                 document.body.style.background = '#FFC281';
+                document.body.style.backgroundSize = 'cover';
+                document.body.style.backgroundRepeat = 'no-repeat';
+                document.body.style.backgroundAttachment = 'fixed';
                 break;
             case '/clientes':
                 document.body.style.background = 'linear-gradient(90deg,rgba(209, 193, 220, 1) 29%, rgba(163, 179, 204, 1) 80%, rgba(146, 174, 198, 1) 100%, rgba(164, 198, 169, 1) 93%, rgba(115, 200, 190, 1) 100%);';
+                document.body.style.backgroundSize = 'cover';
+                document.body.style.backgroundRepeat = 'no-repeat';
+                document.body.style.backgroundAttachment = 'fixed';
                 break;
             case '/reclamos':
                 document.body.style.background = 'pink';
+                document.body.style.backgroundSize = 'cover';
+                document.body.style.backgroundRepeat = 'no-repeat';
+                document.body.style.backgroundAttachment = 'fixed';
+                break;
+            case '/agregar-productos':
+                document.body.style.background = 'linear-gradient(#FFFFFF,rgb(130, 223, 212))';
+                document.body.style.backgroundSize = 'cover';
+                document.body.style.backgroundRepeat = 'no-repeat';
+                document.body.style.backgroundAttachment = 'fixed';
                 break;
             default:
-                document.body.style.background = 'linear-gradient(90deg,rgba(115, 200, 190, 1) 100%, rgba(164, 198, 169, 1) 65%, rgba(255, 194, 129, 1) 0%)';
+                document.body.style.background = 'linear-gradient( #73C8BE, #FFFFFF)';
+                document.body.style.backgroundSize = 'cover';
+                document.body.style.backgroundRepeat = 'no-repeat';
+                document.body.style.backgroundAttachment = 'fixed';
         }
     }, [ubicacionActual.pathname]);
 
