@@ -8,8 +8,8 @@ function App() {
 
   return (
     <> 
-      {/* <Usuario /> */}
-      <Administrador />
+      <Usuario />
+      {/* <Administrador /> */}
     </>
   )
 }

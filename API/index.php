@@ -9,5 +9,7 @@ if (strpos($solicitud, '/registrar') !== false) {
     require 'controladores/productos/agregar.php';
 } else if (strpos($solicitud, '/solicitar') !== false) {
     require 'controladores/productos/solicitar.php';
+} else if (strpos($solicitud, '/pedidos') !== false) {
+    require 'controladores/usuarios/pedidos.php';
 }
 ?>

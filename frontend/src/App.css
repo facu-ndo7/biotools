@@ -1,47 +1,69 @@
 /* SECCION USUARIO */
 
+.cabecera {
+  background-color: white;
+  box-shadow: 0px 1px 10px black ;
+  display: flex;
+}
+
 .cabecera-imagen_logo {
   width: 10em;
   padding-left: 4%;
+  margin-right: 10em;
+}
+
+.cabecera-imagen_icono{
+  width: 3.2em;
+  height: 3.2em;
+  margin-left: 2%;
+  margin-top: 2%;
 }
 
 .menu {
-  height: 2.813rem;
-  width: 90%; /* mobile: ancho adaptativo */
-  max-width: 30rem; /* limita el tamaño en pantallas grandes */
-  background-color: #73C8BE;
-  text-align: center;
+  height: 3rem;
+  width: 95%;
   margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem; 
 }
 
 .menu-opciones {
+  margin-top: 7%;
   text-decoration: none;
   color: white;
-  font-size: 1.2em;
-  margin-right: 5%;
-  padding-top: 2%;
+  font-size: 1em;
   cursor: pointer;
-  display: inline-block;
 }
 
-.payload {
-  background-color: #9ED9D2;
-  min-height: 55rem; /* usa min-height para adaptarse mejor */
-  border-radius: 0 0 4% 4%;
-  margin-bottom: 3%;
-}
 
 .payload-bienvenida {
+  min-height: 50rem;
   color: #FFFFFF;
-  padding-left: 5%; /* en móviles mejor menos padding */
-  padding-top: 5%;
-  width: 90%;
+  text-align: center;
   font-family: "Nunito";
   margin: auto;
+  padding: 5% 2%;
+  margin-top: 6%;
+}
+
+.payload-bienvenida_contenedor{
+  width: 95%;
+  padding: 0px;
+  text-align: center;
+  margin: auto;
+  margin-bottom: 10%;
 }
 
 .payload-bienvenida_titulo {
-  font-size: 1.8em;
+  font-size: 2.8em;
+  margin: 0px;
+}
+
+.payload-bienvenida_descripcion {
+  font-size: 1.3em;
+  text-align: center;
 }
 
 .seccion-productos_navegador {
@@ -116,7 +138,7 @@
 }
 
 .footer {
-  background-color: #9ED9D2;
+  background: linear-gradient(#FFFFFF, #73C8BE);
   height: 8.375rem;
 }
 
