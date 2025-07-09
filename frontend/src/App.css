@@ -9,14 +9,14 @@
 .cabecera-imagen_logo {
   width: 10em;
   padding-left: 4%;
-  margin-right: 10em;
+  margin-right: 5em;
 }
 
 .cabecera-imagen_icono{
-  width: 3.2em;
-  height: 3.2em;
+  width: 2.6em;
+  height: 2.6em;
   margin-left: 2%;
-  margin-top: 2%;
+  margin-top: 3%;
 }
 
 .menu {
