@@ -1,12 +1,12 @@
 import React, { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 
-import Producto from "../Producto";
-import BotonFiltrar from './BotonFiltrar'
 import BiotoolsHeader from '../../imagenes/BIOTOOLS-19.svg'
 import LogoUsuario from '../../iconos/usuario.png'
 import LogoCarrito from '../../iconos/carrito.png'
 import BiotoolsFooter from '../../imagenes/BIOTOOLS-22.svg'
+
+import Buscador from "./Buscador";
 
 
 /**
@@ -59,7 +59,7 @@ function Usuario () {
           </div>
             
           <div className='seccion-productos'>
-             
+            <Buscador />
           </div>
             
           <footer className='footer'>

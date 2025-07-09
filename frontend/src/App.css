@@ -66,80 +66,53 @@
   text-align: center;
 }
 
-.seccion-productos_navegador {
-  background-color: #FFC281;
-  height: 4.813rem;
-  margin-bottom: 6%;
-  position: sticky;
-  z-index: 10;
-  top: 0;
+.contenedor-buscador {
+  border-radius: 32px 32px 32px 32px;
+  width: 23rem;
+  height: 3em;
+  margin: auto;
+  background-color: #FFFFFF;
+  box-shadow: 0px 0px 4px black ;
+  text-align: center;
+  display: flex;
 }
 
-.seccion-productos_botonFiltrar {
-  border-radius: 30px;
+.contenedor-buscador_boton {
+  background-color: #FFC281;
+  border: none;
+  color: #FFFFFF;
+  border-radius: 32px 32px 32px 32px;
+  font-size: 1.3em;
+  width: 6em;
+  height: 1.5em;
+  margin-left: 3%;
+  margin-top: 2%;
+  cursor: pointer;
+}
+
+.contenedor-buscador_busqueda {
+  border: none;
+  outline: none;
+  width: 8.3em;
+  height: 1.5em;
   font-size: 1.2em;
-  width: 50%;
+  margin-left: 2%;
+  margin-right: 2%;
+  margin-top: 2%;
+}
+
+.contenedor-buscador_lupa {
+  margin-top: 1%;
+  width: 2.5em;
   height: 2.5em;
   cursor: pointer;
-  color: white;
-  background-color: transparent;
-  border: 2px solid white;
-  margin: 4% auto;
-  display: block;
-  box-shadow: black 1px 1px 2px;
 }
 
-.contenedor-filtros {
-  background-color: white;
-  box-shadow: black 1px 1px 5px 1px;
-  margin: 2% auto;
-  border-radius: 12%;
-  width: 80%;
-  max-width: 12.5rem;
-  height: auto;
-  padding: 1em;
-}
-
-.contenedor-filtros_opciones {
-  padding-top: 1em;
-  padding-left: 0.5em;
-}
-
-.contenedor-filtros_opcion {
-  display: block;
-  margin-bottom: 4%;
-}
-
-.contenedor-productos {
-  box-shadow: rgba(0, 0, 0, 0.423) 1px 1px 7px 1px;
-  text-align: center;
-  width: 80%;
-  max-width: 14rem;
-  height: 20rem;
-  margin: 5% auto;
-  border-radius: 6%;
-  display: inline-block;
-}
-
-.contenedor-productos_botonVerMas {
-  border-radius: 30px;
-  width: 70%;
-  height: 1.8em;
-  transition: 0.2s;
-  color: grey;
-  border: 1px solid rgba(0, 0, 0, 0.413);
-  margin-top: 1em;
-}
-
-.contenedor-productos_botonVerMas:hover {
-  background-color: #FFC281;
-  color: white;
-  border: none;
-}
 
 .footer {
   background: linear-gradient(#FFFFFF, #73C8BE);
   height: 8.375rem;
+  margin-top: 10%;
 }
 
 /* SECCION ADMINISTRADOR */
