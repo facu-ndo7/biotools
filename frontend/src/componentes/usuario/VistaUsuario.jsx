@@ -1,5 +1,7 @@
 import React, { useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import { useState } from "react";
+
 
 import BiotoolsHeader from '../../imagenes/BIOTOOLS-19.svg'
 import LogoUsuario from '../../iconos/usuario.png'
@@ -7,6 +9,9 @@ import LogoCarrito from '../../iconos/carrito.png'
 import BiotoolsFooter from '../../imagenes/BIOTOOLS-22.svg'
 
 import Buscador from "./Buscador";
+import { solicitarProductos } from "../../servicios/solicitarProducto.jsx";
+import Producto from "../Producto.jsx";
+
 
 
 /**
@@ -30,10 +35,20 @@ function configurarBackground(pathname) {
 
 function Usuario () {
   const location = useLocation();
+  const navegar = useNavigate();
+  const [productos, setProductos] = useState([]);
   
   useEffect(() => {
     configurarBackground(location.pathname);
   }, [location.pathname]);
+  
+  useEffect(() => {
+    async function cargarProductos() {
+      const data = await solicitarProductos();
+        if (data) setProductos(data);
+      }
+      cargarProductos();
+    }, []);
 
     return(
         <>
@@ -60,11 +75,23 @@ function Usuario () {
             
           <div className='seccion-productos'>
             <Buscador />
+
+            {productos.length > 0 ? (
+              productos.map((producto) => (
+                <Producto
+                  key={producto.id}
+                  imagen={`http://localhost:8080/API/controladores/productos/${producto.imagen}`}
+                  nombre={`${producto.producto}`}
+                  precio={`${producto.precio}`}
+                />
+              ))
+            ) : (
+              <p>No se encontraron productos XD</p>
+            )}
           </div>
             
           <footer className='footer'>
             <img className='cabecera-imagen_logo' src={BiotoolsFooter}/>
-            {/* <div className='redes'></div> */}
           </footer>
         </>
     )
