@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import { useState } from "react";
 
 
@@ -23,6 +23,7 @@ function configurarBackground(pathname) {
   switch (pathname) {
     case "/ver-mas":
     background = 'white';
+    break;
     default:
     background = "linear-gradient(#73C8BE, #FFFFFF)";
   }
@@ -35,7 +36,6 @@ function configurarBackground(pathname) {
 
 function Usuario () {
   const location = useLocation();
-  const navegar = useNavigate();
   const [productos, setProductos] = useState([]);
   
   useEffect(() => {
