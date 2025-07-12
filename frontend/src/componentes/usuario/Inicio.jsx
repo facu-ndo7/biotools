@@ -9,6 +9,7 @@ import BiotoolsFooter from '../../imagenes/BIOTOOLS-22.svg'
 import Buscador from "./Buscador";
 import { solicitarProductos } from "../../servicios/solicitarProducto.jsx";
 import Producto from "../Producto.jsx";
+import Carga from "../Carga.jsx";
 
 function Inicio () {
     const [productos, setProductos] = useState([]);
@@ -58,7 +59,7 @@ function Inicio () {
                 />
               ))
             ) : (
-              <p>No se encontraron productos XD</p>
+              <Carga />
             )}
           </div>
             

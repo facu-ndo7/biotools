@@ -1,0 +1,39 @@
+/* Fondo oscuro semi-transparente */
+.loader-overlay {
+    margin: auto;
+    margin-top: 8%;
+  width: 69vw;
+  height: 34vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Ruedita giratoria */
+.loader-spinner {
+  width: 60px;
+  height: 60px;
+  border: 8px solid #ffffff;
+  border-top: 8px solid #FFC281;
+  border-radius: 50%;
+  animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Texto debajo */
+.loader-text {
+  color: white;
+  font-size: 1.5rem;
+  margin-top: 1rem;
+  font-family: 'Nunito', sans-serif;
+}
