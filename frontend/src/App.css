@@ -1,5 +1,6 @@
 /* SECCION USUARIO */
-
+ 
+ /* inicio */
 .cabecera {
   background-color: white;
   box-shadow: 0px 1px 10px black ;
@@ -150,11 +151,97 @@
   cursor: pointer;
 }
 
+
+/* ver más */
+
+.cabecera-verMas {
+  box-shadow: 0px 1px 10px black ;
+  margin-bottom: 1%;
+}
+
+.cabecera-verMas_menu {
+  width: 2rem;
+  margin-left: 3%;
+}
+
+.cabecera-verMas_logo {
+  width: 9rem;
+  margin-left: 19%;
+  margin-right: 9%;
+}
+
+.cabecera-verMas_opcion {
+  width: 2rem;
+  margin-left: 2%;
+}
+
+.verMas-cabeceras {
+  text-align: center;
+}
+
+.verMas-cabeceras_imagen {
+  width: 100%;
+  height: 24em;
+}
+
+.verMas-cabeceras_producto {
+  font-size: 1.8rem;
+}
+
+.verMas-informacion_precio {
+  font-size: 1.5rem;
+  margin-left: 6%;
+}
+
+.verMas-informacion_boton {
+  background-color: #FFC281;
+  width: 95%;
+  height: 55px;
+  color: #FFFFFF;
+  border-radius: 30px 30px 30px 30px;
+  font-size: 1.4rem;
+  margin-left: 1.5%;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 7%;
+}
+
+.verMas-informacion_plus {
+  width: 90%;
+  margin: auto;
+}
+
+.verMas-informacion_descripcion {
+  border-radius: 30px 30px 30px 30px;
+  background-color: #73C8BE;
+  color: #FFFFFF;
+  text-align: center;
+  width: 30%;
+  font-size: 1.1rem;
+  margin-left: 5%;
+  margin-top: 4%
+}
+
+.contenedor-verMas_descripcion {
+  background-color: #FFC281;
+  border-radius: 0px 30px 30px 30px;
+  width: 85%;
+  height: 10em;
+  margin: auto;
+}
+
+.contenedor-colores {
+  width: 45%;
+  margin-bottom: 8%;
+}
+
 .footer {
   background: linear-gradient(#FFFFFF, #73C8BE);
   height: 8.375rem;
   margin-top: 10%;
 }
+
+
 
 /* SECCION ADMINISTRADOR */
 

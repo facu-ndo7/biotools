@@ -1,9 +1,15 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
-function Producto ({imagen, nombre, precio}) {
+function Producto ({id, imagen, nombre, precio}) {
 
     const navegar = useNavigate();
+
+    function verMas () {
+        let producto = id;
+        sessionStorage.setItem('productoId', producto);
+        navegar('/ver-mas');
+    }
 
     return(
         <>
@@ -12,7 +18,7 @@ function Producto ({imagen, nombre, precio}) {
             <h3 className="contenedor-producto_informacion">{nombre}</h3>
             <p className="contenedor-producto_informacion">${precio}</p>
 
-            <button className="contenedor-producto_boton" onClick={() => navegar('/ver-mas')}>Ver más</button>
+            <button className="contenedor-producto_boton" onClick={() => verMas()}>Ver más</button>
         </div>
         </>
     )
