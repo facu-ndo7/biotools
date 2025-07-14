@@ -1,13 +1,7 @@
 import React from "react";
-import { useEffect } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import ColoresOpcion from "./ColoresOpcion";
-
-import LogoHeader from '../../imagenes/BIOTOOLS-19.svg'
-import LogoMenu from '../../iconos/icono_menuUsuario.png' /* cambiar por uno celeste */
-import LogoUsuario from '../../iconos/usuario.png'
-import LogoCarrito from '../../iconos/carrito.png'
 
 function VerMas () {
 
@@ -44,13 +38,6 @@ function VerMas () {
 
     return(
         <>
-            <header className="cabecera-verMas">
-                <img src={LogoMenu} className="cabecera-verMas_menu"/>
-                <img src={LogoHeader} className="cabecera-verMas_logo"/>
-                <img src={LogoUsuario} className="cabecera-verMas_opcion"/>
-                <img src={LogoCarrito} className="cabecera-verMas_opcion"/>
-            </header>
-
             {informacion ? (
                 <>
                 <div className="verMas-cabeceras">
@@ -59,19 +46,33 @@ function VerMas () {
                     className="verMas-cabeceras_imagen"
                     />
 
-                    <p className="verMas-cabeceras_producto">{informacion.producto}</p>
+                    <p className="verMas-cabeceras_producto">
+                        {informacion.producto}
+                    </p>
+
                 </div>
 
                 <div className="verMas-informacion">
-                    <p className="verMas-informacion_precio">${informacion.precio}</p>
+                    <p className="verMas-informacion_precio">
+                        ${informacion.precio}
+                    </p>
 
                     <ColoresOpcion/>
 
-                    <button className="verMas-informacion_boton">AGREGAR AL CARRITO</button>
-                    <p className="verMas-informacion_plus">Este producto podría llegar a tu domicilio dentro de 7 a 10 días hábiles por Andreani.</p>
+                    <button className="verMas-informacion_boton">
+                        AGREGAR AL CARRITO
+                    </button>
+
+                    <p className="verMas-informacion_plus">
+                        Este producto podría llegar a tu domicilio dentro de 7 a 10 días hábiles por Andreani.
+                    </p>
+
                 </div>
 
-                <p className="verMas-informacion_descripcion">Descripcion</p>
+                <p className="verMas-informacion_descripcion">
+                    Descripcion
+                </p>
+
                 <div className="contenedor-verMas_descripcion">
                     <p>{informacion.descripcion}</p>
                 </div>

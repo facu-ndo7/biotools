@@ -1,6 +1,7 @@
 /* SECCION USUARIO */
  
  /* inicio */
+
 .cabecera {
   background-color: white;
   box-shadow: 0px 1px 10px black ;
@@ -8,16 +9,37 @@
 }
 
 .cabecera-imagen_logo {
-  width: 10em;
+  width: 40%;
   padding-left: 4%;
-  margin-right: 5em;
+  margin-left: 26%;
+  margin-right: 6%;
 }
 
 .cabecera-imagen_icono{
-  width: 2.6em;
-  height: 2.6em;
-  margin-left: 2%;
+  width: 10%;
+  height: 10%;
+  margin-right: 2%;
   margin-top: 3%;
+}
+
+.contenedor-contadorProductos {
+  background-color: #73C8BE;
+  position: absolute;
+  right: 14px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+
+.contenedor-contadorProductos_cantidad {
+  font-size: 1.3rem;
+  color: white;
+  margin: 0; 
+  padding: 0;
 }
 
 .menu {
@@ -67,6 +89,8 @@
   text-align: center;
 }
 
+ /* buscador */
+
 .contenedor-buscador {
   border-radius: 32px 32px 32px 32px;
   width: 23rem;
@@ -87,7 +111,7 @@
   width: 6em;
   height: 1.5em;
   margin-left: 3%;
-  margin-top: 2%;
+  margin-top: 2.5%;
   cursor: pointer;
 }
 
@@ -125,54 +149,59 @@
   margin-left: 4%;
 }
 
+
+ /* productos */
+
 .contenedor-producto{
-  border: solid black 2px;
   width: 45vw;
   height: 43vh;
   display: inline-block;
   margin-left: 3%;
   background-color: white;
   margin-top: 6%;
-  border-radius: 20px 20px 20px 20px;
+  border-radius: 20px;
   text-align: center;
 }
 
 .contenedor-producto_imagen{
-  width: 45vw;
+  width: 100%;
   height: 30vh;
-  border-radius: 20px 20px 20px 20px;
+  margin-bottom: 3%;
+  border-radius: 20px;
 }
 
 .contenedor-producto_boton {
-  border-radius: 20px 20px 20px 20px;
+  border-radius: 20px;
   width: 10em;
   height: 2em;
   margin-top: 6%;
   cursor: pointer;
+  color: gray;
+  border: solid gray 1px;
 }
 
 
 /* ver más */
 
-.cabecera-verMas {
-  box-shadow: 0px 1px 10px black ;
-  margin-bottom: 1%;
-}
-
-.cabecera-verMas_menu {
-  width: 2rem;
+.verMas-imagen_menu {
+  width: 9%;
+  height: 10%;
   margin-left: 3%;
+  margin-top: 3%;
 }
 
-.cabecera-verMas_logo {
-  width: 9rem;
-  margin-left: 19%;
-  margin-right: 9%;
+.verMas-imagen_logo {
+  width: 40%;
+  padding-left: 4%;
+  margin-left: 13%;
+  margin-right: 6%;
 }
 
-.cabecera-verMas_opcion {
-  width: 2rem;
-  margin-left: 2%;
+.verMas-imagen_icono{
+  width: 10%;
+  height: 10%;
+  margin-right: 2%;
+  margin-top: 3%;
 }
 
 .verMas-cabeceras {

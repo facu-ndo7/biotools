@@ -1,11 +1,6 @@
 import React, { useEffect } from "react";
 import { useState } from "react";
 
-import BiotoolsHeader from '../../imagenes/BIOTOOLS-19.svg'
-import LogoUsuario from '../../iconos/usuario.png'
-import LogoCarrito from '../../iconos/carrito.png'
-import BiotoolsFooter from '../../imagenes/BIOTOOLS-22.svg'
-
 import Buscador from "./Buscador";
 import { solicitarProductos } from "../../servicios/solicitarProducto.jsx";
 import Producto from "../Producto.jsx";
@@ -24,12 +19,6 @@ function Inicio () {
 
     return(
         <>
-            <header className='cabecera'>
-            <img className='cabecera-imagen_logo' src={BiotoolsHeader}/>
-            <img className='cabecera-imagen_icono' src={LogoUsuario}/>
-            <img className='cabecera-imagen_icono' src={LogoCarrito}/>
-          </header>
-
           <nav className='menu'>
             <a href="#" className="menu-opciones">INICIO</a>
             <a href="#" className="menu-opciones">PRODUCTOS</a>
@@ -62,10 +51,6 @@ function Inicio () {
               <Carga />
             )}
           </div>
-            
-          <footer className='footer'>
-            <img className='cabecera-imagen_logo' src={BiotoolsFooter}/>
-          </footer>
         </>
     )
 }
