@@ -6,6 +6,7 @@ import { solicitarProductos } from "../../servicios/solicitarProducto.jsx";
 import Producto from "./Producto.jsx";
 import Carga from "../Carga.jsx";
 
+
 function Inicio () {
     const [productos, setProductos] = useState([]);
 
@@ -21,8 +22,8 @@ function Inicio () {
         <>
           <nav className='menu'>
             <a href="#" className="menu-opciones">INICIO</a>
-            <a href="#" className="menu-opciones">PRODUCTOS</a>
-            <a href="#" className="menu-opciones">CONTACTO</a>
+            <a href="#productos" className="menu-opciones">PRODUCTOS</a>
+            <a href="#contacto" className="menu-opciones">CONTACTO</a>
           </nav>
             
           <div className='payload-bienvenida'>
@@ -32,9 +33,12 @@ function Inicio () {
               </div>
               <p className='payload-bienvenida_descripcion'>Encontrá las herramientas esenciales para</p>
               <p className='payload-bienvenida_descripcion'>tu bienestar y para cada especialidad</p>
+
+              <div className='contenedor-bienvenida_fondo'>
+              </div>
           </div>
             
-          <div className='seccion-productos'>
+          <div className='seccion-productos' id='productos'>
             <Buscador />
 
             {productos.length > 0 ? (

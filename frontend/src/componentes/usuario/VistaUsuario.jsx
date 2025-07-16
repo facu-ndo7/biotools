@@ -45,7 +45,7 @@ function Usuario () {
               <Route path="/ver-mas" element={<VerMas />} />
           </Routes>
 
-          <footer className='footer'>
+          <footer className='footer' id='contacto'>
             <img className='cabecera-imagen_logo' src={BiotoolsFooter}/>
           </footer>
         </>
