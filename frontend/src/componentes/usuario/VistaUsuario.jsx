@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 
 import Inicio from "./Inicio";
@@ -10,36 +10,19 @@ import LogoUsuario from '../../iconos/usuario.png'
 import BiotoolsFooter from '../../imagenes/BIOTOOLS-22.svg'
 import Carrito from "./Carrito";
 
-/**
- @param {string} pathname 
- */
-
-function configurarBackground(pathname) {
-  let background = "";
-  switch (pathname) {
-    case "/ver-mas":
-    background = 'white';
-    break;
-    default:
-    background = "linear-gradient(#73C8BE, #FFFFFF)";
-  }
-
-    document.body.style.background = background;
-    document.body.style.backgroundSize = "cover";
-    document.body.style.backgroundRepeat = "no-repeat";
-    document.body.style.backgroundAttachment = "fixed";
-}
-
 function Usuario () {
-  const location = useLocation();
+  const path = useLocation();
   
   useEffect(() => {
-    configurarBackground(location.pathname);
-  }, [location.pathname]);
+    if (path.pathname == '/ver-mas') {
+      document.body.style.background = 'white';
+    } else {
+      document.body.style.background = 'linear-gradient(to bottom, #73C8BE 0%, #FFFFFF 85%, #73C8BE 100%)';
+    }
+  }, [path.pathname]);
 
     return(
         <>
-
           <header className='cabecera'>
               {location.pathname === '/' ? (
                 <>

@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Accordion from 'react-bootstrap/Accordion';
 
 function ColoresOpcion () {
+  
+    function guardarColor (color) {
+        sessionStorage.setItem('color', color)
+    }
     return(
         <>
             <div className="container mt-4">
@@ -10,9 +14,9 @@ function ColoresOpcion () {
                         <Accordion.Header>Colores</Accordion.Header>
 
                         <Accordion.Body>
-                            <button className="btn btn-outline-dark m-1">Blanco</button>
-                            <button className="btn btn-outline-dark m-1">Amarillo</button>
-                            <button className="btn btn-outline-dark m-1">Rojo</button>
+                            <button className="btn btn-outline-dark m-1" value={'blanco'} onClick={(e) => guardarColor(e.target.value)}>Blanco</button>
+                            <button className="btn btn-outline-dark m-1" value={'amarillo'} onClick={(e) => guardarColor(e.target.value)}>Amarillo</button>
+                            <button className="btn btn-outline-dark m-1" value={'rojo'} onClick={(e) => guardarColor(e.target.value)}>Rojo</button>
                         </Accordion.Body>
 
                     </Accordion.Item>

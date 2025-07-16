@@ -6,7 +6,7 @@ function Carrito () {
     return (
         <>
         <div className="contenedor-contadorProductos">
-            <p className="contenedor-contadorProductos_cantidad">1</p>
+            <p className="contenedor-contadorProductos_cantidad">0</p>
         </div>
 
         <img className='cabecera-imagen_icono' src={LogoCarrito} />

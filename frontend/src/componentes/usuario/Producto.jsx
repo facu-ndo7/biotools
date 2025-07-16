@@ -7,6 +7,7 @@ function Producto ({id, imagen, nombre, precio}) {
 
     function verMas () {
         let producto = id;
+        
         sessionStorage.setItem('productoId', producto);
         navegar('/ver-mas');
     }

@@ -3,7 +3,7 @@ import { useState } from "react";
 
 import Buscador from "./Buscador";
 import { solicitarProductos } from "../../servicios/solicitarProducto.jsx";
-import Producto from "../Producto.jsx";
+import Producto from "./Producto.jsx";
 import Carga from "../Carga.jsx";
 
 function Inicio () {

@@ -1,7 +1,6 @@
-/* Fondo oscuro semi-transparente */
 .loader-overlay {
-    margin: auto;
-    margin-top: 8%;
+  margin: auto;
+  margin-top: 8%;
   width: 69vw;
   height: 34vh;
   background-color: rgba(0, 0, 0, 0.5);
@@ -11,7 +10,6 @@
   align-items: center;
 }
 
-/* Ruedita giratoria */
 .loader-spinner {
   width: 60px;
   height: 60px;

@@ -2,23 +2,7 @@
 require 'configuracion/headers.php';
 require 'configuracion/base_de_datos.php';
 
+$data = json_decode(file_get_contents('php://input'));
 $sql = 'SELECT * FROM pedidos';
 
-$resultado = $conexion->query($sql);
-
-$informacion = [];
-
-if ($resultado->num_rows > 0) {
-    while ($fila = $resultado->fetch_assoc()) {
-        $informacion[] = $fila;
-    }
-
-    echo json_encode($informacion);
-    
-} else {
-    echo "No hay resultados";
-}
-
-
-$conexion->close();
 ?>

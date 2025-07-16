@@ -1,48 +1,71 @@
-import React, { useState, useRef, useEffect, use } from "react";
-import lupa from '../../iconos/buscador.png';
+import React, { useState, useRef, useEffect } from "react";
+import lupa from "../../iconos/buscador.png";
 
-function Buscador () {
-    const [filtros, setFiltros] = useState(false);
-    const botonFiltrar = useRef(null);
-    const contenedorFiltros = useRef(null);
+function Buscador() {
+  const [filtrosVisibles, setFiltrosVisibles] = useState(false);
+  const botonFiltrarRef = useRef(null);
+  const contenedorFiltrosRef = useRef(null);
 
-    function mostrarFiltros() {
-        setFiltros(true);
-    }
+  const mostrarFiltros = () => {
+    setFiltrosVisibles(true);
+  };
 
-    useEffect(() => {
-        function detectarFoco(event) {
-            if ((botonFiltrar.current || contenedorFiltros.current) && !contenedorFiltros.current.contains(event.target)) {
-                setFiltros(false);
-            }
-        }
+  useEffect(() => {
+    const detectarClickFuera = (event) => {
+      if (
+        contenedorFiltrosRef.current &&
+        !contenedorFiltrosRef.current.contains(event.target) &&
+        botonFiltrarRef.current &&
+        !botonFiltrarRef.current.contains(event.target)
+      ) {
+        setFiltrosVisibles(false);
+      }
+    };
 
-        document.addEventListener("mousedown", detectarFoco);
-        return () => {
-            document.removeEventListener("mousedown", detectarFoco);
-        };
-    }, []);
+    document.addEventListener("mousedown", detectarClickFuera);
+    return () => {
+      document.removeEventListener("mousedown", detectarClickFuera);
+    };
+  }, []);
 
-    return (
-        <>
-            <div className="contenedor-buscador">
-                <button ref={botonFiltrar} className="contenedor-buscador_boton" onClick={mostrarFiltros}>
-                    FILTRAR
-                </button>
+  return (
+    <>
+      <div className="contenedor-buscador">
+        <button
+          ref={botonFiltrarRef}
+          className="contenedor-buscador_boton"
+          onClick={mostrarFiltros}
+        >
+          FILTRAR
+        </button>
 
-                <input className="contenedor-buscador_busqueda" />
-                <img src={lupa} className="contenedor-buscador_lupa" />
-            </div>
+        <input
+          type="text"
+          className="contenedor-buscador_busqueda"
+          placeholder="Buscar..."
+        />
+        <img
+          src={lupa}
+          className="contenedor-buscador_lupa"
+          alt="Ícono de lupa"
+        />
+      </div>
 
-            {filtros && (
-                <div className="contenedor-filtros" ref={contenedorFiltros}>
-                    <input type="checkbox" className="contenedor-filtros_opcion"/>
-                    <input type="checkbox" className="contenedor-filtros_opcion"/>
-                    <input type="checkbox" className="contenedor-filtros_opcion"/>
-                </div>
-            )}
-        </>
-    );
+      {filtrosVisibles && (
+        <div className="contenedor-filtros" ref={contenedorFiltrosRef}>
+          <label className="contenedor-filtros_opcion">
+            <input type="checkbox" /> Opción 1
+          </label>
+          <label className="contenedor-filtros_opcion">
+            <input type="checkbox" /> Opción 2
+          </label>
+          <label className="contenedor-filtros_opcion">
+            <input type="checkbox" /> Opción 3
+          </label>
+        </div>
+      )}
+    </>
+  );
 }
 
 export default Buscador;

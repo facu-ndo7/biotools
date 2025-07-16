@@ -1,43 +1,53 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Producto from "../Producto.jsx";
+import ProductoAdministrador from "./ProductoAdministrador.jsx";
 import { solicitarProductos } from "../../servicios/solicitarProducto.jsx";
 
 function Productos() {
-    const navegar = useNavigate();
-    const [productos, setProductos] = useState([]);
+  const navegar = useNavigate();
+  const [productos, setProductos] = useState([]);
+  const [cargando, setCargando] = useState(true);
 
-    useEffect(() => {
-        async function cargarProductos() {
-            const data = await solicitarProductos();
-            if (data) setProductos(data);
-        }
-        cargarProductos();
-    }, []);
+  useEffect(() => {
+    const cargarProductos = async () => {
+      try {
+        const data = await solicitarProductos();
+        if (data) setProductos(data);
+      } catch (error) {
+        console.error("Error al cargar productos:", error);
+      } finally {
+        setCargando(false);
+      }
+    };
 
-    return (
-        <>
-            <h1 className="productos">PRODUCTOS</h1>
+    cargarProductos();
+  }, []);
 
-            {productos.length > 0 ? (
-                productos.map((producto) => (
-                    <Producto
-                        key={producto.id}
-                        imagen={`http://localhost:8080/API/controladores/productos/${producto.imagen}`}
-                    />
-                ))
-            ) : (
-                <p>Cargando productos...</p>
-            )}
+  return (
+    <>
+      <h1 className="productos">PRODUCTOS</h1>
 
-            <button
-                onClick={() => navegar("/agregar-productos")}
-                className="boton_agregar"
-            >
-                +
-            </button>
-        </>
-    );
+      {cargando ? (
+        <p>Cargando productos...</p>
+      ) : productos.length > 0 ? (
+        productos.map((producto) => (
+          <ProductoAdministrador
+            key={producto.id}
+            imagen={`http://localhost:8080/API/controladores/productos/${producto.imagen}`}
+          />
+        ))
+      ) : (
+        <p>No hay productos disponibles.</p>
+      )}
+
+      <button
+        onClick={() => navegar("/agregar-productos")}
+        className="boton_agregar"
+      >
+        +
+      </button>
+    </>
+  );
 }
 
 export default Productos;
