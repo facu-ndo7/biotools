@@ -462,14 +462,19 @@ input[type=number] {
 }
 
 
-.stock-fondo{
+.stock-fondo {
   background-color: rgba(0, 0, 0, 0.775);
-  position: absolute;
+  position: fixed;
   top: 0;
-  height: 100%;
-  width: 100%;
-  z-index: 10;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
+
 
 .contenedor-opcionStock {
   background-color: #FFFFFF;
