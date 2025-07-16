@@ -100,7 +100,7 @@ input[type=number] {
  /* buscador */
 
 .contenedor-buscador {
-  border-radius: 32px 32px 32px 32px;
+  border-radius: 32px;
   width: 23rem;
   height: 3em;
   margin: auto;
@@ -114,7 +114,7 @@ input[type=number] {
   background-color: #FFC281;
   border: none;
   color: #FFFFFF;
-  border-radius: 32px 32px 32px 32px;
+  border-radius: 32px;
   font-size: 1.3em;
   width: 6em;
   height: 1.5em;
@@ -397,7 +397,7 @@ input[type=number] {
 .area-imagen {
     background-color: white;
     width: 95vw;
-    height: 48vh;
+    height: 40vh;
     margin: 1rem auto 0 auto;
     border-radius: 12px;
     cursor: pointer;
@@ -502,7 +502,7 @@ input[type=number] {
   margin-left: 5%;
 }
 
-.contenedor-colores {
+.contenedor-coloresStock {
   background-color: gray;
   margin: 0.5rem auto;
   border-radius: 12px;
@@ -510,7 +510,7 @@ input[type=number] {
   padding: 1rem;
 }
 
-.contenedor-colores_color {
+.contenedor-coloresStock_color {
   color: #FFFFFF;
   margin: 0;
 }

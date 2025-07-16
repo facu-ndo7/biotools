@@ -13,5 +13,7 @@ if (strpos($solicitud, '/registrar') !== false) {
     require 'controladores/usuarios/pedidos.php';
 } else if (strpos($solicitud, '/selector') !== false) {
     require 'controladores/productos/selector.php';
+} else if (strpos($solicitud, '/colores') !== false) {
+    require 'controladores/productos/colores.php';
 }
 ?>

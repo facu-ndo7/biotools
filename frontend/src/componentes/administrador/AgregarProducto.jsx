@@ -2,62 +2,59 @@ import React, { useRef, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 function AgregarProducto() {
-  const refs = {  /* Creo un objeto para guardar todas las referencias */
+  const inputRefs = {
     nombre: useRef(),
     descripcion: useRef(),
     precio: useRef(),
-    // cantidad: useRef(),
     cantidadStock: useRef(),
     color: useRef(),
-    input: useRef(),
+    imagenInput: useRef()
   };
 
-  const contenedorStockRef = useRef(null); /* Referencia al contenedor para cargar el stock */
-  const botonStockRef = useRef(null); /* Referencia al boton que desplegará el contenedor */
+  const stockModalRef = useRef(null);
+  const abrirStockBtnRef = useRef(null);
 
-  const [imagen, setImagen] = useState(null);
-  const [agregarStock, setAgregarStock] = useState(false);
-  const [stockColores, setStockColores] = useState([]);
-
+  const [imagenSeleccionada, setImagenSeleccionada] = useState(null);
+  const [modalStockVisible, setModalStockVisible] = useState(false);
+  const [variantesStock, setVariantesStock] = useState([]);
 
   const navegarA = useNavigate();
 
   const cargarImagen = (e) => {
-    const archivo = e.target.files[0]; /* Selecciona el primer archivo del lanzador del evento */
-    if (!archivo) return; /* Return, en este contexto, funciona como exit o break */
+    const archivo = e.target.files[0];
+    if (!archivo) return;
 
-    const esImagenValida = ["image/jpeg", "image/png"].includes(archivo.type); /* .includes compara valores */
+    const esImagenValida = ["image/jpeg", "image/png"].includes(archivo.type);
     if (!esImagenValida) return;
 
     const lector = new FileReader();
-    lector.onload = (evento) => setImagen(evento.target.result);
+    lector.onload = (evento) => setImagenSeleccionada(evento.target.result);
     lector.readAsDataURL(archivo);
   };
 
-  const guardarColor = () => {
-  const colores = {
-    cantidad: refs.cantidadStock.current.value,
-    color: refs.color.current.value,
+  const agregarVarianteStock = () => {
+    const nuevaVariante = {
+      cantidad: inputRefs.cantidadStock.current.value,
+      color: inputRefs.color.current.value,
+    };
+
+    setVariantesStock((prev) => [...prev, nuevaVariante]);
+    setModalStockVisible(false);
   };
 
-  setStockColores((prev) => [...prev, colores]);
-  setAgregarStock(false);
-};
-
-
-  const desplegarStock = () => {
-    setAgregarStock(true);
+  const abrirModalStock = () => {
+    setModalStockVisible(true);
   };
 
   useEffect(() => {
     const manejarClickFuera = (event) => {
       if (
-        contenedorStockRef.current &&
-        !contenedorStockRef.current.contains(event.target) && /* .contains() verifica que un elemento es igual o descendiente de otro */
-        botonStockRef.current &&
-        !botonStockRef.current.contains(event.target)
+        stockModalRef.current &&
+        !stockModalRef.current.contains(event.target) &&
+        abrirStockBtnRef.current &&
+        !abrirStockBtnRef.current.contains(event.target)
       ) {
-        setAgregarStock(false);
+        setModalStockVisible(false);
       }
     };
 
@@ -67,47 +64,58 @@ function AgregarProducto() {
     };
   }, []);
 
-  const agregar = () => {
-    const datos = {
-      productoFoto: imagen,
-      productoNombre: refs.nombre.current.value,
-      productoDescripcion: refs.descripcion.current.value,
-      productoPrecio: refs.precio.current.value
-      // productoCantidad: refs.cantidad.current.value, arreglar logica
-    };
+  const enviarProducto = () => {
+    const totalStock = variantesStock.reduce(
+    (suma, item) => suma + Number(item.cantidad),
+    0
+  );
+
+  const datos = {
+    productoFoto: imagenSeleccionada,
+    productoNombre: inputRefs.nombre.current.value,
+    productoDescripcion: inputRefs.descripcion.current.value,
+    productoPrecio: inputRefs.precio.current.value,
+    productoStockTotal: totalStock,
+    productoStockVariantes: variantesStock
+  };
 
     fetch("http://localhost:8080/API/index.php/agregar", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(datos),
     })
-      .then((respuesta) => {
-        if (!respuesta.ok) {
+      .then((res) => {
+        if (!res.ok) {
           console.error("No se ha añadido el producto");
         } else {
           console.log("Producto añadido con éxito");
           navegarA("/productos");
         }
       })
-      .catch((error) => {
-        console.error(error);
-      });
+      .catch(console.error);
   };
 
   return (
     <>
       <h1 className="nuevo-producto">Nuevo producto</h1>
 
-      <div className="area-imagen" onClick={() => refs.input.current.click()}> {/* Simula un click */}
-        {imagen ? (
-          <img className="imagen-cargada" src={imagen} alt="Producto" />
+      <div
+        className="area-imagen"
+        onClick={() => inputRefs.imagenInput.current.click()}
+      >
+        {imagenSeleccionada ? (
+          <img
+            className="imagen-cargada"
+            src={imagenSeleccionada}
+            alt="Producto"
+          />
         ) : (
           <button className="boton_imagen">+</button>
         )}
         <input
           type="file"
           accept="image/*"
-          ref={refs.input}
+          ref={inputRefs.imagenInput}
           className="input-subir"
           onChange={cargarImagen}
         />
@@ -117,55 +125,69 @@ function AgregarProducto() {
         <input
           className="contenedor-descripciones_input"
           placeholder="Nombre del producto"
-          ref={refs.nombre}
+          ref={inputRefs.nombre}
         />
 
         <textarea
           className="contenedor-descripciones_input"
           placeholder="Descripción del producto"
           rows={5}
-          ref={refs.descripcion}
+          ref={inputRefs.descripcion}
         />
 
-        <button ref={botonStockRef} onClick={desplegarStock} id='boton_stock'>
+        <button
+          ref={abrirStockBtnRef}
+          onClick={abrirModalStock}
+          id="boton_stock"
+        >
           Stock
         </button>
 
-        {agregarStock && (
+        {modalStockVisible && (
           <div className="stock-fondo">
-            <div className="contenedor-opcionStock" ref={contenedorStockRef}>
+            <div className="contenedor-opcionStock" ref={stockModalRef}>
               <p className="contenedor-opcionStock_p">Cantidad</p>
-              <input className="contenedor-opcionStock_input" id="cantidad" ref={refs.cantidadStock} />
+              <input
+                className="contenedor-opcionStock_input"
+                id="cantidad"
+                ref={inputRefs.cantidadStock}
+              />
               <p className="contenedor-opcionStock_p">Color</p>
-              <input className="contenedor-opcionStock_input" ref={refs.color} />
-              <button onClick={() => guardarColor()}>Agregar</button>
+              <input
+                className="contenedor-opcionStock_input"
+                ref={inputRefs.color}
+              />
+              <button onClick={agregarVarianteStock}>Agregar</button>
             </div>
           </div>
         )}
 
-          <div className="contenedor-colores">
-            {stockColores.map((item, index) => (
-              <p className="contenedor-colores_color" key={index}>
-                {item.color}: {item.cantidad}
-              </p>
-            ))}
+        <div className="contenedor-coloresStock">
+          {variantesStock.map((item, index) => (
+            <p className="contenedor-coloresStock_color" key={index}>
+              {item.color}: {item.cantidad}
+            </p>
+          ))}
 
-            <p>Total: {
-              stockColores.reduce((suma, item) => suma + Number(item.cantidad), 0)
-            }</p>
+          <p>
+            Total:{" "}
+            {variantesStock.reduce(
+              (suma, item) => suma + Number(item.cantidad),
+              0
+            )}
+          </p>
         </div>
-
 
         <input
           className="contenedor-descripciones_input"
           placeholder="Precio"
-          type='number'
-          ref={refs.precio}
+          type="number"
+          ref={inputRefs.precio}
         />
 
         <button
           className="contenedor-descripciones_boton"
-          onClick={agregar}
+          onClick={enviarProducto}
         >
           Añadir producto
         </button>

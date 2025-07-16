@@ -3,17 +3,15 @@ require 'configuracion/headers.php';
 
 $data = json_decode(file_get_contents("php://input"), true);
 
-
 if (!$data || !isset($data['productoFoto'])) {
     echo 'No se recibió la imagen';
     exit;
 }
 
-if (preg_match('/^data:image\/(\w+);base64,/', $data['productoFoto'], $tipo)) { //Condicion para expresiones regulares
-    $extension = strtolower($tipo[1]); //convierto el resultado a minúsculas
-
-    $dataURL = substr($data['productoFoto'], strpos($data['productoFoto'], ',') + 1); //Separo el encabezado del Data URL
-    $dataURL_binario = base64_decode($dataURL); 
+if (preg_match('/^data:image\/(\w+);base64,/', $data['productoFoto'], $tipo)) {
+    $extension = strtolower($tipo[1]);
+    $dataURL = substr($data['productoFoto'], strpos($data['productoFoto'], ',') + 1);
+    $dataURL_binario = base64_decode($dataURL);
 
     if ($dataURL_binario === false) {
         http_response_code(400);
@@ -22,48 +20,71 @@ if (preg_match('/^data:image\/(\w+);base64,/', $data['productoFoto'], $tipo)) { 
     }
 
     $carpeta = __DIR__ . '/imagenes/';
-
-    if (!file_exists($carpeta)) { //Verifico que exista la carpeta /imagenes/
+    if (!file_exists($carpeta)) {
         mkdir($carpeta, 0777, true);
-        echo 'Se creó la carpeta ' . $carpeta;
     }
 
-    $nombreArchivo = uniqid('producto_') . "." . $extension; //Genero un nombre único para la imagen
-
+    $nombreArchivo = uniqid('producto_') . "." . $extension;
     $rutaArchivo = $carpeta . $nombreArchivo;
+    $rutaRelativa = 'imagenes/' . $nombreArchivo;
 
     if (file_put_contents($rutaArchivo, $dataURL_binario) !== false) {
         require 'configuracion/base_de_datos.php';
-
-        $rutaRelativa = 'imagenes/' . $nombreArchivo;
-
+        
         $sql = 'INSERT INTO productos (producto, precio, cantidad, imagen, descripcion) VALUES (?, ?, ?, ?, ?)';
-
         $insercion = $conexion->prepare($sql);
 
         if (!$insercion) {
             die("Error al preparar la consulta: " . $conexion->error);
         }
 
-        $insercion->bind_param('sdiss', $data['productoNombre'], $data['productoPrecio'], $data['productoCantidad'], $rutaRelativa, $data['productoDescripcion']);
+        $insercion->bind_param(
+            'sdiss',
+            $data['productoNombre'],
+            $data['productoPrecio'],
+            $data['productoStockTotal'],
+            $rutaRelativa,
+            $data['productoDescripcion']
+        );
 
         if ($insercion->execute()) {
-            echo 'Se han ingresado a la base de datos: ';
-            echo $data['productoNombre'];
-            echo $data['productoPrecio'];
-            echo $data['productoCantidad'];
-            echo $rutaRelativa;
-            echo $data['productoDescripcion'];
+            echo 'Producto guardado: ' . $data['productoNombre'] . "\n";
+
+            $producto_id = $conexion->insert_id;
+            if (!empty($data['productoStockVariantes'])) {
+                $sql_color = 'INSERT INTO colores (producto_id, color, cantidad) VALUES (?, ?, ?)';
+                $insercion_colores = $conexion->prepare($sql_color);
+
+                if (!$insercion_colores) {
+                    die('Error al preparar la inserción de colores: ' . $conexion->error);
+                }
+
+                foreach ($data['productoStockVariantes'] as $variante) {
+                    $color = $variante['color'];
+                    $cantidad = $variante['cantidad'];
+
+                    $insercion_colores->bind_param('isi', $producto_id, $color, $cantidad);
+
+                    if ($insercion_colores->execute()) {
+                        echo "Variante agregada: $color - $cantidad\n";
+                    } else {
+                        echo "Error al agregar variante '$color': " . $insercion_colores->error . "\n";
+                    }
+                }
+
+                $insercion_colores->close();
+            }
+
+        } else {
+            echo 'Error al guardar el producto: ' . $insercion->error;
         }
 
         $insercion->close();
         $conexion->close();
-
-        
     } else {
-        echo ' amigo te equivocaste';
-        $insercion->close();
-        $conexion->close();
+        echo 'No se pudo guardar la imagen.';
     }
+} else {
+    echo 'Formato de imagen no válido.';
 }
 ?>
