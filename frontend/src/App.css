@@ -628,10 +628,11 @@ html {
     transform: translateX(10%);
   }
   to {
-    transform: translateX(0);
+    transform: translateX(-2%);
   }
 }
 
 .animacion-deslizar {
   animation: deslizar-izquierda 0.4s ease-out forwards;
 }
+
