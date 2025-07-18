@@ -9,9 +9,9 @@ function App() {
 
   return (
     <> 
-      <Usuario />
+      {/* <Usuario /> */}
 
-      {/* <Administrador /> */}
+      <Administrador />
     </>
   )
 }

@@ -87,7 +87,7 @@ function VerMas () {
                 </p>
 
                 <div className="contenedor-verMas_descripcion">
-                    <p>{informacion.descripcion}</p>
+                    <p className="contenedor-verMas_descripcionP">{informacion.descripcion}</p>
                 </div>
                 </>
             ) : (

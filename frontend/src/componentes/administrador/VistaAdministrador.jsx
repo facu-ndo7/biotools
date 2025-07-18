@@ -1,13 +1,14 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 
-import Inicio from "./Inicio";
-import Productos from "./Productos";
-import Pedidos from "./Pedidos";
-import Clientes from "./Clientes";
-import Reclamos from "./Reclamos";
+import SeccionInicio from "./SeccionInicio";
+import SeccionProductos from "./SeccionProductos";
+import SeccionPedidos from "./SeccionPedidos";
+import SeccionClientes from "./SeccionClientes";
+import SeccionReclamos from "./SeccionReclamos";
 import AgregarProducto from "./AgregarProducto";
 
+import NotificacionPedidos from "./NotificacionPedidos";
 import logo from "../../imagenes/BIOTOOLS-22.svg";
 import menu from "../../iconos/icono_menu.png";
 
@@ -33,31 +34,55 @@ function configurarBackground(pathname) {
 function Administrador() {
   const location = useLocation();
 
+  const [pedidosInformacion, setPedidosInformacion] = useState([]);
+
+  async function solicitarPedidos() {
+    try {
+      const solicitud = await fetch("http://localhost:8080/API/index.php/pedidos");
+
+      if (!solicitud.ok) throw new Error("Error al procesar la solicitud");
+
+      const pedidos = await solicitud.json();
+
+      setPedidosInformacion(pedidos);
+    } catch (error) {
+      console.error(error.message);
+    }
+  }
+
   useEffect(() => {
     configurarBackground(location.pathname);
   }, [location.pathname]);
 
+  useEffect(() => {
+    solicitarPedidos();
+  }, []);
+
   return (
     <>
       <header className="cabecera-administrador">
+
         <img
           className="cabecera-administrador_logo"
           src={logo}
           alt="Logo Biotools"
         />
-        <img
-          id="cabecera-administrador_icono"
-          src={menu}
-          alt="Menú"
+        {location.pathname === "/" ? (
+          <NotificacionPedidos
+          cantidad_pedidos={pedidosInformacion.length}
+          claseAnimacion="animacion-deslizar"
         />
+        ) : (
+          <img src={menu} id="cabecera-administrador_icono" />
+        )}
       </header>
 
       <Routes>
-        <Route path="/" element={<Inicio />} />
-        <Route path="/productos" element={<Productos />} />
-        <Route path="/pedidos" element={<Pedidos />} />
-        <Route path="/clientes" element={<Clientes />} />
-        <Route path="/reclamos" element={<Reclamos />} />
+        <Route path="/" element={<SeccionInicio />} />
+        <Route path="/productos" element={<SeccionProductos />} />
+        <Route path="/pedidos" element={<SeccionPedidos />} />
+        <Route path="/clientes" element={<SeccionClientes />} />
+        <Route path="/reclamos" element={<SeccionReclamos />} />
         <Route path="/agregar-productos" element={<AgregarProducto />} />
       </Routes>
     </>

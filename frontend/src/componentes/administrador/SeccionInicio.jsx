@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
-function Inicio() {
+function SeccionInicio() {
   const navegar = useNavigate();
 
   const opciones = [
@@ -43,4 +43,4 @@ function Inicio() {
   );
 }
 
-export default Inicio;
+export default SeccionInicio;

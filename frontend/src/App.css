@@ -38,8 +38,9 @@ html {
   background-color: #73C8BE;
   position: absolute;
   right: 14px;
-  width: 25px;
-  height: 25px;
+  top: 6px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   display: flex;
   justify-content: center;
@@ -48,7 +49,7 @@ html {
 }
 
 .contenedor-contadorProductos_cantidad {
-  font-size: 1.3rem;
+  font-size: 1rem;
   color: white;
   margin: 0; 
   padding: 0;
@@ -179,7 +180,7 @@ html {
 
 .contenedor-productoAdministrador{
   width: 45vw;
-  height: 43vh;
+  height: 37vh;
   display: inline-block;
   margin-left: 3%;
   background-color: white;
@@ -189,9 +190,9 @@ html {
 }
 
 .contenedor-productoAdministrador_imagen{
-  width: 100%;
-  height: 30vh;
-  margin-bottom: 3%;
+  width: 87%;
+  height: 78%;
+  margin-top: 8%;
   border-radius: 20px;
 }
 
@@ -320,6 +321,12 @@ html {
   margin: auto;
 }
 
+.contenedor-verMas_descripcionP {
+  padding-left: 3%;
+  padding-top: 1%;
+  font-size: 1.1em;
+}
+
 .contenedor-colores {
   width: 45%;
   margin-bottom: 8%;
@@ -346,6 +353,49 @@ html {
   margin-top: 1rem;
   margin-bottom: 1rem;
 }
+
+.contenedor-notificacion {
+  background-color: rgba(0, 0, 0, 0.403);
+  border-radius: 20px;
+  height: 10%;
+  width: 47%;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 5.3%;
+  margin-left: 14.5%;
+}
+
+.contenedor-notificacion_p {
+  color: #FFC281;
+  font-style: italic;
+  font-size: 105%;
+  margin: 0;
+  padding: 0;
+}
+
+.contenedor-notificacion_cantidad {
+  background-color: #FFC281;
+  border-radius: 50%;
+  height: 45px;
+  width: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2.5%;
+  z-index: 100;
+  position: absolute;
+  right: 6.5%;
+}
+
+
+.contenedor-notificacion_cantidad_p {
+  color: #FFFFFF;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
 
 .contenedor-saludos {
   text-align: center;
@@ -407,16 +457,18 @@ html {
   color: white;
   font-size: 2rem;
   cursor: pointer;
-  margin-left: calc(48% - 30px);
-  margin-top: 2em;
+  bottom: 5%;
+  left: 0;
+  position: fixed;
 }
 
 .area-imagen {
     background-color: white;
+    box-shadow: 5px 5px 10px rgb(99, 99, 99);
     width: 95vw;
     height: 40vh;
     margin: 1rem auto 0 auto;
-    border-radius: 12px;
+    border-radius: 29px;
     cursor: pointer;
     display: flex;
     justify-content: center;
@@ -431,7 +483,7 @@ html {
 .imagen-cargada {
   width: 100%;
   height: 100%;
-  border-radius: 12px;
+  border-radius: 29px;
   object-fit: cover;
 }
 
@@ -464,6 +516,7 @@ html {
   border: none;
   resize: none;
   outline: none;
+  box-shadow: 5px 5px 10px rgb(99, 99, 99);
 }
 
 
@@ -476,6 +529,7 @@ html {
   margin: 4% auto 0 auto;
   font-size: 120%;
   display: block;
+  box-shadow: 5px 5px 10px rgb(99, 99, 99);
 }
 
 
@@ -547,4 +601,37 @@ html {
   background-color: #3498db;
   color: white;
   cursor: pointer;
+}
+
+
+/* pedidos */
+
+.pedidos-cabecera {
+  width: 82vw;
+  margin: auto;
+}
+
+.pedidos-contenedor {
+  background-color: #E6E6E6;
+}
+
+.pedidos-verMas {
+  margin-left: 30%;
+  border-radius: 20px;
+  width: 40%;
+  border: solid rgb(152, 152, 152) 1px;
+}
+
+
+@keyframes deslizar-izquierda {
+  from {
+    transform: translateX(10%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animacion-deslizar {
+  animation: deslizar-izquierda 0.4s ease-out forwards;
 }

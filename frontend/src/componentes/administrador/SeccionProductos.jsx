@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import ProductoAdministrador from "./ProductoAdministrador.jsx";
 import { solicitarProductos } from "../../servicios/solicitarProducto.jsx";
 
-function Productos() {
+function SeccionProductos() {
   const navegar = useNavigate();
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
@@ -50,4 +50,4 @@ function Productos() {
   );
 }
 
-export default Productos;
+export default SeccionProductos;

@@ -1,6 +1,6 @@
 import React from "react";
 
-function Clientes () {
+function SeccionClientes () {
     return(
         <>
             <h1>Seccion de clientes</h1>
@@ -8,4 +8,4 @@ function Clientes () {
     )
 }
 
-export default Clientes
+export default SeccionClientes;
