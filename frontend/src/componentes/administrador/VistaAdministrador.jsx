@@ -10,7 +10,7 @@ import AgregarProducto from "./AgregarProducto";
 
 import NotificacionPedidos from "./NotificacionPedidos";
 import logo from "../../imagenes/BIOTOOLS-22.svg";
-import menu from "../../iconos/icono_menu.png";
+import logoMenu from "../../iconos/icono_menu.png";
 
 const fondosPorRuta = {
   "/pedidos": "linear-gradient(#FFC281, #FFFFFF)",
@@ -73,7 +73,7 @@ function Administrador() {
           claseAnimacion="animacion-deslizar"
         />
         ) : (
-          <img src={menu} id="cabecera-administrador_icono" />
+          <img src={logoMenu} id="cabecera-administrador_menu"/>
         )}
       </header>
 

@@ -1,23 +1,17 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 
 function AgregarProducto() {
   const inputRefs = {
     nombre: useRef(),
     descripcion: useRef(),
     precio: useRef(),
-    cantidadStock: useRef(),
-    color: useRef(),
     imagenInput: useRef()
   };
 
-  const stockModalRef = useRef(null);
-  const abrirStockBtnRef = useRef(null);
-
   const [imagenSeleccionada, setImagenSeleccionada] = useState(null);
-  const [modalStockVisible, setModalStockVisible] = useState(false);
   const [variantesStock, setVariantesStock] = useState([]);
-
   const navegarA = useNavigate();
 
   const cargarImagen = (e) => {
@@ -27,77 +21,107 @@ function AgregarProducto() {
     const esImagenValida = ["image/jpeg", "image/png"].includes(archivo.type);
     if (!esImagenValida) return;
 
-    const lector = new FileReader();
+    const lector = new FileReader();  //? Funciones de FileReader()
     lector.onload = (evento) => setImagenSeleccionada(evento.target.result);
     lector.readAsDataURL(archivo);
   };
 
-  const agregarVarianteStock = () => {
-    const nuevaVariante = {
-      cantidad: inputRefs.cantidadStock.current.value,
-      color: inputRefs.color.current.value,
-    };
+  const abrirModalStock = async () => {
+    const { value: valores } = await Swal.fire({
+      title: "Agregar variante de stock",
+      html: `
+        <input id="swal-cantidad" class="swal2-input" type="number" placeholder="Cantidad">
+        <input id="swal-color" class="swal2-input" placeholder="Color">
+      `,
+      focusConfirm: false,
+      showCancelButton: true,
+      confirmButtonText: "Agregar",
+      preConfirm: () => {
+        const cantidad = document.getElementById("swal-cantidad").value;
+        const color = document.getElementById("swal-color").value;
 
-    setVariantesStock((prev) => [...prev, nuevaVariante]);
-    setModalStockVisible(false);
+        if (!cantidad || !color) {
+          Swal.showValidationMessage("Ambos campos son requeridos");
+          return false;
+        }
+
+        return { cantidad, color };
+      },
+    });
+
+    if (valores) {
+      setVariantesStock((prev) => [...prev, valores]); //? [...prev]
+    }
   };
-
-  const abrirModalStock = () => {
-    setModalStockVisible(true);
-  };
-
-  useEffect(() => {
-    const manejarClickFuera = (event) => {
-      if (
-        stockModalRef.current &&
-        !stockModalRef.current.contains(event.target) &&
-        abrirStockBtnRef.current &&
-        !abrirStockBtnRef.current.contains(event.target)
-      ) {
-        setModalStockVisible(false);
-      }
-    };
-
-    document.addEventListener("mousedown", manejarClickFuera);
-    return () => {
-      document.removeEventListener("mousedown", manejarClickFuera);
-    };
-  }, []);
 
   const enviarProducto = () => {
+    const nombre = inputRefs.nombre.current.value.trim();
+    const descripcion = inputRefs.descripcion.current.value.trim();
+    const precio = inputRefs.precio.current.value.trim();
+
     const totalStock = variantesStock.reduce(
-    (suma, item) => suma + Number(item.cantidad),
-    0
-  );
+      (suma, item) => suma + Number(item.cantidad),
+      0
+    );
 
-  const datos = {
-    productoFoto: imagenSeleccionada,
-    productoNombre: inputRefs.nombre.current.value,
-    productoDescripcion: inputRefs.descripcion.current.value,
-    productoPrecio: inputRefs.precio.current.value,
-    productoStockTotal: totalStock,
-    productoStockVariantes: variantesStock
-  };
+    // Validaciones
+    if (!imagenSeleccionada || !nombre || !descripcion || !precio || variantesStock.length === 0) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Campos incompletos',
+        text: 'Por favor, completa todos los campos y añade al menos una variante de stock.'
+      });
+      return;
+    }
 
-    fetch("http://localhost:8080/API/index.php/agregar", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(datos),
-    })
-      .then((res) => {
-        if (!res.ok) {
-          console.error("No se ha añadido el producto");
-        } else {
-          console.log("Producto añadido con éxito");
-          navegarA("/productos");
-        }
-      })
-      .catch(console.error);
-  };
+    // Si todo está completo
+    const datos = {
+      productoFoto: imagenSeleccionada,
+      productoNombre: nombre,
+      productoDescripcion: descripcion,
+      productoPrecio: precio,
+      productoStockTotal: totalStock,
+      productoStockVariantes: variantesStock,
+    };
+
+    Swal.fire({
+      title: '¿Confirmar producto?',
+      text: "Se añadirá el producto a la base de datos",
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Sí, añadir',
+      cancelButtonText: 'Cancelar'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        fetch("http://localhost:8080/API/index.php/agregar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(datos),
+        })
+        .then((res) => {
+          if (!res.ok) {
+            Swal.fire("Error", "No se ha añadido el producto", "error");
+          } else {
+            Swal.fire("Éxito", "Producto añadido con éxito", "success").then(() =>
+              navegarA("/productos")
+            );
+          }
+        })
+        .catch((err) => {
+          console.error(err);
+          Swal.fire("Error", "Ocurrió un error inesperado", "error");
+        });
+    }
+  });
+};
+
+
 
   return (
     <>
-      <h1 className="nuevo-producto">Nuevo producto</h1>
+      <h1 className="seccionTitulo">Nuevo producto</h1>
 
       <div
         className="area-imagen"
@@ -135,32 +159,9 @@ function AgregarProducto() {
           ref={inputRefs.descripcion}
         />
 
-        <button
-          ref={abrirStockBtnRef}
-          onClick={abrirModalStock}
-          id="boton_stock"
-        >
+        <button onClick={abrirModalStock} id="boton_stock">
           Stock
         </button>
-
-        {modalStockVisible && (
-          <div className="stock-fondo">
-            <div className="contenedor-opcionStock" ref={stockModalRef}>
-              <p className="contenedor-opcionStock_p">Cantidad</p>
-              <input
-                className="contenedor-opcionStock_input"
-                id="cantidad"
-                ref={inputRefs.cantidadStock}
-              />
-              <p className="contenedor-opcionStock_p">Color</p>
-              <input
-                className="contenedor-opcionStock_input"
-                ref={inputRefs.color}
-              />
-              <button onClick={agregarVarianteStock}>Agregar</button>
-            </div>
-          </div>
-        )}
 
         <div className="contenedor-coloresStock">
           {variantesStock.map((item, index) => (
@@ -168,7 +169,6 @@ function AgregarProducto() {
               {item.color}: {item.cantidad}
             </p>
           ))}
-
           <p>
             Total:{" "}
             {variantesStock.reduce(

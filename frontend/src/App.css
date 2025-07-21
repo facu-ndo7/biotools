@@ -338,13 +338,15 @@ html {
 
 .cabecera-administrador {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
   width: 100vw;
+  padding: 0 1rem;
 }
 
-#cabecera-administrador_icono {
-  width: 3rem;
-  height: 3rem;
-  margin-top: 1rem;
+#cabecera-administrador_menu {
+  width: 2.5rem;
+  height: 2.5rem;
   cursor: pointer;
 }
 
@@ -438,14 +440,12 @@ html {
   background-color: #FFC281;
 }
 
-.productos,
-.nuevo-producto {
+.seccionTitulo {
   text-align: center;
   color: #73C8BE;
   background-color: white;
-  width: 90%;
+  width: 55%;
   border-radius: 20px;
-  margin: 5% auto;
 }
 
 .boton_agregar {
@@ -625,10 +625,10 @@ html {
 
 @keyframes deslizar-izquierda {
   from {
-    transform: translateX(10%);
+    transform: translateX(15%);
   }
   to {
-    transform: translateX(-2%);
+    transform: translateX(-30%);
   }
 }
 

@@ -25,7 +25,7 @@ function SeccionProductos() {
 
   return (
     <>
-      <h1 className="productos">PRODUCTOS</h1>
+      <h1 className="seccionTitulo">PRODUCTOS</h1>
 
       {cargando ? (
         <p>Cargando productos...</p>
