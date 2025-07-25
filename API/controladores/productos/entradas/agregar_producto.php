@@ -30,8 +30,25 @@ if (preg_match('/^data:image\/(\w+);base64,/', $data['productoFoto'], $tipo)) {
 
     if (file_put_contents($rutaArchivo, $dataURL_binario) !== false) {
         require 'configuracion/base_de_datos.php';
-        
-        $sql = 'INSERT INTO productos (producto, precio, cantidad, imagen, descripcion) VALUES (?, ?, ?, ?, ?)';
+
+        $profesiones = $data['profesionesRelacionadas'];
+        $profesion_nombre = $profesiones[0]; // solo la primera
+
+        $stmt_profesion = $conexion->prepare('SELECT id FROM profesiones WHERE nombre = ?');
+        $stmt_profesion->bind_param('s', $profesion_nombre);
+        $stmt_profesion->execute();
+        $stmt_profesion->bind_result($profesion_id);
+        $stmt_profesion->fetch();
+        $stmt_profesion->close();
+
+        if (!$profesion_id) {
+            echo "Profesión no encontrada: $profesion_nombre";
+            exit;
+        }
+
+
+        // Insertar producto
+        $sql = 'INSERT INTO productos (nombre, descripcion, precio, profesion, stock, foto) VALUES (?, ?, ?, ?, ?, ?)';
         $insercion = $conexion->prepare($sql);
 
         if (!$insercion) {
@@ -39,12 +56,13 @@ if (preg_match('/^data:image\/(\w+);base64,/', $data['productoFoto'], $tipo)) {
         }
 
         $insercion->bind_param(
-            'sdiss',
+            'ssdiss',
             $data['productoNombre'],
+            $data['productoDescripcion'],
             $data['productoPrecio'],
+            $profesion_id,
             $data['productoStockTotal'],
-            $rutaRelativa,
-            $data['productoDescripcion']
+            $rutaRelativa
         );
 
         if ($insercion->execute()) {

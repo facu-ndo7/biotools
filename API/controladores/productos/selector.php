@@ -18,7 +18,7 @@ if ($resultado->num_rows > 0) {
     $fila = $resultado->fetch_assoc();
     echo json_encode($fila);
 } else {
-    echo "No hay resultados"; 
+    echo json_encode([]); 
 }
 
 $stmt->close();

@@ -1,18 +1,47 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import Accordion from 'react-bootstrap/Accordion'; 
+
+import iconoAgregar from '../../iconos/icono_agregar.png';
 
 function AgregarProducto() {
   const inputRefs = {
     nombre: useRef(),
     descripcion: useRef(),
     precio: useRef(),
-    imagenInput: useRef()
+    imagenInput: useRef(),
   };
 
   const [imagenSeleccionada, setImagenSeleccionada] = useState(null);
   const [variantesStock, setVariantesStock] = useState([]);
+  const [profesiones, setProfesiones] = useState([]);
+  const [profesionesSeleccionadas, setProfesionesSeleccionadas] = useState([]);
+
   const navegarA = useNavigate();
+
+
+  const solicitarProfesiones = () => {
+    fetch('http://localhost:8080/API/index.php/profesiones-solicitar')
+    .then (solicitud => {
+      if (!solicitud.ok) throw new Error('Error al procesar la solicitud');
+
+      return solicitud.json();
+    })
+    .then (respuesta => {
+      if (respuesta.length > 0) {
+        setProfesiones(respuesta.map(profesion => profesion.nombre));
+      }
+    })
+    .catch (error => {
+      console.error(error.message);
+      console.error(error.type);
+    })
+  }
+
+  useEffect(() => {
+    solicitarProfesiones();
+  }, []);
 
   const cargarImagen = (e) => {
     const archivo = e.target.files[0];
@@ -21,13 +50,13 @@ function AgregarProducto() {
     const esImagenValida = ["image/jpeg", "image/png"].includes(archivo.type);
     if (!esImagenValida) return;
 
-    const lector = new FileReader();  //? Funciones de FileReader()
+    const lector = new FileReader(); 
     lector.onload = (evento) => setImagenSeleccionada(evento.target.result);
     lector.readAsDataURL(archivo);
   };
 
   const abrirModalStock = async () => {
-    const { value: valores } = await Swal.fire({
+    const { value: valores } = await Swal.fire({ //* Desestructuración de objeto
       title: "Agregar variante de stock",
       html: `
         <input id="swal-cantidad" class="swal2-input" type="number" placeholder="Cantidad">
@@ -36,6 +65,7 @@ function AgregarProducto() {
       focusConfirm: false,
       showCancelButton: true,
       confirmButtonText: "Agregar",
+      cancelButtonText: "Cancelar",
       preConfirm: () => {
         const cantidad = document.getElementById("swal-cantidad").value;
         const color = document.getElementById("swal-color").value;
@@ -50,73 +80,113 @@ function AgregarProducto() {
     });
 
     if (valores) {
-      setVariantesStock((prev) => [...prev, valores]); //? [...prev]
+      setVariantesStock((prev) => [...prev, valores]); //* Operador de propagación
+    }
+  };
+
+  const agregarProfesion = async () => {
+    const { value: profesion } = await Swal.fire({
+      title: "Agregar profesión",
+      input: "text",
+      inputPlaceholder: "Escribe una profesión",
+      showCancelButton: true,
+      confirmButtonText: "Agregar",
+      cancelButtonText: "Cancelar",
+      inputValidator: (value) => {
+        if (!value.trim()) {
+          return "La profesión no puede estar vacía";
+        }
+      }
+    });
+
+    if (profesion) {
+      setProfesiones((prev) => [...prev, profesion]);
+
+      fetch("http://localhost:8080/API/index.php/profesiones-agregar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre: profesion }),
+      })
+      .then (solicitud => {
+        if (!solicitud.ok) throw new Error('Error al procesar la solicitud');
+
+        return solicitud.json();
+      })
+      .then(respuesta => {
+        console.log("Respuesta del servidor: ", respuesta);
+      })
+      .catch(error => {
+        console.error("Error al agregar profesión: ", error);
+      });
     }
   };
 
   const enviarProducto = () => {
-    const nombre = inputRefs.nombre.current.value.trim();
-    const descripcion = inputRefs.descripcion.current.value.trim();
-    const precio = inputRefs.precio.current.value.trim();
 
-    const totalStock = variantesStock.reduce(
-      (suma, item) => suma + Number(item.cantidad),
-      0
-    );
+      const totalStock = variantesStock.reduce(
+        (suma, item) => suma + Number(item.cantidad),
+        0
+      );
 
-    // Validaciones
-    if (!imagenSeleccionada || !nombre || !descripcion || !precio || variantesStock.length === 0) {
-      Swal.fire({
-        icon: 'warning',
-        title: 'Campos incompletos',
-        text: 'Por favor, completa todos los campos y añade al menos una variante de stock.'
-      });
-      return;
-    }
-
-    // Si todo está completo
-    const datos = {
-      productoFoto: imagenSeleccionada,
-      productoNombre: nombre,
-      productoDescripcion: descripcion,
-      productoPrecio: precio,
-      productoStockTotal: totalStock,
-      productoStockVariantes: variantesStock,
-    };
-
-    Swal.fire({
-      title: '¿Confirmar producto?',
-      text: "Se añadirá el producto a la base de datos",
-      icon: 'question',
-      showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
-      confirmButtonText: 'Sí, añadir',
-      cancelButtonText: 'Cancelar'
-    }).then((result) => {
-      if (result.isConfirmed) {
-        fetch("http://localhost:8080/API/index.php/agregar", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(datos),
-        })
-        .then((res) => {
-          if (!res.ok) {
-            Swal.fire("Error", "No se ha añadido el producto", "error");
-          } else {
-            Swal.fire("Éxito", "Producto añadido con éxito", "success").then(() =>
-              navegarA("/productos")
-            );
-          }
-        })
-        .catch((err) => {
-          console.error(err);
-          Swal.fire("Error", "Ocurrió un error inesperado", "error");
+      if (
+        !imagenSeleccionada ||
+        !inputRefs.nombre.current.value.trim() ||
+        !inputRefs.descripcion.current.value.trim() ||
+        !inputRefs.precio.current.value.trim() ||
+        variantesStock.length === 0 ||
+        profesionesSeleccionadas.length === 0
+      ) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Campos incompletos',
+          text: 'Por favor, completa todos los campos y añade al menos una variante de stock.'
         });
-    }
-  });
-};
+        return;
+      }
 
+      const datos = {
+        productoFoto: imagenSeleccionada,
+        productoNombre: inputRefs.nombre.current.value.trim(),
+        productoDescripcion: inputRefs.descripcion.current.value.trim(),
+        productoPrecio: inputRefs.precio.current.value.trim(),
+        productoStockTotal: totalStock,
+        productoStockVariantes: variantesStock,
+        profesionesRelacionadas: profesionesSeleccionadas,
+      };
+
+      Swal.fire({
+        title: '¿Confirmar producto?',
+        text: "Se añadirá el producto a la base de datos",
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Sí, añadir',
+        cancelButtonText: 'Cancelar'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          console.log(datos);
+          fetch("http://localhost:8080/API/index.php/productos-agregar", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(datos),
+          })
+          .then((res) => {
+            if (!res.ok) {
+              Swal.fire("Error", "No se ha añadido el producto", "error");
+            } else {
+              Swal.fire("Éxito", "Producto añadido con éxito", "success").then(() =>
+                navegarA("/productos")
+              );
+            }
+          })
+          .catch((err) => {
+            console.error(err);
+            Swal.fire("Error", "Ocurrió un error inesperado", "error");
+          });
+        }
+      });
+  };
 
 
   return (
@@ -159,15 +229,24 @@ function AgregarProducto() {
           ref={inputRefs.descripcion}
         />
 
+        <input
+          className="contenedor-descripciones_input"
+          placeholder="Precio"
+          type="number"
+          ref={inputRefs.precio}
+        />
+
         <button onClick={abrirModalStock} id="boton_stock">
           Stock
         </button>
 
         <div className="contenedor-coloresStock">
           {variantesStock.map((item, index) => (
+            <>
             <p className="contenedor-coloresStock_color" key={index}>
               {item.color}: {item.cantidad}
             </p>
+            </>
           ))}
           <p>
             Total:{" "}
@@ -178,12 +257,44 @@ function AgregarProducto() {
           </p>
         </div>
 
-        <input
-          className="contenedor-descripciones_input"
-          placeholder="Precio"
-          type="number"
-          ref={inputRefs.precio}
-        />
+        <Accordion>
+          <Accordion.Item eventKey="0">
+            <Accordion.Header>Profesión</Accordion.Header>
+            <Accordion.Body>
+              {profesiones.length === 0 ? (
+                <p>No se han registrado profesiones</p>
+              ) : (
+                profesiones.map((profesion, index) => (
+                  <label key={index} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span>{profesion}</span>
+                    <input
+                      type="checkbox"
+                      value={profesion}
+                      onChange={(e) => {
+                        const { checked, value } = e.target;
+                        setProfesionesSeleccionadas((prev) =>
+                          checked
+                          ? [...prev, value]
+                          : prev.filter((item) => item !== value)
+                        );
+                      }}
+                    />
+                  </label>
+                ))
+              )}
+
+              <img
+                src={iconoAgregar}
+                id="agregarProfesion"
+                onClick={agregarProfesion}
+                style={{ cursor: 'pointer', marginTop: '10px' }}
+              />
+            </Accordion.Body>
+          </Accordion.Item>
+        </Accordion>
+
+
+
 
         <button
           className="contenedor-descripciones_boton"

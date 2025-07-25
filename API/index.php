@@ -1,19 +1,29 @@
 <?php
 require 'configuracion/headers.php';
 
-$solicitud = $_SERVER['REQUEST_URI'];
+$solicitud = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
-if (strpos($solicitud, '/registrar') !== false) {
-    require 'controladores/usuarios/registrar.php';
-} else if (strpos($solicitud, '/agregar') !== false) {
-    require 'controladores/productos/agregar.php';
-} else if (strpos($solicitud, '/solicitar') !== false) {
-    require 'controladores/productos/solicitar.php';
-} else if (strpos($solicitud, '/pedidos') !== false) {
-    require 'controladores/usuarios/pedidos.php';
-} else if (strpos($solicitud, '/selector') !== false) {
-    require 'controladores/productos/selector.php';
-} else if (strpos($solicitud, '/colores') !== false) {
-    require 'controladores/productos/colores.php';
+$rutas = [
+    '/API/index.php/registrar'               => 'controladores/usuarios/registrar.php',
+    '/API/index.php/usuarios-solicitar'      => 'controladores/usuarios/salidas/enviar_usuarios.php',
+    '/API/index.php/productos-agregar'       => 'controladores/productos/entradas/agregar_producto.php',
+    '/API/index.php/solicitar'               => 'controladores/productos/solicitar.php',
+    '/API/index.php/pedidos-solicitar'       => 'controladores/pedidos/salidas/enviar_pedidos.php',
+    '/API/index.php/selector'                => 'controladores/productos/selector.php',
+    '/API/index.php/colores'                 => 'controladores/productos/colores.php',
+    '/API/index.php/profesiones-agregar'     => 'controladores/profesiones/entradas/agregar_profesion.php',
+    '/API/index.php/profesiones-solicitar'   => 'controladores/profesiones/salidas/enviar_profesiones.php',
+];
+
+if (isset($rutas[$solicitud])) {
+    require $rutas[$solicitud];
+} elseif (preg_match('#^/API/index.php/pedidos-actualizar/(\d+)#', $solicitud, $coincidencias)) {
+    $_GET['pedido_id'] = $coincidencias[1];
+    require 'controladores/pedidos/actualizaciones/actualizar_pedido.php';
+} else {
+    http_response_code(404);
+    echo json_encode(['error' => $solicitud]);
 }
+
+
 ?>

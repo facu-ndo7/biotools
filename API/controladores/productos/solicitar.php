@@ -16,7 +16,7 @@ if ($resultado->num_rows > 0) {
     echo json_encode($informacion);
     
 } else {
-    echo "No hay resultados";
+    echo json_encode([]);
 }
 
 

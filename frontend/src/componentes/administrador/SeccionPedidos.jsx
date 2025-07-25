@@ -6,13 +6,14 @@ function SeccionPedidos () {
 
     async function solicitarPedidos () {
         try {
-            const solicitud = await fetch("http://localhost:8080/API/index.php/pedidos");
+            const solicitud = await fetch("http://localhost:8080/API/index.php/pedidos-solicitar");
 
             if (!solicitud.ok) throw new Error('Error al procesar la solicitud');
 
             const pedidos = await solicitud.json();
 
             setPedidosInformacion(pedidos);
+            console.log(pedidos);
 
         } catch (error) {
             console.error(error.message);
@@ -32,11 +33,15 @@ function SeccionPedidos () {
             {pedidosInformacion.length > 0 ? (
                 pedidosInformacion.map((pedido) => (
                     <Pedidos
-                        key={pedido.pedido_id}
-                        pedido_id={pedido.pedido_id}
-                        cliente={pedido.cliente}
+                        key={pedido.id}
+                        pedido_id={pedido.id}
+                        cliente={pedido.usuario}
                         estado={pedido.estado}
                         fecha={pedido.fecha}
+                        producto={pedido.producto}
+                        cantidad={pedido.cantidad}
+                        telefono={pedido.telefono}
+                        correo={pedido.correo}
                         total={pedido.total}
                     />
                 ))

@@ -1,3 +1,5 @@
+/*? investigar más esta sección */
+
 input[type=number]::-webkit-outer-spin-button,
 input[type=number]::-webkit-inner-spin-button {
   -webkit-appearance: none;
@@ -14,6 +16,12 @@ html {
 /* SECCION USUARIO */
  
  /* inicio */
+
+#gotaBiotools {
+  position: absolute;
+  width: 3em;
+  z-index: 0;
+}
 
 .cabecera {
   background-color: white;
@@ -154,7 +162,7 @@ html {
 
 .contenedor-buscador_lupa {
   margin-top: 1%;
-  width: 2.5em;
+  width: 2.8em;
   height: 2.5em;
   cursor: pointer;
 }
@@ -167,6 +175,7 @@ html {
   background-color: #FFFFFF;
   margin-left: 6.3%;
   position: absolute;
+  z-index: 10;
 }
 
 .contenedor-filtros_opcion {
@@ -243,6 +252,7 @@ html {
   padding-left: 4%;
   margin-left: 13%;
   margin-right: 6%;
+  cursor: pointer;
 }
 
 .verMas-imagen_icono{
@@ -603,6 +613,11 @@ html {
   cursor: pointer;
 }
 
+#agregarProfesion {
+  width: 10%;
+  cursor: pointer;
+}
+
 
 /* pedidos */
 
@@ -622,6 +637,42 @@ html {
   border: solid rgb(152, 152, 152) 1px;
 }
 
+
+/* clientes */
+
+.contenedor-clientes {
+  background-color: #EFEFEF;
+  width: 90vw;
+  margin: auto;
+  border-radius: 12px;
+}
+
+.componenteCliente {
+  height: 6vh;
+  background-color: white;
+  display: flex;
+  border-radius: 12px;
+}
+
+.componenteCliente-preview {
+  font-size: 1.2em;
+  width: 15em;
+  margin: auto;
+  margin-left: 3%;
+}
+
+.componenteCliente-iconos {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.componenteCliente-iconos_icono {
+  width: 2.5em;
+  height: 2em;
+  margin-right: 14%;
+  justify-content: flex-end;
+  cursor: pointer;
+}
 
 @keyframes deslizar-izquierda {
   from {
