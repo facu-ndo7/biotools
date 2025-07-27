@@ -31,10 +31,12 @@ if (preg_match('/^data:image\/(\w+);base64,/', $data['productoFoto'], $tipo)) {
     if (file_put_contents($rutaArchivo, $dataURL_binario) !== false) {
         require 'configuracion/base_de_datos.php';
 
+        //TODO: guardando producto
         $profesiones = $data['profesionesRelacionadas'];
-        $profesion_nombre = $profesiones[0]; // solo la primera
+        $profesion_nombre = $profesiones[0];
 
         $stmt_profesion = $conexion->prepare('SELECT id FROM profesiones WHERE nombre = ?');
+
         $stmt_profesion->bind_param('s', $profesion_nombre);
         $stmt_profesion->execute();
         $stmt_profesion->bind_result($profesion_id);
@@ -44,11 +46,12 @@ if (preg_match('/^data:image\/(\w+);base64,/', $data['productoFoto'], $tipo)) {
         if (!$profesion_id) {
             echo "Profesión no encontrada: $profesion_nombre";
             exit;
+        } else {
+            echo 'Profesión encontrada: ' . $profesion_nombre . ' (ID: ' . $profesion_id . ")\n";
         }
 
+        $sql = 'INSERT INTO productos (nombre, descripcion, precio, profesion, stock, imagen) VALUES (?, ?, ?, ?, ?, ?)';
 
-        // Insertar producto
-        $sql = 'INSERT INTO productos (nombre, descripcion, precio, profesion, stock, foto) VALUES (?, ?, ?, ?, ?, ?)';
         $insercion = $conexion->prepare($sql);
 
         if (!$insercion) {
@@ -56,7 +59,7 @@ if (preg_match('/^data:image\/(\w+);base64,/', $data['productoFoto'], $tipo)) {
         }
 
         $insercion->bind_param(
-            'ssdiss',
+            'ssdiis',
             $data['productoNombre'],
             $data['productoDescripcion'],
             $data['productoPrecio'],
@@ -65,10 +68,18 @@ if (preg_match('/^data:image\/(\w+);base64,/', $data['productoFoto'], $tipo)) {
             $rutaRelativa
         );
 
-        if ($insercion->execute()) {
-            echo 'Producto guardado: ' . $data['productoNombre'] . "\n";
+        if (!$insercion) {
+            die("Error al vincular los parámetros: " . $conexion->error);
+        }
 
+        if (!$insercion->execute()) {
+            echo "Error al guardar el producto: " . $insercion->error;
+        } else {
+            echo "Producto guardado con exito";
+
+            //TODO: guardando colores
             $producto_id = $conexion->insert_id;
+
             if (!empty($data['productoStockVariantes'])) {
                 $sql_color = 'INSERT INTO colores (producto_id, color, cantidad) VALUES (?, ?, ?)';
                 $insercion_colores = $conexion->prepare($sql_color);
@@ -92,17 +103,7 @@ if (preg_match('/^data:image\/(\w+);base64,/', $data['productoFoto'], $tipo)) {
 
                 $insercion_colores->close();
             }
-
-        } else {
-            echo 'Error al guardar el producto: ' . $insercion->error;
         }
-
-        $insercion->close();
-        $conexion->close();
-    } else {
-        echo 'No se pudo guardar la imagen.';
     }
-} else {
-    echo 'Formato de imagen no válido.';
 }
 ?>

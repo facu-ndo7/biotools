@@ -1,100 +1,124 @@
-import React, { useRef } from "react";
-import { useEffect, useState } from "react";
-import { useNavigate } from 'react-router-dom'
+import React, { useEffect, useState } from "react";
+import Swal from "sweetalert2";
+import { useNavigate } from 'react-router-dom';
 
 import ColoresOpcion from "./ColoresOpcion";
 
 function VerMas () {
+    const navigate = useNavigate();
+    const productoId = sessionStorage.getItem('productoId');
+    const [informacion, setInformacion] = useState(null);
+    const [cantidad, setCantidad] = useState(1);
+    const [colorSeleccionado, setColorSeleccionado] = useState(null);
 
-    const productoCantidad = useRef()
+    function agregarCarrito(nombre, producto_id, imagen, precio, cantidad) {
+        if (!colorSeleccionado) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Seleccioná un color antes de continuar',
+                confirmButtonText: 'OK'
+            });
+            return;
+        }
 
-    const producto = sessionStorage.getItem('productoId')
-    const [informacion, setInformacion] = useState(null)
-    const [cantidad, setCantidad] = useState(1)
-    const navegar = useNavigate();
+        const nuevoProducto = {
+            nombre,
+            producto_id,
+            imagen,
+            precio,
+            cantidad,
+            color: colorSeleccionado
+        };
 
-    async function productoVer () {
+        const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        carrito.push(nuevoProducto);
+        localStorage.setItem('carrito', JSON.stringify(carrito));
+
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'success',
+            title: `"${nombre}" se ha añadido a tu carrito`,
+            showConfirmButton: true,
+            confirmButtonText: 'Ver carrito',
+            timer: 2300,
+            timerProgressBar: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                navigate('/carrito');
+            }
+        });
+    }
+
+    async function productoVer() {
         try {
-            const solicitud = await fetch ('http://localhost:8080/API/index.php/selector', {
+            const solicitud = await fetch('http://localhost:8080/API/index.php/selector', {
                 method: 'POST',
                 headers: {'Content-type': 'application/json'},
-                body: JSON.stringify({
-                    'producto': producto
-                })
-            })
+                body: JSON.stringify({ producto: productoId })
+            });
 
             if (!solicitud.ok) {
-                throw new Error('Error en la solicitud')
+                throw new Error('Error en la solicitud');
             }
 
-            const respuesta = await solicitud.json()
-
-            setInformacion(respuesta)
-        }
-        catch (error) {
-            console.error(error.message)
-            console.error(error.type)
+            const respuesta = await solicitud.json();
+            setInformacion(respuesta);
+        } catch (error) {
+            console.error(error.message);
         }
     }
 
     useEffect(() => {
-        productoVer()
-    }, [])
+        productoVer();
+    }, []);
 
-    return(
+    return (
         <>
             {informacion ? (
                 <>
-                <div className="verMas-cabeceras">
-                    <img 
-                    src={`http://localhost:8080/API/controladores/productos/${informacion.imagen}`}
-                    className="verMas-cabeceras_imagen"
-                    />
+                    <div className="verMas-cabeceras">
+                        <img 
+                            src={`http://localhost:8080/API/controladores/productos/entradas/${informacion.imagen}`}
+                            className="verMas-cabeceras_imagen"
+                        />
+                        <p className="verMas-cabeceras_producto">{informacion.producto}</p>
+                    </div>
 
-                    <p className="verMas-cabeceras_producto">
-                        {informacion.producto}
-                    </p>
+                    <div className="verMas-informacion">
+                        <p className="verMas-informacion_precio">${informacion.precio}</p>
 
-                </div>
+                        <input 
+                            className="verMas-informacion_cantidad" 
+                            type="number"
+                            value={cantidad}
+                            onChange={(e) => setCantidad(Number(e.target.value))}
+                        />
 
-                <div className="verMas-informacion">
-                    <p className="verMas-informacion_precio">
-                        ${informacion.precio}
-                    </p>
+                        <ColoresOpcion onColorSeleccionado={setColorSeleccionado} />
 
-                    <input 
-                    className="verMas-informacion_cantidad" 
-                    type="number"
-                    value={cantidad}
-                    onChange={(e) => setCantidad(Number(e.target.value))}
-                    ref={productoCantidad}
-                    />
+                        <button className="verMas-informacion_boton" onClick={() =>
+                            agregarCarrito(informacion.nombre, informacion.id, informacion.imagen, informacion.precio, cantidad)
+                        }>
+                            AGREGAR AL CARRITO
+                        </button>
 
-                    <ColoresOpcion/>
+                        <p className="verMas-informacion_plus">
+                            Este producto podría llegar a tu domicilio dentro de 7 a 10 días hábiles por Andreani.
+                        </p>
+                    </div>
 
-                    <button className="verMas-informacion_boton">
-                        AGREGAR AL CARRITO
-                    </button>
+                    <p className="verMas-informacion_descripcion">Descripción</p>
 
-                    <p className="verMas-informacion_plus">
-                        Este producto podría llegar a tu domicilio dentro de 7 a 10 días hábiles por Andreani.
-                    </p>
-
-                </div>
-
-                <p className="verMas-informacion_descripcion">
-                    Descripcion
-                </p>
-
-                <div className="contenedor-verMas_descripcion">
-                    <p className="contenedor-verMas_descripcionP">{informacion.descripcion}</p>
-                </div>
+                    <div className="contenedor-verMas_descripcion">
+                        <p className="contenedor-verMas_descripcionP">{informacion.descripcion}</p>
+                    </div>
                 </>
             ) : (
-                <p>Cargando informacion...</p>
+                <p>Cargando información...</p>
             )}
         </>
-    )
+    );
 }
 
 export default VerMas;

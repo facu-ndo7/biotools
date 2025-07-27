@@ -33,7 +33,7 @@ function SeccionProductos() {
         productos.map((producto) => (
           <ProductoAdministrador
             key={producto.id}
-            imagen={`http://localhost:8080/API/controladores/productos/${producto.imagen}`}
+            imagen={`http://localhost:8080/API/controladores/productos/entradas/${producto.imagen}`}
           />
         ))
       ) : (

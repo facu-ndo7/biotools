@@ -343,6 +343,27 @@ html {
 }
 
 
+/* carrito */
+
+.producto-carrito {
+  margin-top: 5%;
+  border: solid gray 1px;
+  display: flex;
+}
+
+.productoCarrito-contenedorImagen, .productoCarrito-contenedorImagen_imagen {
+  width: 100px;
+  height: 7em;
+}
+
+
+.productoCarrito-contenedorInformacion_cantidad {
+  width: 15%;
+  text-align: center;
+  margin-left: 2%;
+  margin-right: 2%;
+}
+
 
 /* SECCION ADMINISTRADOR */
 

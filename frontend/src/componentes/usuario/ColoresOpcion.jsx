@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import Accordion from 'react-bootstrap/Accordion';
 
-function ColoresOpcion() {
+function ColoresOpcion({ onColorSeleccionado }) {
   const [coloresInfo, setColoresInfo] = useState([]);
+  const [colorSeleccionado, setColorSeleccionado] = useState(null);
 
   useEffect(() => {
     solicitarColores();
@@ -27,8 +28,9 @@ function ColoresOpcion() {
     }
   }
 
-  function guardarColor(color) {
-    sessionStorage.setItem('color', color);
+  function seleccionarColor(color) {
+    setColorSeleccionado(color);
+    onColorSeleccionado(color); // enviar al padre
   }
 
   return (
@@ -43,9 +45,8 @@ function ColoresOpcion() {
                 .map((color, index) => (
                   <button
                     key={index}
-                    className="btn btn-outline-dark m-1"
-                    value={color.color}
-                    onClick={(e) => guardarColor(e.target.value)}
+                    className={`btn m-1 ${colorSeleccionado === color.color ? 'btn-dark text-white' : 'btn-outline-dark'}`}
+                    onClick={() => seleccionarColor(color.color)}
                   >
                     {color.color}
                   </button>

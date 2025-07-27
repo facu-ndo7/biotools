@@ -3,6 +3,7 @@ import lupa from "../../iconos/buscador.png";
 
 function Buscador() {
   const [filtrosVisibles, setFiltrosVisibles] = useState(false);
+  const [profesiones, setProfesiones] = useState([]);
   const botonFiltrarRef = useRef(null);
   const contenedorFiltrosRef = useRef(null);
 
@@ -26,6 +27,20 @@ function Buscador() {
     return () => {
       document.removeEventListener("mousedown", detectarClickFuera);
     };
+  }, []);
+
+  useEffect(() => {
+    fetch("http://localhost:8080/API/index.php/profesiones-solicitar")
+      .then((respuesta) => {
+        if (!respuesta.ok) {
+          throw new Error("Error al cargar las profesiones");
+        }
+        return respuesta.json();
+      })
+      .then((data) => setProfesiones(data))
+      .catch((error) => {
+        console.error("Error al cargar las profesiones:", error);
+      });
   }, []);
 
   return (
@@ -52,17 +67,17 @@ function Buscador() {
       </div>
 
       {filtrosVisibles && (
-        <div className="contenedor-filtros" ref={contenedorFiltrosRef}>
-          <label className="contenedor-filtros_opcion">
-            <input type="checkbox" /> Opción 1
-          </label>
-          <label className="contenedor-filtros_opcion">
-            <input type="checkbox" /> Opción 2
-          </label>
-          <label className="contenedor-filtros_opcion">
-            <input type="checkbox" /> Opción 3
-          </label>
-        </div>
+        profesiones.length > 0 ? (
+          <div className="contenedor-filtros" ref={contenedorFiltrosRef}>
+            {profesiones.map((profesion, index) => (
+              <label className="contenedor-filtros_opcion" key={index}>
+                <input type="checkbox" /> {profesion.nombre}
+              </label>
+            ))}
+          </div>
+        ) : (
+          <p>Cargando profesiones...</p>
+        )
       )}
     </>
   );

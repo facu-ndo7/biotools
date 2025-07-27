@@ -1,6 +1,6 @@
 export async function solicitarProductos() { 
     try {
-        const respuesta = await fetch("http://localhost:8080/API/index.php/solicitar");
+        const respuesta = await fetch("http://localhost:8080/API/index.php/productos-solicitar");
         if (!respuesta.ok) {
             console.error("Error en la solicitud");
             return null;

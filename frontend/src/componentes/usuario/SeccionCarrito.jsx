@@ -1,0 +1,46 @@
+import React, { useEffect, useState } from "react";
+import ProductoCarrito from "./ProductoCarrito";
+
+function SeccionCarrito() {
+  const [pedidos, setPedidos] = useState([]);
+
+  useEffect(() => {
+    const carrito = localStorage.getItem("carrito");
+    if (carrito) {
+      setPedidos(JSON.parse(carrito));
+    }
+  }, []);
+
+  const actualizarCantidad = (index, nuevaCantidad) => {
+    const nuevosPedidos = [...pedidos];
+    nuevosPedidos[index].cantidad = nuevaCantidad;
+    setPedidos(nuevosPedidos);
+    localStorage.setItem("carrito", JSON.stringify(nuevosPedidos));
+  };
+
+  return (
+    <>
+      <h1>Carrito de compras</h1>
+
+      {pedidos.length > 0 ? (
+        pedidos.map((producto, index) => (
+          <ProductoCarrito
+            key={index}
+            imagen={`http://localhost:8080/API/controladores/productos/entradas/${producto.imagen}`}
+            nombre={producto.nombre || producto.producto}
+            color={producto.color}
+            cantidad={producto.cantidad}
+            precio={producto.precio}
+            onCantidadChange={(nuevaCantidad) => actualizarCantidad(index, nuevaCantidad)}
+          />
+        ))
+      ) : (
+        <p>No hay productos en el carrito.</p>
+      )}
+
+      <button>Finalizar compra</button>
+    </>
+  );
+}
+
+export default SeccionCarrito;

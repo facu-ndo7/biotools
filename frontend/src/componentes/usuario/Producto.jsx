@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import GotaBiotools from '../../iconos/simbolo_de_biotools-26.png';
 
-function Producto ({id, imagen, nombre, precio}) {
+function Producto ({id, imagen, nombre, precio, profesion}) {
 
     const navegar = useNavigate();
 

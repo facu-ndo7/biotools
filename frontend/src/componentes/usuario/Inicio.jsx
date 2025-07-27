@@ -46,9 +46,10 @@ function Inicio () {
                 <Producto
                   key={producto.id}
                   id={producto.id}
-                  imagen={`http://localhost:8080/API/controladores/productos/${producto.imagen}`}
-                  nombre={`${producto.producto}`}
+                  imagen={`http://localhost:8080/API/controladores/productos/entradas/${producto.imagen}`}
+                  nombre={`${producto.nombre}`}
                   precio={`${producto.precio}`}
+                  profesion={`${producto.profesion}`}
                 />
               ))
             ) : (
