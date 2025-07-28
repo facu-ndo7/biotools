@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import ProductoCarrito from "./ProductoCarrito";
 
 function SeccionCarrito() {
   const [pedidos, setPedidos] = useState([]);
+  const navegar = useNavigate();
 
   useEffect(() => {
     const carrito = localStorage.getItem("carrito");
@@ -38,7 +40,7 @@ function SeccionCarrito() {
         <p>No hay productos en el carrito.</p>
       )}
 
-      <button>Finalizar compra</button>
+      <button onClick={() => navegar('/factura')}>Finalizar compra</button>
     </>
   );
 }

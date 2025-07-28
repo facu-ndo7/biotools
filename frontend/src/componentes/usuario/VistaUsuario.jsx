@@ -4,6 +4,7 @@ import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import Inicio from "./Inicio";
 import VerMas from "./VerMas";
 import SeccionCarrito from "./SeccionCarrito";
+import SeccionFactura from "./SeccionFactura";
 
 import LogoMenu from '../../iconos/icono_menuUsuario.png';
 import BiotoolsHeader from '../../imagenes/BIOTOOLS-19.svg';
@@ -16,7 +17,7 @@ function Usuario () {
   const navegar = useNavigate();
   
   useEffect(() => {
-    if (ubicacion.pathname == '/ver-mas' || ubicacion.pathname == '/carrito') {
+    if (ubicacion.pathname == '/ver-mas' || ubicacion.pathname == '/carrito' || ubicacion.pathname == '/factura') {
       document.body.style.background = 'white';
     } else {
       document.body.style.background = 'linear-gradient(to bottom, #73C8BE 0%, #FFFFFF 85%, #73C8BE 100%)';
@@ -46,6 +47,7 @@ function Usuario () {
               <Route path="/" element={<Inicio />} />
               <Route path="/ver-mas" element={<VerMas />} />
               <Route path="/carrito" element={<SeccionCarrito />} />
+              <Route path="/factura" element={<SeccionFactura />} />
           </Routes>
 
           <footer className='footer' id='contacto'>

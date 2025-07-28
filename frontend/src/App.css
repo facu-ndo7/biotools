@@ -364,6 +364,24 @@ html {
   margin-right: 2%;
 }
 
+.formulario {
+  width: 92%;
+  margin: auto;
+}
+
+.formulario-titulo {
+  color: #73C8BE;
+}
+
+.formulario-info {
+  display: block;
+}
+
+.formulario-input {
+  width: 100%;
+  margin-bottom: 3%;
+}
+
 
 /* SECCION ADMINISTRADOR */
 
