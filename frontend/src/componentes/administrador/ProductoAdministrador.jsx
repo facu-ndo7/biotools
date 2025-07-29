@@ -54,7 +54,7 @@ function ProductoAdministrador ({imagen, id}) {
         <div className="contenedor-productoAdministrador">
             <img src={imagen} className="contenedor-productoAdministrador_imagen"/>
 
-            <img src={Eliminar} className="contenedor-productoAdministrador_icono" onClick={() => eliminarProducto()}/>
+            <img src={Eliminar} className="contenedor-productoAdministrador_icono" id="btn-eliminar" onClick={() => eliminarProducto()}/>
             <img src={Editar} className="contenedor-productoAdministrador_icono"/>
         </div>
         </>

@@ -27,7 +27,7 @@ function SeccionPedidos () {
     return (
         <>
             <div>
-                <h1 className="seccionTitulo">PEDIDOS</h1>
+                <h1 className="seccionTitulo" id="pedidos">PEDIDOS</h1>
             </div>
 
             {pedidosInformacion.length > 0 ? (

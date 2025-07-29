@@ -11,7 +11,9 @@ import AgregarProducto from "./AgregarProducto";
 
 import NotificacionPedidos from "./NotificacionPedidos";
 import logo from "../../imagenes/BIOTOOLS-22.svg";
+import logoAzul from "../../imagenes/BIOTOOLS-20.svg";
 import logoMenu from "../../iconos/icono_menu.png";
+import logoMenuAzul from "../../iconos/icono_menuUsuario.png";
 
 const fondosPorRuta = {
   "/pedidos": "linear-gradient(#FFC281, #FFFFFF)",
@@ -118,6 +120,21 @@ function Administrador() {
             id="cabecera-administrador_menu"
             onClick={desplegarMenu}
           />
+        )}
+        {location.pathname === "/agregar-productos" && (
+          <>
+          <img
+            src={logoAzul}
+            className="cabecera-administrador_logo"
+            onClick={() => navegar("/")}
+          />
+
+          <img
+            src={logoMenuAzul}
+            id="cabecera-administrador_menu"
+            onClick={desplegarMenu}
+          />
+          </>
         )}
       </header>
 

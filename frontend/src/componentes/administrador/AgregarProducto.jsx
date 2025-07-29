@@ -266,7 +266,7 @@ function AgregarProducto() {
               ) : (
                 profesiones.map((profesion, index) => (
                   <label key={index} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span>{profesion}</span>
+                    <span className="profesion">{profesion}</span>
                     <input
                       type="checkbox"
                       value={profesion}
@@ -287,7 +287,7 @@ function AgregarProducto() {
                 src={iconoAgregar}
                 id="agregarProfesion"
                 onClick={agregarProfesion}
-                style={{ cursor: 'pointer', marginTop: '10px' }}
+                style={{ cursor: 'pointer' }}
               />
             </Accordion.Body>
           </Accordion.Item>
