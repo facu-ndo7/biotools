@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 
 import SeccionInicio from "./SeccionInicio";
 import SeccionProductos from "./SeccionProductos";
@@ -33,6 +34,7 @@ function configurarBackground(pathname) {
 
 function Administrador() {
   const location = useLocation();
+  const navegar = useNavigate();
 
   const [pedidosInformacion, setPedidosInformacion] = useState([]);
 
@@ -58,10 +60,48 @@ function Administrador() {
     solicitarPedidos();
   }, []);
 
+  function desplegarMenu() {
+    Swal.fire({
+  toast: true,
+  position: 'top-end',
+  showCloseButton: false,
+  showConfirmButton: false,
+  backdrop: false, // No pone un fondo oscuro
+  html: `
+    <p id="menu-inicio" class="swal2-styled">Inicio</p>
+    <p id="menu-productos" class="swal2-styled">Productos</p>
+    <p id="menu-pedidos" class="swal2-styled">Pedidos</p>
+    <p id="menu-clientes" class="swal2-styled">Clientes</p>
+    <p id="menu-reclamos" class="swal2-styled">Reclamos y consultas</p>
+  `,
+  didOpen: () => {
+    const cerrarMenuYNavegar = (ruta) => {
+      Swal.close();
+      navegar(ruta);
+    };
+
+    document.getElementById('menu-inicio').addEventListener('click', () => cerrarMenuYNavegar('/'));
+    document.getElementById('menu-productos').addEventListener('click', () => cerrarMenuYNavegar('/productos'));
+    document.getElementById('menu-pedidos').addEventListener('click', () => cerrarMenuYNavegar('/pedidos'));
+    document.getElementById('menu-clientes').addEventListener('click', () => cerrarMenuYNavegar('/clientes'));
+    document.getElementById('menu-reclamos').addEventListener('click', () => cerrarMenuYNavegar('/reclamos'));
+
+    const cerrarToast = (e) => {
+      const popup = Swal.getPopup();
+      if (popup && !popup.contains(e.target)) {
+        Swal.close();
+        document.removeEventListener('mousedown', cerrarToast);
+      }
+    };
+    document.addEventListener('mousedown', cerrarToast);
+  }
+});
+
+  }
+
   return (
     <>
       <header className="cabecera-administrador">
-
         <img
           className="cabecera-administrador_logo"
           src={logo}
@@ -69,11 +109,15 @@ function Administrador() {
         />
         {location.pathname === "/" ? (
           <NotificacionPedidos
-          cantidad_pedidos={pedidosInformacion.length}
-          claseAnimacion="animacion-deslizar"
-        />
+            cantidad_pedidos={pedidosInformacion.length}
+            claseAnimacion="animacion-deslizar"
+          />
         ) : (
-          <img src={logoMenu} id="cabecera-administrador_menu"/>
+          <img
+            src={logoMenu}
+            id="cabecera-administrador_menu"
+            onClick={desplegarMenu}
+          />
         )}
       </header>
 
@@ -88,5 +132,6 @@ function Administrador() {
     </>
   );
 }
+
 
 export default Administrador;

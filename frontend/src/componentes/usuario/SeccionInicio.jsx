@@ -1,13 +1,13 @@
 import React, { useEffect } from "react";
 import { useState } from "react";
 
-import Buscador from "./Buscador";
+import Buscador from "./Buscador.jsx";
 import { solicitarProductos } from "../../servicios/solicitarProducto.jsx";
 import Producto from "./Producto.jsx";
 import Carga from "../Carga.jsx";
 
 
-function Inicio () {
+function SeccionInicio () {
     const [productos, setProductos] = useState([]);
 
     useEffect(() => {
@@ -60,4 +60,4 @@ function Inicio () {
     )
 }
 
-export default Inicio
+export default SeccionInicio;

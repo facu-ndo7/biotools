@@ -34,6 +34,7 @@ function SeccionProductos() {
           <ProductoAdministrador
             key={producto.id}
             imagen={`http://localhost:8080/API/controladores/productos/entradas/${producto.imagen}`}
+            id={producto.id}
           />
         ))
       ) : (

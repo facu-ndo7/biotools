@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 import ColoresOpcion from "./ColoresOpcion";
 
-function VerMas () {
+function SeccionVerMas () {
     const navigate = useNavigate();
     const productoId = sessionStorage.getItem('productoId');
     const [informacion, setInformacion] = useState(null);
@@ -121,4 +121,4 @@ function VerMas () {
     );
 }
 
-export default VerMas;
+export default SeccionVerMas;

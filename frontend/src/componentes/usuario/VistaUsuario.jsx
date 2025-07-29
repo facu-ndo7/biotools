@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 
-import Inicio from "./Inicio";
-import VerMas from "./VerMas";
+import SeccionInicio from "./SeccionInicio";
+import SeccionVerMas from "./SeccionVerMas";
 import SeccionCarrito from "./SeccionCarrito";
 import SeccionFactura from "./SeccionFactura";
 
@@ -44,8 +44,8 @@ function Usuario () {
           </header>
 
           <Routes>
-              <Route path="/" element={<Inicio />} />
-              <Route path="/ver-mas" element={<VerMas />} />
+              <Route path="/" element={<SeccionInicio />} />
+              <Route path="/ver-mas" element={<SeccionVerMas />} />
               <Route path="/carrito" element={<SeccionCarrito />} />
               <Route path="/factura" element={<SeccionFactura />} />
           </Routes>
