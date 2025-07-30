@@ -1,5 +1,11 @@
 /*? investigar más esta sección */
 
+hr {
+  width: 80%;
+  
+}
+
+
 input[type=number]::-webkit-outer-spin-button,
 input[type=number]::-webkit-inner-spin-button {
   -webkit-appearance: none;

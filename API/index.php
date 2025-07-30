@@ -10,6 +10,7 @@ $rutas = [
     '/API/index.php/productos-solicitar'     => 'controladores/productos/salidas/enviar_productos.php',
     '/API/index.php/productos-eliminar'      => 'controladores/productos/actualizaciones/eliminar_producto.php',
     '/API/index.php/pedidos-solicitar'       => 'controladores/pedidos/salidas/enviar_pedidos.php',
+    '/API/index.php/pago-realizar'           => 'controladores/pagos/entradas/realizar_pago.php',
     '/API/index.php/selector'                => 'controladores/productos/selector.php',
     '/API/index.php/colores'                 => 'controladores/productos/colores.php',
     '/API/index.php/profesiones-agregar'     => 'controladores/profesiones/entradas/agregar_profesion.php',

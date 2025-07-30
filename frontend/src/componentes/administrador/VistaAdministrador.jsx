@@ -121,21 +121,6 @@ function Administrador() {
             onClick={desplegarMenu}
           />
         )}
-        {location.pathname === "/agregar-productos" && (
-          <>
-          <img
-            src={logoAzul}
-            className="cabecera-administrador_logo"
-            onClick={() => navegar("/")}
-          />
-
-          <img
-            src={logoMenuAzul}
-            id="cabecera-administrador_menu"
-            onClick={desplegarMenu}
-          />
-          </>
-        )}
       </header>
 
       <Routes>

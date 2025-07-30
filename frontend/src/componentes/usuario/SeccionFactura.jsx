@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from "react";
 import Accordion from 'react-bootstrap/Accordion';
+import Swal from 'sweetalert2';
+import { useNavigate } from "react-router-dom";
 
 function SeccionFactura() {
   const [total, setTotal] = useState(0);
-  const [contenedorMercado, setContenedorMercado] = useState(false);
   const [carrito, setCarrito] = useState([]);
+  const navegar = useNavigate();
 
   useEffect(() => {
     const carritoLS = JSON.parse(localStorage.getItem("carrito")) || [];
@@ -18,24 +20,76 @@ function SeccionFactura() {
     setTotal(totalCalculado);
   }, [carrito]);
 
-  useEffect(() => {
-    if (contenedorMercado) {
-      const mp = new window.MercadoPago('TEST-8e0a68eb-5b2b-4e3c-9b27-3316f0da2c9a', { locale: 'es-AR' });
 
-      mp.bricks().create('cardPayment', 'card_payment_container', {
-        initialization: {
-          amount: total,
+  useEffect(() => {
+
+    if (!window.MercadoPago || total <= 0) return;
+
+    const mp = new window.MercadoPago ('TEST-8e0a68eb-5b2b-4e3c-9b27-3316f0da2c9a', {locale: 'es-AR'});
+    const generadorBricks = mp.bricks();
+
+    document.getElementById('contenedor-pago').innerHTML = "";
+
+    generadorBricks.create('cardPayment', 'contenedor-pago', {
+      initialization: {
+        amount: total.toFixed(2),
+      },
+      callbacks: {
+        onReady: () => {
+          console.log('Brick listo');
         },
-        callbacks: {
-          onReady: () => console.log("Brick listo"),
-          onSubmit: (cardFormData) => {
-            console.log(cardFormData);
-          },
-          onError: (error) => console.error(error),
+        onSubmit: async (data) => {
+          console.log('Pago enviado:', data);
+
+          try {
+            const solicitud = await fetch('http://localhost:8080/API/index.php/pago-realizar', {
+              method: 'POST',
+              headers: { 
+                'Content-Type': 'application/json', 
+                'X-Idempotency-Key': Date.now().toString(), 
+              },
+              body: JSON.stringify(data)
+            });
+
+            const respuesta = await solicitud.json();
+            console.log('Respuesta del servidor: ', respuesta);
+
+            if (respuesta.status === 'approved') {
+              Swal.fire({
+                icon: 'success',
+                title: 'Pago exitoso',
+                text: `Tu pago ha sido procesado correctamente. Número de transacción: ${respuesta.id}`
+              });
+              localStorage.removeItem("carrito");
+              setCarrito([]);
+
+              navegar('/');
+            } else {
+              Swal.fire({
+                icon: 'error',
+                title: 'Pago fallido',
+                text: 'Tu pago no pudo ser procesado. Por favor, intenta de nuevo.'
+              });
+
+              throw new Error('Pago no aprobado: ', respuesta.status);
+            }
+
+          } catch (error) {
+            console.error('Error al enviar el pago:', error);
+            Swal.fire({
+              icon: 'error',
+              title: 'Error',
+              text: 'No se pudo procesar el pago. Inténtalo de nuevo más tarde.'
+            });
+          }
+          
         },
-      });
-    }
-  }, [contenedorMercado]);
+        onError: (error) => {
+          console.error('Error en el pago:', error);
+        }
+      }
+    })
+  }, [total])
 
   return (
     <>
@@ -96,11 +150,11 @@ function SeccionFactura() {
 
       <Accordion>
         <Accordion.Item eventKey="0">
-          <Accordion.Header onClick={() => setContenedorMercado(!contenedorMercado)}>
+          <Accordion.Header>
             Pagar con débito o crédito
           </Accordion.Header>
           <Accordion.Body>
-            <div id="card_payment_container"></div>
+            <div id="contenedor-pago"></div>
           </Accordion.Body>
         </Accordion.Item>
 

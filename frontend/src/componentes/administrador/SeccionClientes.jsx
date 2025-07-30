@@ -45,7 +45,7 @@ function SeccionClientes() {
 
     return (
         <>
-            <h1 className="seccionTitulo" id="clientes">Sección de Clientes</h1>
+            <h1 className="seccionTitulo" id="clientes">CLIENTES</h1>
 
             {clientes.length > 0 ? (
                 <div className="contenedor-clientes">
