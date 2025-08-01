@@ -40,7 +40,7 @@ function SeccionCarrito() {
         <p>No hay productos en el carrito.</p>
       )}
 
-      <button onClick={() => navegar('/factura')}>Finalizar compra</button>
+      <button onClick={() => navegar('/inicio/factura')}>Finalizar compra</button>
     </>
   );
 }

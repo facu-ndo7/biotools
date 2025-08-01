@@ -1,29 +1,25 @@
 <?php
-require '../configuracion/headers.php';
-require '../configuracion/base_de_datos.php';
-require '../vendor/autoload.php';
-require '../configuracion/clave.php';
-
-use Firebase\JWT\JWT;
+require 'configuracion/headers.php';
 
 $data = json_decode(file_get_contents('php://input'), true);
 
-$usuario = $data['usuario'] ?? null;
-$contrasena = $data['contrasena'] ?? null;
-$correo = $data['correo'] ?? null;
-$telefono = $data['telefono'] ?? null;
-
-$payload = [
-    'usuario' => $usuario,
-    'correo' => $correo,
-];
-
-try {
-    $token = JWT::encode($payload, $clave, 'HS256');
-    echo json_encode(['token' => $token]);
-} catch (Exception $e) {
-    http_response_code(500);
-    echo json_encode(['error' => 'Error al crear token: ' . $e->getMessage()]);
+if (!isset($data) || empty($data)) {
+    die('No se han enviado los datos requeridos');
 }
 
+require 'configuracion/base_de_datos.php';
+
+$contrasena = password_hash($data['contrasena'], PASSWORD_DEFAULT);
+
+$peticion = $conexion->prepare('INSERT INTO usuarios (nombre, contrasena, correo, telefono) VALUES (?, ?, ?, ?)');
+
+$peticion->bind_param('ssss', $data['usuario'], $contrasena, $data['correo'], $data['telefono']);
+
+if ($peticion->execute()) {
+    echo json_encode([
+        'estado' => 'loggeado con exito'
+    ]);
+} else {
+    echo json_encode([]);
+}
 ?>

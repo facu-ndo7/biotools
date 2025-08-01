@@ -2,7 +2,6 @@
 
 hr {
   width: 80%;
-  
 }
 
 
@@ -194,9 +193,10 @@ html {
  /* productos */
 
 .contenedor-productoAdministrador{
+  position: relative;
   width: 45vw;
   height: 37vh;
-  display: inline-block;
+  display: inline-table;
   margin-left: 3%;
   background-color: white;
   margin-top: 6%;
@@ -220,6 +220,26 @@ html {
 
 #btn-eliminar {
   margin-right: 38%;
+}
+
+.contenedor-NoStock {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+.contenedor-NoStock_mensaje {
+  color: white;
+  font-size: 2em;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .contenedor-producto{

@@ -17,7 +17,6 @@ function SeccionInicio() {
     cargarProductos();
   }, []);
 
-  // Filtrar productos por nombre según texto de búsqueda
   const productosFiltrados = productos.filter((producto) =>
     producto.nombre.toLowerCase().includes(textoBusqueda.toLowerCase())
   );

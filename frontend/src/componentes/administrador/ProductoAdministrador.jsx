@@ -4,7 +4,7 @@ import Eliminar from '../../iconos/icono_eliminar.png';
 import Editar from '../../iconos/icono_editar.png';
 
 
-function ProductoAdministrador ({imagen, id}) {
+function ProductoAdministrador ({imagen, id, cantidad}) {
 
     const eliminarProducto = () => {
         Swal.fire({
@@ -54,8 +54,18 @@ function ProductoAdministrador ({imagen, id}) {
         <div className="contenedor-productoAdministrador">
             <img src={imagen} className="contenedor-productoAdministrador_imagen"/>
 
-            <img src={Eliminar} className="contenedor-productoAdministrador_icono" id="btn-eliminar" onClick={() => eliminarProducto()}/>
-            <img src={Editar} className="contenedor-productoAdministrador_icono"/>
+            {cantidad > 0 ? (
+                <>
+                <img src={Eliminar} className="contenedor-productoAdministrador_icono" id="btn-eliminar" onClick={() => eliminarProducto()}/>
+                <img src={Editar} className="contenedor-productoAdministrador_icono"/>
+                </>
+            ):(
+                <>
+                <div className="contenedor-NoStock">
+                    <p className="contenedor-NoStock_mensaje">Sin stock</p>
+                </div>
+                </>
+            )}
         </div>
         </>
     )

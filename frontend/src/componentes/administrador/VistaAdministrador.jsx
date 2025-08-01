@@ -68,7 +68,7 @@ function Administrador() {
   position: 'top-end',
   showCloseButton: false,
   showConfirmButton: false,
-  backdrop: false, // No pone un fondo oscuro
+  backdrop: false,
   html: `
     <p id="menu-inicio" class="swal2-styled">Inicio</p>
     <p id="menu-productos" class="swal2-styled">Productos</p>

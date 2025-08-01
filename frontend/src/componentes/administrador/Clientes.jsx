@@ -17,13 +17,17 @@ function Clientes({nombre, email, telefono}) {
         });
     }
 
+    const enviarMensaje = () => {
+        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${email}, "_blank"`);
+    }
+
     return (
         <div className="componenteCliente">
             <p className="componenteCliente-preview">{nombre}</p>
 
             <div className="componenteCliente-iconos">
                 <img src={Ojo} onClick={verMas} className="componenteCliente-iconos_icono"/>
-                <img src={Mensaje} className="componenteCliente-iconos_icono"/>
+                <img src={Mensaje} onClick={enviarMensaje} className="componenteCliente-iconos_icono"/>
             </div>
         </div>
     );

@@ -19,9 +19,9 @@ function Usuario() {
   
   useEffect(() => {
     if (
-      ubicacion.pathname === '/ver-mas' || 
-      ubicacion.pathname === '/carrito' || 
-      ubicacion.pathname === '/factura'
+      ubicacion.pathname === '/inicio/ver-mas' || 
+      ubicacion.pathname === '/inicio/carrito' || 
+      ubicacion.pathname === '/inicio/factura'
     ) {
       document.body.style.background = 'white';
     } else {
@@ -35,7 +35,6 @@ function Usuario() {
       position: 'top-start',
       showCloseButton: false,
       showConfirmButton: false,
-      backdrop: false,
       html: `
         <p id="menu-inicio" class="swal2-styled">Inicio</p>
         <p id="menu-carrito" class="swal2-styled">Carrito</p>
@@ -46,8 +45,8 @@ function Usuario() {
           navegar(ruta);
         };
     
-        document.getElementById('menu-inicio').addEventListener('click', () => cerrarMenuYNavegar('/'));
-        document.getElementById('menu-carrito').addEventListener('click', () => cerrarMenuYNavegar('/carrito'));
+        document.getElementById('menu-inicio').addEventListener('click', () => cerrarMenuYNavegar('/inicio'));
+        document.getElementById('menu-carrito').addEventListener('click', () => cerrarMenuYNavegar('/inicio/carrito'));
     
         const cerrarToast = (e) => {
           const popup = Swal.getPopup();
@@ -68,23 +67,23 @@ function Usuario() {
           <>
             <img className='cabecera-imagen_logo' src={BiotoolsHeader} alt="Logo Biotools" />
             <img className='cabecera-imagen_icono' src={LogoUsuario} alt="Icono Usuario" />
-            <Carrito onClick={() => navegar('/carrito')} />
+            <Carrito onClick={() => navegar('/inicio/carrito')} />
           </>
         ) : (
           <>
             <img className="verMas-imagen_menu" src={LogoMenu} alt="Icono Menú" onClick={desplegarMenu} />
-            <img className='verMas-imagen_logo' src={BiotoolsHeader} alt="Logo Biotools" onClick={() => navegar('/')} />
+            <img className='verMas-imagen_logo' src={BiotoolsHeader} alt="Logo Biotools" onClick={() => navegar('/inicio')} />
             <img className='verMas-imagen_icono' src={LogoUsuario} alt="Icono Usuario" />
-            <Carrito onClick={() => navegar('/carrito')} />
+            <Carrito onClick={() => navegar('/inicio/carrito')} />
           </>
         )}
       </header>
 
       <Routes>
-        <Route path="/" element={<SeccionInicio />} />
-        <Route path="/ver-mas" element={<SeccionVerMas />} />
-        <Route path="/carrito" element={<SeccionCarrito />} />
-        <Route path="/factura" element={<SeccionFactura />} />
+        <Route path="" element={<SeccionInicio />} />
+        <Route path="ver-mas" element={<SeccionVerMas />} />
+        <Route path="carrito" element={<SeccionCarrito />} />
+        <Route path="factura" element={<SeccionFactura />} />
       </Routes>
 
       <footer className='footer' id='contacto'>

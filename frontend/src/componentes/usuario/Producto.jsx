@@ -11,7 +11,7 @@ function Producto ({id, imagen, nombre, precio, profesion}) {
         let producto = id;
         
         sessionStorage.setItem('productoId', producto);
-        navegar('/ver-mas');
+        navegar('/inicio/ver-mas');
     }
 
     return(

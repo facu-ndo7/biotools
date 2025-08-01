@@ -45,7 +45,7 @@ function SeccionVerMas () {
             timerProgressBar: true
         }).then((result) => {
             if (result.isConfirmed) {
-                navigate('/carrito');
+                navigate('/inicio/carrito');
             }
         });
     }

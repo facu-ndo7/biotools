@@ -35,6 +35,7 @@ function SeccionProductos() {
             key={producto.id}
             imagen={`http://localhost:8080/API/controladores/productos/entradas/${producto.imagen}`}
             id={producto.id}
+            cantidad={producto.stock}
           />
         ))
       ) : (
