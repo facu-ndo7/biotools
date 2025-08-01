@@ -1,5 +1,6 @@
 <?php
 require 'configuracion/headers.php';
+require 'controladores/productos/actualizaciones/descontar_stock.php';
 
 $data = json_decode(file_get_contents('php://input'), true);
 
@@ -66,3 +67,6 @@ if ($http_status >= 400) {
 header('Content-Type: application/json');
 http_response_code($http_status);
 echo $response;
+
+
+descontar_stock($data['producto_id'], $data['cantidad']);

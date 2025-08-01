@@ -48,7 +48,11 @@ function SeccionFactura() {
                 'Content-Type': 'application/json', 
                 'X-Idempotency-Key': Date.now().toString(), 
               },
-              body: JSON.stringify(data)
+              body: JSON.stringify({
+                ...data,
+                producto_id: carrito[0]?.producto_id,
+                cantidad: carrito[0]?.cantidad
+              })
             });
 
             const respuesta = await solicitud.json();
