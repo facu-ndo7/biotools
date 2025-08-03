@@ -20,6 +20,29 @@ function SeccionCarrito() {
     localStorage.setItem("carrito", JSON.stringify(nuevosPedidos));
   };
 
+
+  const finalizarCompra = async() => {
+    try {
+      const peticion = await fetch('http://localhost:8080/API/index.php/usuario-autenticar', {
+        method: 'GET',
+        credentials: 'include'
+      })
+
+      if (!peticion.ok) throw new Error('Error al solicitar token');
+
+      const respuesta = await peticion.json();
+
+      if (respuesta.token) {
+        navegar('/factura')
+      } else {
+        navegar('/registro')
+      }
+    }
+    catch (error) {
+      console.error(error)
+    } 
+  }
+
   return (
     <>
       <h1>Carrito de compras</h1>
@@ -40,7 +63,7 @@ function SeccionCarrito() {
         <p>No hay productos en el carrito.</p>
       )}
 
-      <button onClick={() => navegar('/inicio/factura')}>Finalizar compra</button>
+      <button onClick={finalizarCompra}>Finalizar compra</button>
     </>
   );
 }

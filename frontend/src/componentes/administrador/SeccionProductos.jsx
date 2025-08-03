@@ -43,7 +43,7 @@ function SeccionProductos() {
       )}
 
       <button
-        onClick={() => navegar("/agregar-productos")}
+        onClick={() => navegar("/administrador/agregar-productos")}
         className="boton_agregar"
       >
         +

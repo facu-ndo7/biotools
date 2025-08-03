@@ -15,6 +15,7 @@ function Register() {
             const peticion = await fetch('http://localhost:8080/API/index.php/usuarios-registrar', {
                 method: 'POST',
                 headers: {'Content-type': 'application/json'},
+                credentials: 'include',
                 body: JSON.stringify({
                     usuario: usuario.current.value,
                     contrasena: contrasena.current.value,
@@ -27,9 +28,11 @@ function Register() {
 
             const respuesta = await peticion.json();
 
-            if (respuesta.estado === 'loggeado con exito') {
-                navegar('/inicio')
-            }else{
+            if (respuesta.estado === 'loggeado con exito' && respuesta.rol === 'user') {
+                navegar('/')
+            }else if (respuesta.estado === 'loggeado con exito' && respuesta.rol === 'admin') {
+                navegar('/administrador')
+            }else {
                 console.error('usuario no loggeado')
             }
 

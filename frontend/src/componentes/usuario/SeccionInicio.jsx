@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-
 import Buscador from "./Buscador.jsx";
 import { solicitarProductos } from "../../servicios/solicitarProducto.jsx";
 import Producto from "./Producto.jsx";
@@ -7,19 +6,26 @@ import Carga from "../Carga.jsx";
 
 function SeccionInicio() {
   const [productos, setProductos] = useState([]);
+  const [totalProductos, setTotalProductos] = useState(0);
+  const [paginaActual, setPaginaActual] = useState(1);
+  const productosPorPagina = 8;
   const [textoBusqueda, setTextoBusqueda] = useState("");
+  const [cargando, setCargando] = useState(true);
 
   useEffect(() => {
     async function cargarProductos() {
-      const data = await solicitarProductos();
-      if (data) setProductos(data);
+      setCargando(true);
+      const data = await solicitarProductos(paginaActual, productosPorPagina, textoBusqueda);
+      if (data) {
+        setProductos(data.productos);
+        setTotalProductos(data.total);
+      }
+      setCargando(false);
     }
     cargarProductos();
-  }, []);
+  }, [paginaActual, textoBusqueda]);
 
-  const productosFiltrados = productos.filter((producto) =>
-    producto.nombre.toLowerCase().includes(textoBusqueda.toLowerCase())
-  );
+  const totalPaginas = Math.ceil(totalProductos / productosPorPagina);
 
   return (
     <>
@@ -44,21 +50,39 @@ function SeccionInicio() {
       </div>
 
       <div className="seccion-productos" id="productos">
-        <Buscador onBuscar={setTextoBusqueda} />
+        <Buscador onBuscar={(texto) => {
+          setPaginaActual(1); // Reinicia a la primera página al buscar
+          setTextoBusqueda(texto);
+        }} />
 
-        {productosFiltrados.length > 0 ? (
-          productosFiltrados.map((producto) => (
-            <Producto
-              key={producto.id}
-              id={producto.id}
-              imagen={`http://localhost:8080/API/controladores/productos/entradas/${producto.imagen}`}
-              nombre={producto.nombre}
-              precio={producto.precio}
-              profesion={producto.profesion}
-            />
-          ))
-        ) : (
+        {cargando ? (
           <Carga />
+        ) : productos.length > 0 ? (
+          <>
+            {productos.map((producto) => (
+              <Producto
+                key={producto.id}
+                id={producto.id}
+                imagen={`http://localhost:8080/API/controladores/productos/entradas/${producto.imagen}`}
+                nombre={producto.nombre}
+                precio={producto.precio}
+                profesion={producto.profesion}
+              />
+            ))}
+            <div className="paginacion">
+              {Array.from({ length: totalPaginas }, (_, i) => i + 1).map((num) => (
+                <button
+                  key={num}
+                  onClick={() => setPaginaActual(num)}
+                  className={`paginacion-opciones ${paginaActual === num ? "pagina-activa" : ""}`}
+                >
+                  {num}
+                </button>
+              ))}
+            </div>
+          </>
+        ) : (
+          <p>No se encontraron productos.</p>
         )}
       </div>
     </>

@@ -12,7 +12,7 @@ function SeccionInicio() {
   ];
 
   const navegarA = (ruta) => {
-    navegar(`/${ruta}`);
+    navegar(`${ruta}`);
   };
 
   return (
@@ -35,7 +35,7 @@ function SeccionInicio() {
           </button>
         ))}
 
-        <button className="contenedor-opciones_opcion" id="botonSalir">
+        <button className="contenedor-opciones_opcion" id="botonSalir" onClick={() => navegarA('/registro')}>
           Salir
         </button>
       </div>

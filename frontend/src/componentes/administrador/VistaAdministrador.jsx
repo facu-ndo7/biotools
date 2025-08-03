@@ -82,11 +82,11 @@ function Administrador() {
       navegar(ruta);
     };
 
-    document.getElementById('menu-inicio').addEventListener('click', () => cerrarMenuYNavegar('/'));
-    document.getElementById('menu-productos').addEventListener('click', () => cerrarMenuYNavegar('/productos'));
-    document.getElementById('menu-pedidos').addEventListener('click', () => cerrarMenuYNavegar('/pedidos'));
-    document.getElementById('menu-clientes').addEventListener('click', () => cerrarMenuYNavegar('/clientes'));
-    document.getElementById('menu-reclamos').addEventListener('click', () => cerrarMenuYNavegar('/reclamos'));
+    document.getElementById('menu-inicio').addEventListener('click', () => cerrarMenuYNavegar(''));
+    document.getElementById('menu-productos').addEventListener('click', () => cerrarMenuYNavegar('productos'));
+    document.getElementById('menu-pedidos').addEventListener('click', () => cerrarMenuYNavegar('pedidos'));
+    document.getElementById('menu-clientes').addEventListener('click', () => cerrarMenuYNavegar('clientes'));
+    document.getElementById('menu-reclamos').addEventListener('click', () => cerrarMenuYNavegar('reclamos'));
 
     const cerrarToast = (e) => {
       const popup = Swal.getPopup();
@@ -124,12 +124,12 @@ function Administrador() {
       </header>
 
       <Routes>
-        <Route path="/" element={<SeccionInicio />} />
-        <Route path="/productos" element={<SeccionProductos />} />
-        <Route path="/pedidos" element={<SeccionPedidos />} />
-        <Route path="/clientes" element={<SeccionClientes />} />
-        <Route path="/reclamos" element={<SeccionReclamos />} />
-        <Route path="/agregar-productos" element={<AgregarProducto />} />
+        <Route path="" element={<SeccionInicio />} />
+        <Route path="productos" element={<SeccionProductos />} />
+        <Route path="pedidos" element={<SeccionPedidos />} />
+        <Route path="clientes" element={<SeccionClientes />} />
+        <Route path="reclamos" element={<SeccionReclamos />} />
+        <Route path="agregar-productos" element={<AgregarProducto />} />
       </Routes>
     </>
   );

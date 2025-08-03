@@ -9,15 +9,17 @@ function Producto ({id, imagen, nombre, precio, profesion}) {
 
     function verMas () {
         let producto = id;
+        let area = profesion;
         
         sessionStorage.setItem('productoId', producto);
-        navegar('/inicio/ver-mas');
+        sessionStorage.setItem('profesion', area);
+        navegar('/ver-mas');
     }
 
     return(
         <>
         <div className="contenedor-producto">
-            <img src={GotaBiotools} id="gotaBiotools"/> {/* Cambiar a la izquierda */}
+            <img src={GotaBiotools} id="gotaBiotools"/>
             <img src={imagen} className="contenedor-producto_imagen"/>
             <h3 className="contenedor-producto_informacion">{nombre}</h3>
             <p className="contenedor-producto_informacion">${precio}</p>

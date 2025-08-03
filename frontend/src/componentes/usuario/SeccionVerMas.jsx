@@ -3,13 +3,16 @@ import Swal from "sweetalert2";
 import { useNavigate } from 'react-router-dom';
 
 import ColoresOpcion from "./ColoresOpcion";
+import Producto from "./Producto.jsx";
 
 function SeccionVerMas () {
     const navigate = useNavigate();
     const productoId = sessionStorage.getItem('productoId');
+    const profesion = sessionStorage.getItem('profesion');
     const [informacion, setInformacion] = useState(null);
     const [cantidad, setCantidad] = useState(1);
     const [colorSeleccionado, setColorSeleccionado] = useState(null);
+    const [relaciones, setRelaciones] = useState([]);
 
     function agregarCarrito(nombre, producto_id, imagen, precio, cantidad) {
         if (!colorSeleccionado) {
@@ -45,7 +48,7 @@ function SeccionVerMas () {
             timerProgressBar: true
         }).then((result) => {
             if (result.isConfirmed) {
-                navigate('/inicio/carrito');
+                navigate('/carrito');
             }
         });
     }
@@ -69,8 +72,29 @@ function SeccionVerMas () {
         }
     }
 
+    async function productosRelacionados () {
+        try {
+            const request = await fetch('http://localhost:8080/API/index.php/productos-relacionados', {
+                method: 'POST',
+                headers: {'Content-type':'application/json'},
+                body: JSON.stringify({profesion : parseInt(profesion)})
+            })
+
+            if (!request.ok) throw new Error('Error en la solicitud');
+
+            const productos_relacionados = await request.json();
+
+            setRelaciones(productos_relacionados);
+
+            console.log(relaciones);
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
     useEffect(() => {
         productoVer();
+        productosRelacionados();
     }, []);
 
     return (
@@ -113,6 +137,24 @@ function SeccionVerMas () {
                     <div className="contenedor-verMas_descripcion">
                         <p className="contenedor-verMas_descripcionP">{informacion.descripcion}</p>
                     </div>
+
+                    {relaciones.length > 0 && (
+                        <div>
+                            <h3>Productos relacionados</h3>
+
+                            {relaciones.map(productoRelacionado => {
+                                return(
+                                    <Producto
+                                        id={productoRelacionado.id}
+                                        imagen={`http://localhost:8080/API/controladores/productos/entradas/${productoRelacionado.imagen}`}
+                                        nombre={productoRelacionado.nombre}
+                                        precio={productoRelacionado.precio}
+                                        profesion={productoRelacionado.profesion}
+                                    />
+                                )
+                            })}
+                        </div>
+                    )}
                 </>
             ) : (
                 <p>Cargando información...</p>

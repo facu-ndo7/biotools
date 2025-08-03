@@ -14,11 +14,11 @@ function App() {
 
   return (
     <> 
-      {/* <Administrador /> */}
 
         <Routes>
-          <Route path='/' element={<Register/>}/>
-          <Route path='/inicio/*' element={<Usuario/>}/>
+          <Route path='/*' element={<Usuario/>}/>
+          <Route path='/registro' element={<Register/>}/>
+          <Route path='/administrador/*' element={<Administrador/>}/>
         </Routes>
     </>
   )

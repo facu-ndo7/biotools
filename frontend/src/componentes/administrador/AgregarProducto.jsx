@@ -176,7 +176,7 @@ function AgregarProducto() {
               Swal.fire("Error", "No se ha añadido el producto", "error");
             } else {
               Swal.fire("Éxito", "Producto añadido con éxito", "success").then(() =>
-                navegarA("/productos")
+                navegarA("/administrador/productos")
               );
             }
           })

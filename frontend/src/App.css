@@ -127,6 +127,28 @@ html {
   z-index: -1;
 }
 
+.paginacion {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 0.5em;
+  margin-top: 3%;
+}
+
+.paginacion-opciones {
+  width: 2em;
+  height: 2em;
+  border-radius: 50px;
+  border: none;
+  color: #9ED9D2;
+  background-color: #FFFFFF;
+}
+
+.pagina-activa {
+  background-color: #9ED9D2;
+  color: #FFFFFF;
+}
+
 
  /* buscador */
 
