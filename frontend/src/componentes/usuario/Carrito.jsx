@@ -9,7 +9,7 @@ function Carrito ({onClick}) {
             <p className="contenedor-contadorProductos_cantidad">0</p>
         </div>
 
-        <img className='cabecera-imagen_icono' src={LogoCarrito} onClick={onClick}/>
+        <img className='cabecera-imagen_icono' src={LogoCarrito} onClick={onClick} style={{cursor: "pointer"}}/>
         </>
     )
 }

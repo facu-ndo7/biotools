@@ -1,6 +1,16 @@
 import React from "react";
+import Eliminar_Carrito from '../../iconos/icono_basurero.png';
 
-function ProductoCarrito({ imagen, nombre, color, cantidad, precio, onCantidadChange }) {
+function ProductoCarrito({
+  producto_id,
+  imagen,
+  nombre,
+  color,
+  cantidad,
+  precio,
+  onCantidadChange,
+  onEliminar // ✅ nueva prop
+}) {
   const handleChange = (e) => {
     const nuevaCantidad = parseInt(e.target.value);
     if (!isNaN(nuevaCantidad) && nuevaCantidad > 0) {
@@ -15,11 +25,26 @@ function ProductoCarrito({ imagen, nombre, color, cantidad, precio, onCantidadCh
       </div>
 
       <div className="productoCarrito-contenedorInformacion">
-        <p className="productoCarrito-contenedorInformacion_descripcion">{nombre} - {color}</p>
+        <p className="productoCarrito-contenedorInformacion_descripcion">
+          {nombre} - {color}
+        </p>
+        <p className="cantidad_precio">{cantidad}x ${precio}</p>
+      </div>
 
-        <input type="number" value={cantidad} onChange={handleChange} min="1" className="productoCarrito-contenedorInformacion_cantidad" />
-
-        <p>{cantidad}x ${precio}</p>
+      <div className="b">
+        <input
+          type="number"
+          value={cantidad}
+          onChange={handleChange}
+          min="1"
+          className="productoCarrito-contenedorInformacion_cantidad"
+        />
+        <img
+          src={Eliminar_Carrito}
+          className="icono_borrar-carrito"
+          onClick={onEliminar}
+          alt="Eliminar"
+        />
       </div>
     </div>
   );

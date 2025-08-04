@@ -1,8 +1,5 @@
 /*? investigar más esta sección */
 
-hr {
-  width: 80%;
-}
 
 
 input[type=number]::-webkit-outer-spin-button,
@@ -404,24 +401,94 @@ html {
 
 /* carrito */
 
+.seccion_carrito-titulo {
+  color: #73C8BE;
+  font-size: 150%;
+  margin-top: 7%;
+  margin-left: 2%;
+}
+
+.a {
+  border: rgb(191, 191, 191) solid 1px;
+}
+
 .producto-carrito {
   margin-top: 5%;
-  border: solid gray 1px;
   display: flex;
+  border-bottom: rgb(191, 191, 191) solid 2px;
 }
 
 .productoCarrito-contenedorImagen, .productoCarrito-contenedorImagen_imagen {
   width: 100px;
   height: 7em;
+  margin-bottom: 2%;
 }
 
+.productoCarrito-contenedorInformacion{
+  width: 60%;
+}
+
+.productoCarrito-contenedorInformacion_descripcion {
+  display: inline;
+  margin-left: 3%;
+}
+
+.cantidad_precio {
+  margin-left: 3%;
+  margin-top: 20%;
+}
 
 .productoCarrito-contenedorInformacion_cantidad {
-  width: 15%;
+  width: 58%;
+  height: 35%;
+  display: block;
+  border-radius: 7px;
   text-align: center;
-  margin-left: 2%;
-  margin-right: 2%;
 }
+
+.icono_borrar-carrito {
+  cursor: pointer;
+  width: 34%;
+  height: 25%;
+  margin-top: 10%;
+}
+
+.b {
+  width: 23%;
+  margin-left: 10%;
+}
+
+.contenedor_carrito-total {
+  margin-top: 5%;
+}
+
+.carrito_total {
+  display: inline;
+  color: #73C8BE;
+  font-size: 30px;
+  font-weight: bold;
+  margin-left: 2%;
+  margin-right: 40%;
+}
+
+.carrito_total-suma {
+  display: inline;
+  margin-left: 10%;
+  margin-right: 10%;
+  font-size: 25px;
+}
+
+.boton_finalizarCompra {
+  width: 90%;
+  background-color: #FFC281;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 30px;
+  font-size: 26px;
+  margin-left: 5%;
+  margin-top: 10%;
+}
+
 
 /* formulario */
 

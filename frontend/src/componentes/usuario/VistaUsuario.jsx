@@ -66,14 +66,14 @@ function Usuario() {
         {ubicacion.pathname === '/' ? (
           <>
             <img className='cabecera-imagen_logo' src={BiotoolsHeader} alt="Logo Biotools" />
-            <img className='cabecera-imagen_icono' src={LogoUsuario} alt="Icono Usuario" />
+            <img className='cabecera-imagen_icono' src={LogoUsuario} alt="Icono Usuario" style={{cursor: "pointer"}}/>
             <Carrito onClick={() => navegar('/carrito')} />
           </>
         ) : (
           <>
             <img className="verMas-imagen_menu" src={LogoMenu} alt="Icono Menú" onClick={desplegarMenu} />
             <img className='verMas-imagen_logo' src={BiotoolsHeader} alt="Logo Biotools" onClick={() => navegar('/')} />
-            <img className='verMas-imagen_icono' src={LogoUsuario} alt="Icono Usuario" />
+            <img className='verMas-imagen_icono' src={LogoUsuario} alt="Icono Usuario"  style={{cursor: "pointer"}}/>
             <Carrito onClick={() => navegar('/carrito')} />
           </>
         )}

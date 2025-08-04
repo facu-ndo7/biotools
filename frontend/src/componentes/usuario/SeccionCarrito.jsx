@@ -20,50 +20,65 @@ function SeccionCarrito() {
     localStorage.setItem("carrito", JSON.stringify(nuevosPedidos));
   };
 
+  const eliminarProducto = (id) => {
+    const nuevosPedidos = pedidos.filter(producto => producto.producto_id !== id);
+    setPedidos(nuevosPedidos);
+    localStorage.setItem("carrito", JSON.stringify(nuevosPedidos));
+  };
 
-  const finalizarCompra = async() => {
+  const finalizarCompra = async () => {
     try {
       const peticion = await fetch('http://localhost:8080/API/index.php/usuario-autenticar', {
         method: 'GET',
         credentials: 'include'
-      })
+      });
 
       if (!peticion.ok) throw new Error('Error al solicitar token');
 
       const respuesta = await peticion.json();
 
       if (respuesta.token) {
-        navegar('/factura')
+        navegar('/factura');
       } else {
-        navegar('/registro')
+        navegar('/registro');
       }
+    } catch (error) {
+      console.error(error);
     }
-    catch (error) {
-      console.error(error)
-    } 
-  }
+  };
+
+  const total = pedidos.reduce((suma, producto) => suma + producto.precio * producto.cantidad, 0);
 
   return (
     <>
-      <h1>Carrito de compras</h1>
+      <h1 className="seccion_carrito-titulo">CARRITO DE COMPRAS</h1>
+
+      <div className="a"></div>
 
       {pedidos.length > 0 ? (
         pedidos.map((producto, index) => (
           <ProductoCarrito
             key={index}
+            producto_id={producto.producto_id}
             imagen={`http://localhost:8080/API/controladores/productos/entradas/${producto.imagen}`}
             nombre={producto.nombre || producto.producto}
             color={producto.color}
             cantidad={producto.cantidad}
             precio={producto.precio}
             onCantidadChange={(nuevaCantidad) => actualizarCantidad(index, nuevaCantidad)}
+            onEliminar={() => eliminarProducto(producto.producto_id)} 
           />
         ))
       ) : (
         <p>No hay productos en el carrito.</p>
       )}
 
-      <button onClick={finalizarCompra}>Finalizar compra</button>
+      <div className="contenedor_carrito-total">
+        <p className="carrito_total">Total</p>
+        <p className="carrito_total-suma">${total.toFixed(2)}</p>
+      </div>
+
+      <button onClick={finalizarCompra} className="boton_finalizarCompra">Finalizar compra</button>
     </>
   );
 }
