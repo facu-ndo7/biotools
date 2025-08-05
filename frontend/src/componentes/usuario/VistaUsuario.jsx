@@ -13,6 +13,10 @@ import LogoUsuario from '../../iconos/usuario.png';
 import BiotoolsFooter from '../../imagenes/BIOTOOLS-22.svg';
 import Carrito from "./Carrito";
 
+import Instagram from '../../iconos/logo_instagram.png';
+import Whatsapp from '../../iconos/logo_whatsapp.png';
+import Facebook from '../../iconos/logo_facebook.png';
+
 function Usuario() {
   const ubicacion = useLocation();
   const navegar = useNavigate();
@@ -87,7 +91,11 @@ function Usuario() {
       </Routes>
 
       <footer className='footer' id='contacto'>
-        <img className='cabecera-imagen_logo' src={BiotoolsFooter} alt="Logo Biotools Footer" />
+        <img className='cabecera-imagen_logoFooter' src={BiotoolsFooter} alt="Logo Biotools Footer" />
+
+        <img src={Whatsapp} className="redes_sociales"/>
+        <img src={Instagram} className="redes_sociales"/>
+        <img src={Facebook} className="redes_sociales"/>
       </footer>
     </>
   );

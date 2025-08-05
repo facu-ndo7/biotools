@@ -145,12 +145,17 @@ function SeccionFactura() {
                   </tr>
                 ))
               )}
+
+              <tr>
+                <td><strong>TOTAL </strong></td>
+                <td>${total.toFixed(2)}</td>
+              </tr>
             </tbody>
           </table>
-
-          <p><strong>Total: </strong>${total.toFixed(2)}</p>
         </div>
       </div>
+
+      <h1 className="formulario-titulo">Método de pago</h1>
 
       <Accordion>
         <Accordion.Item eventKey="0">

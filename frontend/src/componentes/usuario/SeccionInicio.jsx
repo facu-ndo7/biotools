@@ -50,10 +50,7 @@ function SeccionInicio() {
       </div>
 
       <div className="seccion-productos" id="productos">
-        <Buscador onBuscar={(texto) => {
-          setPaginaActual(1); // Reinicia a la primera página al buscar
-          setTextoBusqueda(texto);
-        }} />
+        <Buscador />
 
         {cargando ? (
           <Carga />

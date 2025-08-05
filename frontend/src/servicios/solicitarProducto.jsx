@@ -12,9 +12,23 @@ export async function solicitarProductos(pagina = 1, limite = 8, busqueda = "") 
     }
 
     const data = await respuesta.json();
-    return data; // { total, productos }
+    return data;
   } catch (error) {
     console.error("Error:", error);
+    return null;
+  }
+}
+
+export async function solicitarProductosAdministrador() {
+  try {
+    const peticion = await fetch('http://localhost:8080/API/index.php/productos-solicitarAdministrador');
+
+    if (!peticion.ok) throw new Error('Error al procesar la solicitud');
+
+    return peticion.json();
+    
+  } catch (error) {
+    console.error(error);
     return null;
   }
 }

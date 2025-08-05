@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ProductoAdministrador from "./ProductoAdministrador.jsx";
-import { solicitarProductos } from "../../servicios/solicitarProducto.jsx";
+import { solicitarProductosAdministrador } from "../../servicios/solicitarProducto.jsx";
 
 function SeccionProductos() {
   const navegar = useNavigate();
@@ -11,7 +11,7 @@ function SeccionProductos() {
   useEffect(() => {
     const cargarProductos = async () => {
       try {
-        const data = await solicitarProductos();
+        const data = await solicitarProductosAdministrador();
         if (data) setProductos(data);
       } catch (error) {
         console.error("Error al cargar productos:", error);
@@ -27,20 +27,22 @@ function SeccionProductos() {
     <>
       <h1 className="seccionTitulo">PRODUCTOS</h1>
 
-      {cargando ? (
-        <p>Cargando productos...</p>
-      ) : productos.length > 0 ? (
-        productos.map((producto) => (
-          <ProductoAdministrador
-            key={producto.id}
-            imagen={`http://localhost:8080/API/controladores/productos/entradas/${producto.imagen}`}
-            id={producto.id}
-            cantidad={producto.stock}
-          />
-        ))
-      ) : (
-        <p>No hay productos disponibles.</p>
-      )}
+      <div className="contenedor_productos">
+        {cargando ? (
+          <p>Cargando productos...</p>
+        ) : productos.length > 0 ? (
+          productos.map((producto) => (
+            <ProductoAdministrador
+              key={producto.id}
+              imagen={`http://localhost:8080/API/controladores/productos/entradas/${producto.imagen}`}
+              id={producto.id}
+              cantidad={producto.stock}
+            />
+          ))
+        ) : (
+          <p>No hay productos disponibles.</p>
+        )}
+      </div>
 
       <button
         onClick={() => navegar("/administrador/agregar-productos")}

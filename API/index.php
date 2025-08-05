@@ -9,6 +9,7 @@ $rutas = [
     '/API/index.php/usuarios-solicitar'      => 'controladores/usuarios/salidas/enviar_usuarios.php',
     '/API/index.php/productos-agregar'       => 'controladores/productos/entradas/agregar_producto.php',
     '/API/index.php/productos-solicitar'     => 'controladores/productos/salidas/enviar_productos.php',
+    '/API/index.php/productos-solicitarAdministrador'   => 'controladores/productos/salidas/enviar_productosAdministrador.php',
     '/API/index.php/productos-relacionados'  => 'controladores/productos/salidas/enviar_productos-relacionados.php',
     '/API/index.php/productos-eliminar'      => 'controladores/productos/actualizaciones/eliminar_producto.php',
     '/API/index.php/pedidos-solicitar'       => 'controladores/pedidos/salidas/enviar_pedidos.php',

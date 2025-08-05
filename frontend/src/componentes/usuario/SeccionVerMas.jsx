@@ -2,8 +2,12 @@ import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import { useNavigate } from 'react-router-dom';
 
+
 import ColoresOpcion from "./ColoresOpcion";
 import Producto from "./Producto.jsx";
+
+import Flecha_izquierda from '../../iconos/flecha_izquierda.png';
+import Flecha_derecha from '../../iconos/flecha_derecha.png';
 
 function SeccionVerMas () {
     const navigate = useNavigate();
@@ -13,6 +17,10 @@ function SeccionVerMas () {
     const [cantidad, setCantidad] = useState(1);
     const [colorSeleccionado, setColorSeleccionado] = useState(null);
     const [relaciones, setRelaciones] = useState([]);
+    const [pagina, setPagina] = useState(0); // <- NUEVO
+
+    const productosPorPagina = 2;
+    const totalPaginas = Math.ceil(relaciones.length / productosPorPagina);
 
     function agregarCarrito(nombre, producto_id, imagen, precio, cantidad) {
         if (!colorSeleccionado) {
@@ -39,7 +47,7 @@ function SeccionVerMas () {
 
         Swal.fire({
             toast: true,
-            position: 'top-end',
+            position: 'top',
             icon: 'success',
             title: `"${nombre}" se ha añadido a tu carrito`,
             showConfirmButton: true,
@@ -77,16 +85,16 @@ function SeccionVerMas () {
             const request = await fetch('http://localhost:8080/API/index.php/productos-relacionados', {
                 method: 'POST',
                 headers: {'Content-type':'application/json'},
-                body: JSON.stringify({profesion : parseInt(profesion)})
-            })
+                body: JSON.stringify({
+                    profesion : parseInt(profesion),
+                    producto_id : productoId
+                })
+            });
 
             if (!request.ok) throw new Error('Error en la solicitud');
 
             const productos_relacionados = await request.json();
-
             setRelaciones(productos_relacionados);
-
-            console.log(relaciones);
         } catch (error) {
             console.error(error);
         }
@@ -96,6 +104,8 @@ function SeccionVerMas () {
         productoVer();
         productosRelacionados();
     }, []);
+
+    const productosMostrados = relaciones.slice(pagina * productosPorPagina, (pagina + 1) * productosPorPagina);
 
     return (
         <>
@@ -140,19 +150,35 @@ function SeccionVerMas () {
 
                     {relaciones.length > 0 && (
                         <div>
-                            <h3>Productos relacionados</h3>
+                            <h3 className='productosRelacionados-titulo'>Productos relacionados</h3>
 
-                            {relaciones.map(productoRelacionado => {
-                                return(
+                            <div className='contenedor_productosRelacionados'>
+
+                                <img 
+                                    src={Flecha_izquierda}
+                                    className="contenedor_productosRelacionados-btn"
+                                    onClick={() => setPagina(p => Math.max(0, p - 1))}
+                                    disabled={pagina === 0}
+                                />
+
+                                {productosMostrados.map(productoRelacionado => (
                                     <Producto
+                                        key={productoRelacionado.id}
                                         id={productoRelacionado.id}
                                         imagen={`http://localhost:8080/API/controladores/productos/entradas/${productoRelacionado.imagen}`}
                                         nombre={productoRelacionado.nombre}
                                         precio={productoRelacionado.precio}
                                         profesion={productoRelacionado.profesion}
                                     />
-                                )
-                            })}
+                                ))}
+
+                                <img 
+                                    src={Flecha_derecha}
+                                    className="contenedor_productosRelacionados-btn"
+                                    onClick={() => setPagina(p => Math.min(totalPaginas - 1, p + 1))}
+                                    disabled={pagina === totalPaginas - 1}
+                                />
+                            </div>
                         </div>
                     )}
                 </>

@@ -16,11 +16,11 @@ import logoMenu from "../../iconos/icono_menu.png";
 import logoMenuAzul from "../../iconos/icono_menuUsuario.png";
 
 const fondosPorRuta = {
-  "/pedidos": "linear-gradient(#FFC281, #FFFFFF)",
-  "/clientes":
+  "/administrador/pedidos": "linear-gradient(#FFC281, #FFFFFF)",
+  "/administrador/clientes":
     "linear-gradient(90deg, rgba(209, 193, 220, 1) 29%, rgba(163, 179, 204, 1) 80%, rgba(146, 174, 198, 1) 100%, rgba(164, 198, 169, 1) 93%, rgba(115, 200, 190, 1) 100%)",
-  "/reclamos": "pink",
-  "/agregar-productos": "linear-gradient(#FFFFFF, rgb(130, 223, 212))",
+  "/administrador/reclamos": "pink",
+  "/administrador/agregar-productos": "linear-gradient(#FFFFFF, rgb(130, 223, 212))",
   default: "linear-gradient(#73C8BE, #FFFFFF)",
 };
 

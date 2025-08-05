@@ -6,8 +6,8 @@ $data = json_decode(file_get_contents('php://input'), true);
 
 $productos_relacionados = [];
 
-$peticion = $conexion->prepare('SELECT * FROM productos WHERE productos.profesion = ?');
-$peticion->bind_param('i', $data['profesion']);
+$peticion = $conexion->prepare('SELECT * FROM productos WHERE productos.profesion = ? AND productos.id != ?');
+$peticion->bind_param('ii', $data['profesion'], $data['producto_id']);
 
 if ($peticion->execute()) {
     $resultado = $peticion->get_result();

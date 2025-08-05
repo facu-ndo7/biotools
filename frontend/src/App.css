@@ -195,7 +195,8 @@ html {
   border: black solid 1px;
   border-radius: 12px;
   width: 8rem;
-  height: 8rem;
+  height: 150px;
+  overflow-y: auto;
   background-color: #FFFFFF;
   margin-left: 6.3%;
   position: absolute;
@@ -210,6 +211,11 @@ html {
 
 
  /* productos */
+
+.contenedor_productos {
+  overflow-y: scroll;
+  height: 500px;
+}
 
 .contenedor-productoAdministrador{
   position: relative;
@@ -342,9 +348,9 @@ html {
 }
 
 .verMas-informacion_cantidad {
-  width: 10%;
+  width: 15%;
   display: inline;
-  margin-left: 54%;
+  margin-left: 50%;
   font-size: 130%;
   text-align: center;
   border-radius: 12px;
@@ -398,6 +404,22 @@ html {
   margin-bottom: 8%;
 }
 
+.contenedor_productosRelacionados {
+  display: flex; 
+  justify-content: center;
+  align-items: center;
+}
+
+.contenedor_productosRelacionados-btn {
+  cursor: pointer;
+  width: 10%;
+}
+
+.productosRelacionados-titulo {
+  margin-left: 20%;
+  margin-top: 6%;
+  margin-bottom: 2%;
+}
 
 /* carrito */
 
@@ -467,14 +489,14 @@ html {
   color: #73C8BE;
   font-size: 30px;
   font-weight: bold;
-  margin-left: 2%;
-  margin-right: 40%;
+  margin-left: 6%;
+  margin-right: 34%;
 }
 
 .carrito_total-suma {
   display: inline;
-  margin-left: 10%;
-  margin-right: 10%;
+  margin-left: 5%;
+  margin-right: 6%;
   font-size: 25px;
 }
 
@@ -487,6 +509,7 @@ html {
   font-size: 26px;
   margin-left: 5%;
   margin-top: 10%;
+  margin-bottom: 55%;
 }
 
 
@@ -499,6 +522,9 @@ html {
 
 .formulario-titulo {
   color: #73C8BE;
+  margin-top: 6%;
+  margin-bottom: 2%;
+  margin-left: 3%;
 }
 
 .formulario-info {
@@ -509,6 +535,44 @@ html {
   width: 100%;
   margin-bottom: 3%;
 }
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+thead {
+  background-color: #f5f5f5;
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  font-weight: bold;
+  color: #333;
+}
+
+tbody tr:hover {
+  background-color: #f0f0f0;
+}
+
+tbody td {
+  color: #555;
+}
+
+td[colspan="2"] {
+  text-align: center;
+  font-style: italic;
+  color: #999;
+}
+
 
 
 /* SECCION ADMINISTRADOR */
@@ -855,7 +919,10 @@ html {
   background-color: #EFEFEF;
   width: 90vw;
   margin: auto;
+  margin-top: 10%;
   border-radius: 12px;
+  height: 350px;
+  overflow-y: auto;
 }
 
 .componenteCliente {
@@ -883,6 +950,23 @@ html {
   margin-right: 14%;
   justify-content: flex-end;
   cursor: pointer;
+}
+
+.footer {
+  margin-top: 22%;
+  height: 7rem;
+  background-color: #73C8BE;
+}
+
+.cabecera-imagen_logoFooter {
+  width: 40%;
+  margin-left: 7%;
+  margin-right: 10%;
+}
+
+.redes_sociales {
+  width: 7%;
+  margin-left: 4%;
 }
 
 @keyframes deslizar-izquierda {
