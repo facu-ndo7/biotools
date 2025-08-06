@@ -7,15 +7,6 @@ if (!isset($data) || empty($data)) {
     die('No se han enviado los datos requeridos');
 }
 
-if ($data['usuario'] === 'biomimetica' && $data['contrasena'] === 'biotools2025LYF') {
-    echo json_encode([
-        'estado' => 'loggeado con exito',
-        'rol'    => 'admin'
-    ]);
-
-    exit;
-}
-
 require 'configuracion/base_de_datos.php';
 
 $contrasena = password_hash($data['contrasena'], PASSWORD_DEFAULT);
@@ -31,7 +22,6 @@ if ($peticion->execute()) {
 
     echo json_encode([
         'estado' => 'loggeado con exito',
-        'rol'    => 'user'
     ]);
 } else {
     echo json_encode([]);

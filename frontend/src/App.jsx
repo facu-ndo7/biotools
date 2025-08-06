@@ -7,7 +7,7 @@ import { Routes, Route } from "react-router-dom";
 
 import Administrador from './componentes/administrador/VistaAdministrador';
 import Usuario from './componentes/usuario/VistaUsuario';
-import Register from './componentes/Login_Register';
+import { Register, Login } from './componentes/Login_Register';
 
 function App() {
 
@@ -17,6 +17,7 @@ function App() {
 
         <Routes>
           <Route path='/*' element={<Usuario/>}/>
+          <Route path='/login' element={<Login/>}/>
           <Route path='/registro' element={<Register/>}/>
           <Route path='/administrador/*' element={<Administrador/>}/>
         </Routes>

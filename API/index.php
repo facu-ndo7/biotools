@@ -4,7 +4,8 @@ require 'configuracion/headers.php';
 $solicitud = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
 $rutas = [
-    '/API/index.php/usuarios-registrar'      => 'controladores/usuarios/entradas/registrar.php',
+    '/API/index.php/usuarios-registrar'      => 'controladores/usuarios/entradas/registrar_usuario.php',
+    '/API/index.php/usuarios-verificar'      => 'controladores/usuarios/salidas/verificar_usuario.php',
     '/API/index.php/usuario-autenticar'      => 'controladores/usuarios/salidas/autenticar_usuario.php',
     '/API/index.php/usuarios-solicitar'      => 'controladores/usuarios/salidas/enviar_usuarios.php',
     '/API/index.php/productos-agregar'       => 'controladores/productos/entradas/agregar_producto.php',

@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ProductoCarrito from "./ProductoCarrito";
 
+import Carrito_vacio from '../../iconos/icono_carritoVacio.png';
+
 function SeccionCarrito() {
   const [pedidos, setPedidos] = useState([]);
   const navegar = useNavigate();
@@ -40,7 +42,7 @@ function SeccionCarrito() {
       if (respuesta.token) {
         navegar('/factura');
       } else {
-        navegar('/registro');
+        navegar('/login');
       }
     } catch (error) {
       console.error(error);
@@ -70,7 +72,10 @@ function SeccionCarrito() {
           />
         ))
       ) : (
-        <p>No hay productos en el carrito.</p>
+        <div className="contenedor_carritoVacio">
+          <img src={Carrito_vacio} className="contenedor_carritoVacio-icono" />
+          <p className="contenedor_carritoVacio-mensaje">El carrito de compras está vacío.</p>
+        </div>
       )}
 
       <div className="contenedor_carrito-total">

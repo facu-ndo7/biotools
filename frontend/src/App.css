@@ -15,6 +15,61 @@ html {
   scroll-behavior: smooth;
 }
 
+/* LOGIN */
+
+.contenedor_login {
+  margin: auto;
+  width: 87%;
+}
+
+.contenedor_login-titulo {
+  color: #8D8D8D;
+  font-weight: bold;
+  font-size: 23px;
+}
+
+.contenedor_login-input {
+  display: block;
+  width: 100%;
+}
+
+.contenedor_login-opcionContraseña {
+  margin-left: 46%;
+  font-style: italic;
+  cursor: pointer;
+  margin-top: 2%;
+}
+
+.contenedor_login-btn {
+  display: block;
+  background-color: #73C8BE;
+  color: #FFFFFF;
+  border-radius: 25px;
+  border: none;
+  width: 58%;
+  height: 33px;
+  font-size: 1.2em;
+  margin: auto;
+  font-weight: bold;
+  margin-top: 10%;
+  margin-bottom: 8%;
+}
+
+#pregunta-cuenta {
+  margin-left: 11.3%;
+}
+
+#crear-cuenta {
+  color: #73C8BE;
+  cursor: pointer;
+}
+
+.contenedor_login-opcionCrearCuenta {
+  display: inline;
+
+}
+
+
 /* SECCION USUARIO */
  
  /* inicio */
@@ -428,6 +483,29 @@ html {
   font-size: 150%;
   margin-top: 7%;
   margin-left: 2%;
+}
+
+.contenedor_carritoVacio {
+  border: solid #A1A1A1 1px;
+  border-radius: 30px;
+  width: 70%;
+  margin: 5% auto;
+  padding: 2%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.contenedor_carritoVacio-icono {
+  width: 40px;
+  height: auto;
+}
+
+.contenedor_carritoVacio-mensaje {
+  color: #A1A1A1;
+  font-style: italic;
+  font-size: 1.2em;
 }
 
 .a {
