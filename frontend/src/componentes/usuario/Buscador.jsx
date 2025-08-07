@@ -1,9 +1,12 @@
 import React, { useState, useRef, useEffect } from "react";
 import lupa from "../../iconos/buscador.png";
 
+import Carrito from "./Carrito";
+
 function Buscador() {
   const [filtrosVisibles, setFiltrosVisibles] = useState(false);
   const [profesiones, setProfesiones] = useState([]);
+
   const botonFiltrarRef = useRef(null);
   const contenedorFiltrosRef = useRef(null);
 
@@ -54,16 +57,18 @@ function Buscador() {
           FILTRAR
         </button>
 
-        <input
+        {/* <input
           type="text"
           className="contenedor-buscador_busqueda"
           placeholder="Buscar..."
-        />
+        /> */}
         <img
           src={lupa}
           className="contenedor-buscador_lupa"
           alt="Ícono de lupa"
         />
+
+        <Carrito className={"contenedor-contadorProductos_cantidad"}/>
       </div>
 
       {filtrosVisibles && (

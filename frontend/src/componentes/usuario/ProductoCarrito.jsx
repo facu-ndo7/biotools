@@ -9,7 +9,7 @@ function ProductoCarrito({
   cantidad,
   precio,
   onCantidadChange,
-  onEliminar // ✅ nueva prop
+  onEliminar
 }) {
   const handleChange = (e) => {
     const nuevaCantidad = parseInt(e.target.value);

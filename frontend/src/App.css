@@ -95,29 +95,8 @@ html {
 .cabecera-imagen_icono{
   width: 10%;
   height: 10%;
-  margin-right: 2%;
+  margin-left: 13%;
   margin-top: 3%;
-}
-
-.contenedor-contadorProductos {
-  background-color: #73C8BE;
-  position: absolute;
-  right: 14px;
-  top: 6px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-}
-
-.contenedor-contadorProductos_cantidad {
-  font-size: 1rem;
-  color: white;
-  margin: 0; 
-  padding: 0;
 }
 
 .menu {
@@ -127,7 +106,7 @@ html {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 3rem; 
+  gap: 2rem; 
 }
 
 .menu-opciones {
@@ -207,12 +186,15 @@ html {
 .contenedor-buscador {
   border-radius: 32px;
   width: 23rem;
-  height: 3em;
+  height: 60px;
+  top: 3px;
   margin: auto;
   background-color: #FFFFFF;
   box-shadow: 0px 0px 4px black ;
   text-align: center;
   display: flex;
+  position: sticky;
+  z-index: 777;
 }
 
 .contenedor-buscador_boton {
@@ -221,14 +203,15 @@ html {
   color: #FFFFFF;
   border-radius: 32px;
   font-size: 1.3em;
-  width: 6em;
-  height: 1.5em;
+  width: 38%;
+  height: 65%;
   margin-left: 3%;
-  margin-top: 2.5%;
+  margin-top: 3%;
   cursor: pointer;
+  font-weight: bold;
 }
 
-.contenedor-buscador_busqueda {
+/* .contenedor-buscador_busqueda {
   border: none;
   outline: none;
   width: 8.3em;
@@ -237,12 +220,13 @@ html {
   margin-left: 2%;
   margin-right: 2%;
   margin-top: 2.3%;
-}
+} */
 
 .contenedor-buscador_lupa {
-  margin-top: 1%;
-  width: 2.8em;
-  height: 2.5em;
+  margin-top: 3%;
+  margin-left: 28%;
+  width: 13%;
+  height: 58%;
   cursor: pointer;
 }
 
@@ -254,7 +238,8 @@ html {
   overflow-y: auto;
   background-color: #FFFFFF;
   margin-left: 6.3%;
-  position: absolute;
+  position: sticky;
+  top: 7%;
   z-index: 10;
 }
 
@@ -477,6 +462,37 @@ html {
 }
 
 /* carrito */
+
+.icono_carrito {
+  height: 75%;
+  margin-top: 2%;
+  z-index: 333;
+  position: relative;
+}
+
+.contenedor-contadorProductos_cantidad {
+  z-index: 444;
+  right: 4%;
+  top: 5%;
+  position: absolute;
+  background-color: #73C8BE;
+  color: #FFFFFF;
+  border-radius: 50px;
+  width: 7%;
+  height: 35%;
+}
+
+.contenedor-contadorProductos_cantidad-carrito {
+  z-index: 444;
+  right: 3%;
+  top: 0.3%;
+  position: absolute;
+  background-color: #73C8BE;
+  color: #FFFFFF;
+  border-radius: 50px;
+  width: 7%;
+  text-align: center;
+}
 
 .seccion_carrito-titulo {
   color: #73C8BE;
@@ -1033,7 +1049,6 @@ td[colspan="2"] {
 .footer {
   margin-top: 22%;
   height: 7rem;
-  background-color: #73C8BE;
 }
 
 .cabecera-imagen_logoFooter {

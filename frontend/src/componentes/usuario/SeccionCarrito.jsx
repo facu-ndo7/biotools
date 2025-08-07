@@ -53,7 +53,7 @@ function SeccionCarrito() {
 
   return (
     <>
-      <h1 className="seccion_carrito-titulo">CARRITO DE COMPRAS</h1>
+      <h1 className="seccion_carrito-titulo">MALETÍN DE COMPRAS</h1>
 
       <div className="a"></div>
 

@@ -30,8 +30,8 @@ function SeccionInicio() {
   return (
     <>
       <nav className="menu">
-        <a href="#" className="menu-opciones">INICIO</a>
-        <a href="#productos" className="menu-opciones">PRODUCTOS</a>
+        <a href="#" className="menu-opciones">PRODUCTOS</a>
+        <a href="#productos" className="menu-opciones">RECETARIO</a>
         <a href="#contacto" className="menu-opciones">CONTACTO</a>
       </nav>
 

@@ -64,21 +64,49 @@ function Usuario() {
     });
   }
 
+  function menuUsuario() {
+    Swal.fire({
+      toast: true,
+      position: 'top-end',
+      showCloseButton: false,
+      showConfirmButton: false,
+      html: `
+        <p id="menu-usuario" class="swal2-styled">Cerrar sesión</p>
+      `,
+      didOpen: () => {
+        const cerrarMenuYNavegar = (ruta) => {
+          Swal.close();
+          navegar(ruta);
+        };
+    
+        document.getElementById('menu-usuario').addEventListener('click', () => cerrarMenuYNavegar('/login'));
+    
+        const cerrarToast = (e) => {
+          const popup = Swal.getPopup();
+          if (popup && !popup.contains(e.target)) {
+            Swal.close();
+            document.removeEventListener('mousedown', cerrarToast);
+          }
+        };
+        document.addEventListener('mousedown', cerrarToast);
+      }
+    });
+  }
+
   return (
     <>
       <header className='cabecera'>
         {ubicacion.pathname === '/' ? (
           <>
             <img className='cabecera-imagen_logo' src={BiotoolsHeader} alt="Logo Biotools" />
-            <img className='cabecera-imagen_icono' src={LogoUsuario} alt="Icono Usuario" style={{cursor: "pointer"}}/>
-            <Carrito onClick={() => navegar('/carrito')} />
+            <img className='cabecera-imagen_icono' src={LogoUsuario} alt="Icono Usuario" style={{cursor: "pointer"}} onClick={() => menuUsuario()}/>
           </>
         ) : (
           <>
             <img className="verMas-imagen_menu" src={LogoMenu} alt="Icono Menú" onClick={desplegarMenu} />
             <img className='verMas-imagen_logo' src={BiotoolsHeader} alt="Logo Biotools" onClick={() => navegar('/')} />
-            <img className='verMas-imagen_icono' src={LogoUsuario} alt="Icono Usuario"  style={{cursor: "pointer"}}/>
-            <Carrito onClick={() => navegar('/carrito')} />
+            <img className='verMas-imagen_icono' src={LogoUsuario} alt="Icono Usuario"  style={{cursor: "pointer"}} onClick={() => menuUsuario()}/>
+            <Carrito className={"contenedor-contadorProductos_cantidad-carrito"} onClick={() => navegar('/carrito')} />
           </>
         )}
       </header>
