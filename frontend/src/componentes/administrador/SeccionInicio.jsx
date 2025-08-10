@@ -35,7 +35,7 @@ function SeccionInicio() {
           </button>
         ))}
 
-        <button className="contenedor-opciones_opcion" id="botonSalir" onClick={() => navegarA('/registro')}>
+        <button className="contenedor-opciones_opcion" id="botonSalir" onClick={() => navegarA('/login')}>
           Salir
         </button>
       </div>

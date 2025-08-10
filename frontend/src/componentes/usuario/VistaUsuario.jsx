@@ -20,18 +20,6 @@ import Facebook from '../../iconos/logo_facebook.png';
 function Usuario() {
   const ubicacion = useLocation();
   const navegar = useNavigate();
-  
-  useEffect(() => {
-    if (
-      ubicacion.pathname === '/ver-mas' || 
-      ubicacion.pathname === '/carrito' || 
-      ubicacion.pathname === '/factura'
-    ) {
-      document.body.style.background = 'white';
-    } else {
-      document.body.style.background = 'linear-gradient(to bottom, #73C8BE 0%, #FFFFFF 85%, #73C8BE 100%)';
-    }
-  }, [ubicacion.pathname]);
 
   function desplegarMenu() {
     Swal.fire({
@@ -65,32 +53,63 @@ function Usuario() {
   }
 
   function menuUsuario() {
-    Swal.fire({
-      toast: true,
-      position: 'top-end',
-      showCloseButton: false,
-      showConfirmButton: false,
-      html: `
-        <p id="menu-usuario" class="swal2-styled">Cerrar sesión</p>
-      `,
-      didOpen: () => {
-        const cerrarMenuYNavegar = (ruta) => {
-          Swal.close();
-          navegar(ruta);
-        };
-    
-        document.getElementById('menu-usuario').addEventListener('click', () => cerrarMenuYNavegar('/login'));
-    
-        const cerrarToast = (e) => {
-          const popup = Swal.getPopup();
-          if (popup && !popup.contains(e.target)) {
+    if (!localStorage.getItem('usuario')) {
+      Swal.fire({
+        toast: true,
+        position: 'top-end',
+        showCloseButton: false,
+        showConfirmButton: false,
+        html: `
+          <p id="menu-usuario" class="swal2-styled">Iniciar sesión</p>
+        `,
+        didOpen: () => {
+          const cerrarMenuYNavegar = (ruta) => {
             Swal.close();
-            document.removeEventListener('mousedown', cerrarToast);
-          }
-        };
-        document.addEventListener('mousedown', cerrarToast);
-      }
-    });
+            navegar(ruta);
+          };
+    
+          document.getElementById('menu-usuario').addEventListener('click', () => cerrarMenuYNavegar('/login'));
+    
+          const cerrarToast = (e) => {
+            const popup = Swal.getPopup();
+            if (popup && !popup.contains(e.target)) {
+              Swal.close();
+              document.removeEventListener('mousedown', cerrarToast);
+            }
+          };
+          document.addEventListener('mousedown', cerrarToast);
+        }
+      });
+    } else {
+      Swal.fire({
+        toast: true,
+        position: 'top-end',
+        showCloseButton: false,
+        showConfirmButton: false,
+        html: `
+          <p>¡Hola, ${localStorage.getItem('usuario')}!</p>
+          <p id="menu-usuario" class="swal2-styled">Cerrar sesión</p>
+        `,
+        didOpen: () => {
+          const cerrarMenuYNavegar = (ruta) => {
+            Swal.close();
+            navegar(ruta);
+            localStorage.removeItem('usuario');
+          };
+    
+          document.getElementById('menu-usuario').addEventListener('click', () => cerrarMenuYNavegar('/login'));
+    
+          const cerrarToast = (e) => {
+            const popup = Swal.getPopup();
+            if (popup && !popup.contains(e.target)) {
+              Swal.close();
+              document.removeEventListener('mousedown', cerrarToast);
+            }
+          };
+          document.addEventListener('mousedown', cerrarToast);
+        }
+      });
+    }
   }
 
   return (
@@ -103,7 +122,7 @@ function Usuario() {
           </>
         ) : (
           <>
-            <img className="verMas-imagen_menu" src={LogoMenu} alt="Icono Menú" onClick={desplegarMenu} />
+            <img className="verMas-imagen_menu" src={LogoMenu} alt="Icono Menú" onClick={desplegarMenu} style={{cursor: 'pointer'}} />
             <img className='verMas-imagen_logo' src={BiotoolsHeader} alt="Logo Biotools" onClick={() => navegar('/')} />
             <img className='verMas-imagen_icono' src={LogoUsuario} alt="Icono Usuario"  style={{cursor: "pointer"}} onClick={() => menuUsuario()}/>
             <Carrito className={"contenedor-contadorProductos_cantidad-carrito"} onClick={() => navegar('/carrito')} />

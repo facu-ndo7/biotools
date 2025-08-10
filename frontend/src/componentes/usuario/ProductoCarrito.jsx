@@ -28,7 +28,7 @@ function ProductoCarrito({
         <p className="productoCarrito-contenedorInformacion_descripcion">
           {nombre} - {color}
         </p>
-        <p className="cantidad_precio">{cantidad}x ${precio}</p>
+        <p className="cantidad_precio"><span id='cantidad-precio'>{cantidad}x</span> ${precio}</p>
       </div>
 
       <div className="b">

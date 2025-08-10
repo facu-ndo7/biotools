@@ -80,10 +80,16 @@ function SeccionCarrito() {
 
       <div className="contenedor_carrito-total">
         <p className="carrito_total">Total</p>
-        <p className="carrito_total-suma">${total.toFixed(2)}</p>
+        <div className="contenedor-carrito_total-suma">
+          <p className="carrito_total-suma">${total.toFixed(2)}</p>
+        </div>
       </div>
 
-      <button onClick={finalizarCompra} className="boton_finalizarCompra">Finalizar compra</button>
+      {total.toFixed(2) > 0 ? (
+        <button onClick={finalizarCompra} className="boton_finalizarCompra">Sellar maletín y pagar</button>
+      ) : (
+        <button disabled style={{backgroundColor: 'rgba(147, 147, 147, 1)'}} className="boton_finalizarCompra">Sellar maletín y pagar</button>
+      )}
     </>
   );
 }
