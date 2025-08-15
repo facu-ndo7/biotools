@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import Accordion from 'react-bootstrap/Accordion';
 import Swal from "sweetalert2";
 
 import SeccionInicio from "./SeccionInicio";
@@ -9,13 +10,15 @@ import SeccionFactura from "./SeccionFactura";
 
 import LogoMenu from '../../iconos/icono_menuUsuario.png';
 import BiotoolsHeader from '../../imagenes/BIOTOOLS-19.svg';
-import LogoUsuario from '../../iconos/usuario.png';
+import LogoUsuario from '../../iconos/usuario.svg';
 import BiotoolsFooter from '../../imagenes/BIOTOOLS-22.svg';
 import Carrito from "./Carrito";
 
 import Instagram from '../../iconos/logo_instagram.png';
 import Whatsapp from '../../iconos/logo_whatsapp.png';
 import Facebook from '../../iconos/logo_facebook.png';
+import Personaje_duda from '../../imagenes/personaje/personaje_duda.svg';
+import AccordionItem from "react-bootstrap/esm/AccordionItem";
 
 function Usuario() {
   const ubicacion = useLocation();
@@ -94,10 +97,13 @@ function Usuario() {
           const cerrarMenuYNavegar = (ruta) => {
             Swal.close();
             navegar(ruta);
-            localStorage.removeItem('usuario');
           };
     
-          document.getElementById('menu-usuario').addEventListener('click', () => cerrarMenuYNavegar('/login'));
+          document.getElementById('menu-usuario').addEventListener('click', function () {
+            localStorage.removeItem('usuario');
+            localStorage.removeItem('carrito');
+            cerrarMenuYNavegar('/login');
+          })
     
           const cerrarToast = (e) => {
             const popup = Swal.getPopup();
@@ -136,6 +142,25 @@ function Usuario() {
         <Route path="carrito" element={<SeccionCarrito />} />
         <Route path="factura" element={<SeccionFactura />} />
       </Routes>
+
+
+      {(ubicacion.pathname === '/' || ubicacion.pathname === '/ver-mas') && (
+        <>
+        <img src={Personaje_duda}/>
+
+        <Accordion>
+          <Accordion.Item eventKey="0">
+            <Accordion.Header>Quiénes somos</Accordion.Header>
+            <Accordion.Body>AAAAA</Accordion.Body>
+          </Accordion.Item>
+
+          <Accordion.Item eventKey="1">
+            <Accordion.Header>Preguntas frecuentes</Accordion.Header>
+            <Accordion.Body>AAAAA</Accordion.Body>
+          </Accordion.Item>
+        </Accordion>
+        </>
+      )}
 
       <footer className='footer' id='contacto'>
         <img className='cabecera-imagen_logoFooter' src={BiotoolsFooter} alt="Logo Biotools Footer" />
