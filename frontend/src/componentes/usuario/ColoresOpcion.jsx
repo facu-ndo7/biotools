@@ -1,22 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import Accordion from 'react-bootstrap/Accordion';
+import { useParams, useSearchParams } from 'react-router-dom';
 
 function ColoresOpcion({ onColorSeleccionado }) {
   const [coloresInfo, setColoresInfo] = useState([]);
   const [colorSeleccionado, setColorSeleccionado] = useState(null);
 
-  useEffect(() => {
-    solicitarColores();
-  }, []);
+  const { id } = useParams();
 
   async function solicitarColores() {
-    const producto_id = sessionStorage.getItem('productoId');
-
     try {
       const solicitud = await fetch('http://localhost:8080/API/index.php/colores', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: Number(producto_id) })
+        body: JSON.stringify({ id: Number(id) })
       });
 
       if (!solicitud.ok) throw new Error('Error al procesar la solicitud');
@@ -30,8 +27,12 @@ function ColoresOpcion({ onColorSeleccionado }) {
 
   function seleccionarColor(color) {
     setColorSeleccionado(color);
-    onColorSeleccionado(color); // enviar al padre
+    onColorSeleccionado(color);
   }
+
+  useEffect(() => {
+    solicitarColores();
+  }, [id]);
 
   return (
     <div className="container mt-4">

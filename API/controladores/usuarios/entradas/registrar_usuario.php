@@ -16,7 +16,7 @@ $responseKeys = json_decode($response, true);
 
 if (intval($responseKeys["success"]) !== 1) {
     echo json_encode(["error" => "Captcha inválido"]);
-    die('No pasó la prueba CAPTCHA');
+    exit;
 }
 
 require 'configuracion/base_de_datos.php';
@@ -29,11 +29,15 @@ $peticion = $conexion->prepare('INSERT INTO usuarios (nombre, contrasena, correo
 $peticion->bind_param('sssss', $data['usuario'], $contrasena, $data['correo'], $data['telefono'], $token);
 
 if ($peticion->execute()) {
+
+    $conexion->close();
+    
     setcookie('token', $token, time() + (86400 * 30), "/", "", false, true);
     echo json_encode([
         'estado' => 'loggeado con exito',
     ]);
 } else {
+    $conexion->close();
     echo json_encode([]);
 }
 ?>

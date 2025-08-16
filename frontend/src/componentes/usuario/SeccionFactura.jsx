@@ -59,32 +59,16 @@ function SeccionFactura() {
             console.log('Respuesta del servidor: ', respuesta);
 
             if (respuesta.status === 'approved') {
-              Swal.fire({
-                icon: 'success',
-                title: 'Pago exitoso',
-                text: `Tu pago ha sido procesado correctamente. Número de transacción: ${respuesta.id}`
-              });
               localStorage.removeItem("carrito");
               setCarrito([]);
-
-              navegar('/');
+              navegar('/mensaje');
             } else {
-              Swal.fire({
-                icon: 'error',
-                title: 'Pago fallido',
-                text: 'Tu pago no pudo ser procesado. Por favor, intenta de nuevo.'
-              });
-
+              navegar('/mensajeE');
               throw new Error('Pago no aprobado: ', respuesta.status);
             }
 
           } catch (error) {
             console.error('Error al enviar el pago:', error);
-            Swal.fire({
-              icon: 'error',
-              title: 'Error',
-              text: 'No se pudo procesar el pago. Inténtalo de nuevo más tarde.'
-            });
           }
           
         },
@@ -98,8 +82,20 @@ function SeccionFactura() {
   return (
     <>
       <div className="formulario">
-        <h1 className="formulario-titulo">Datos de facturación</h1>
+        <h1 className="formulario-titulo">Formulario de compra</h1>
         <hr />
+
+        <label className="formulario-info">Nombre</label>
+        <input className="formulario-input" type="text" />
+
+        <label className="formulario-info">Apellido</label>
+        <input className="formulario-input" type="text" />
+
+        <label className="formulario-info">Número de DNI</label>
+        <input className="formulario-input" type="text" />
+
+        <label className="formulario-info">Correo electronico</label>
+        <input className="formulario-input" type="text" />
 
         <label className="formulario-info">Teléfono</label>
         <input className="formulario-input" type="text" />
@@ -120,7 +116,7 @@ function SeccionFactura() {
         <input className="formulario-input" type="text" />
 
         <label className="formulario-info">Notas del pedido (opcional)</label>
-        <textarea rows="4" cols="37"></textarea>
+        <textarea className="formulario-info"></textarea>
 
         <div>
           <h1 className="formulario-titulo">Tu orden</h1>

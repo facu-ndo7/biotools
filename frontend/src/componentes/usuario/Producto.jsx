@@ -8,12 +8,7 @@ function Producto ({id, imagen, nombre, precio, profesion}) {
     const navegar = useNavigate();
 
     function verMas () {
-        let producto = id;
-        let area = profesion;
-        
-        sessionStorage.setItem('productoId', producto);
-        sessionStorage.setItem('profesion', area);
-        navegar('/ver-mas');
+        navegar(`/ver-mas/${id}?profesion=${profesion}`);
     }
 
     return(

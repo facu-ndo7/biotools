@@ -7,6 +7,8 @@ import SeccionInicio from "./SeccionInicio";
 import SeccionVerMas from "./SeccionVerMas";
 import SeccionCarrito from "./SeccionCarrito";
 import SeccionFactura from "./SeccionFactura";
+import Compra_exito from "../../mensajes_server/Compra_exito";
+import Compra_fallo from "../../mensajes_server/Compra_fallo";
 
 import LogoMenu from '../../iconos/icono_menuUsuario.png';
 import BiotoolsHeader from '../../imagenes/BIOTOOLS-19.svg';
@@ -18,7 +20,6 @@ import Instagram from '../../iconos/logo_instagram.png';
 import Whatsapp from '../../iconos/logo_whatsapp.png';
 import Facebook from '../../iconos/logo_facebook.png';
 import Personaje_duda from '../../imagenes/personaje/personaje_duda.svg';
-import AccordionItem from "react-bootstrap/esm/AccordionItem";
 
 function Usuario() {
   const ubicacion = useLocation();
@@ -138,27 +139,31 @@ function Usuario() {
 
       <Routes>
         <Route path="" element={<SeccionInicio />} />
-        <Route path="ver-mas" element={<SeccionVerMas />} />
+        <Route path="ver-mas/:id" element={<SeccionVerMas />} />
         <Route path="carrito" element={<SeccionCarrito />} />
         <Route path="factura" element={<SeccionFactura />} />
+        <Route path="mensaje" element={<Compra_exito/>}/>
+        <Route path="mensajeE" element={<Compra_fallo/>}/>
       </Routes>
 
 
       {(ubicacion.pathname === '/' || ubicacion.pathname === '/ver-mas') && (
         <>
-        <img src={Personaje_duda}/>
+        <div className="contenedor_personaje">
+          <img src={Personaje_duda} className="personaje_duda"/>
 
-        <Accordion>
-          <Accordion.Item eventKey="0">
-            <Accordion.Header>Quiénes somos</Accordion.Header>
-            <Accordion.Body>AAAAA</Accordion.Body>
-          </Accordion.Item>
+          <Accordion>
+            <Accordion.Item eventKey="0">
+              <Accordion.Header>Quiénes somos</Accordion.Header>
+              <Accordion.Body>AAAAA</Accordion.Body>
+            </Accordion.Item>
 
-          <Accordion.Item eventKey="1">
-            <Accordion.Header>Preguntas frecuentes</Accordion.Header>
-            <Accordion.Body>AAAAA</Accordion.Body>
-          </Accordion.Item>
-        </Accordion>
+            <Accordion.Item eventKey="1">
+              <Accordion.Header>Preguntas frecuentes</Accordion.Header>
+              <Accordion.Body>AAAAA</Accordion.Body>
+            </Accordion.Item>
+          </Accordion>
+        </div>
         </>
       )}
 

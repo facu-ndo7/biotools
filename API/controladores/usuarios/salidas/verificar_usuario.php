@@ -1,8 +1,13 @@
 <?php
 require 'configuracion/headers.php';
-require 'configuracion/base_de_datos.php';
 
 $data = json_decode(file_get_contents('php://input'), true);
+
+if (empty($data)) {
+    die('No se ha enviado el usuario');
+}
+
+require 'configuracion/base_de_datos.php';
 
 $peticion = $conexion->prepare('SELECT nombre, contrasena, rol, token FROM usuarios WHERE nombre = ?');
 $peticion->bind_param('s', $data['usuario']);
@@ -13,12 +18,14 @@ if ($resultado->num_rows > 0) {
     $usuario = $resultado->fetch_assoc();
 
     if ($usuario['rol'] === 'administrador') {
+        $conexion->close();
+
         echo json_encode([
             'autenticacion' => true,
             'rol' => 'administrador'
         ]);
 
-        exit();
+        exit;
     }
 
     if (password_verify($data['contrasena'], $usuario['contrasena'])){
@@ -30,16 +37,21 @@ if ($resultado->num_rows > 0) {
             $nuevo_token->bind_param('ss', $token, $data['usuario']);
             $nuevo_token->execute();
 
+            $conexion->close();
+
             echo json_encode([
                 'autenticacion' => true
             ]);
         } else {
+            $conexion->close();
+
             echo json_encode([
                 'autenticacion' => true
             ]);
         }
     }
 } else {
+    $conexion->close();
     echo json_encode([
         'autenticacion' => false
     ]);

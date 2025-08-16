@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import { useNavigate } from 'react-router-dom';
+import { useParams, useSearchParams } from "react-router-dom";
 
 
 import ColoresOpcion from "./ColoresOpcion";
@@ -11,13 +12,17 @@ import Flecha_derecha from '../../iconos/flecha_derecha.png';
 
 function SeccionVerMas () {
     const navigate = useNavigate();
-    const productoId = sessionStorage.getItem('productoId');
-    const profesion = sessionStorage.getItem('profesion');
+
+    const { id: productoId } = useParams();
+    const [searchParams] = useSearchParams();
+    const profesion = searchParams.get("profesion");
+
+    
     const [informacion, setInformacion] = useState(null);
     const [cantidad, setCantidad] = useState(1);
     const [colorSeleccionado, setColorSeleccionado] = useState(null);
     const [relaciones, setRelaciones] = useState([]);
-    const [pagina, setPagina] = useState(0); // <- NUEVO
+    const [pagina, setPagina] = useState(0);
 
     const productosPorPagina = 2;
     const totalPaginas = Math.ceil(relaciones.length / productosPorPagina);
@@ -66,7 +71,7 @@ function SeccionVerMas () {
             const solicitud = await fetch('http://localhost:8080/API/index.php/selector', {
                 method: 'POST',
                 headers: {'Content-type': 'application/json'},
-                body: JSON.stringify({ producto: productoId })
+                body: JSON.stringify({ producto: parseInt(productoId) })
             });
 
             if (!solicitud.ok) {
@@ -86,9 +91,10 @@ function SeccionVerMas () {
                 method: 'POST',
                 headers: {'Content-type':'application/json'},
                 body: JSON.stringify({
-                    profesion : parseInt(profesion),
-                    producto_id : productoId
+                    profesion: parseInt(profesion),
+                    producto_id: parseInt(productoId)
                 })
+
             });
 
             if (!request.ok) throw new Error('Error en la solicitud');
@@ -103,7 +109,8 @@ function SeccionVerMas () {
     useEffect(() => {
         productoVer();
         productosRelacionados();
-    }, []);
+    }, [productoId, profesion]);
+
 
     const productosMostrados = relaciones.slice(pagina * productosPorPagina, (pagina + 1) * productosPorPagina);
 
@@ -150,7 +157,7 @@ function SeccionVerMas () {
 
                     {relaciones.length > 0 && (
                         <div>
-                            <h3 className='productosRelacionados-titulo'>Productos relacionados</h3>
+                            <h3 className='productosRelacionados-titulo'>Completa tu maletín</h3>
 
                             <div className='contenedor_productosRelacionados'>
 

@@ -11,8 +11,10 @@ if ($pedido->num_rows > 0) {
     while ($fila = $pedido->fetch_assoc()) {
         $usuarios[] = $fila;
     }
+    $conexion->close();
     echo json_encode($usuarios);
 } else {
+    $conexion->close();
     echo json_encode([]);
 }
 ?>
