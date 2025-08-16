@@ -9,6 +9,8 @@ const fondosPorRuta = {
   "/ver-mas": "white",
   "/carrito": "white",
   "/factura": "white",
+  "/mensaje": "linear-gradient(#73C8BE, #FFFFFF)",
+  "/mensajeE": "linear-gradient(#73C8BE, #FFFFFF)",
   "/login": "linear-gradient(#73C8BE, #FFFFFF)",
   "/registro": "linear-gradient(to bottom, #FFFFFF 80%, #91e4daff 100%)"
 };

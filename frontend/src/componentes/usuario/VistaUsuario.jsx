@@ -7,6 +7,7 @@ import SeccionInicio from "./SeccionInicio";
 import SeccionVerMas from "./SeccionVerMas";
 import SeccionCarrito from "./SeccionCarrito";
 import SeccionFactura from "./SeccionFactura";
+import SeccionReclamosYConsultas from "./SeccionReclamosYConsultas";
 import Compra_exito from "../../mensajes_server/Compra_exito";
 import Compra_fallo from "../../mensajes_server/Compra_fallo";
 
@@ -144,6 +145,7 @@ function Usuario() {
         <Route path="factura" element={<SeccionFactura />} />
         <Route path="mensaje" element={<Compra_exito/>}/>
         <Route path="mensajeE" element={<Compra_fallo/>}/>
+        <Route path="consultas" element={<SeccionReclamosYConsultas/>}/>
       </Routes>
 
 

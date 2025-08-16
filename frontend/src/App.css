@@ -1142,6 +1142,68 @@ td[colspan="2"] {
   animation: deslizar-izquierda 0.4s ease-out forwards;
 }
 
+
+/* mensajes */
+
+.contenedor_encabezadoProblema {
+  text-align: center;
+  margin-top: 10%;
+}
+
+.contenedor_encabezadoProblema-personaje {
+  width: 56%;
+}
+
+.contenedor_encabezadoProblema-titulo {
+  color: #EA6B65;
+  font-size: 190%;
+  font-weight: bold;
+}
+
+.contenedor_descripcionProblema {
+  border-radius: 40px;
+  background-color: #AFAFAF;
+  height: 75px;
+  width: 78%;
+  margin: auto;
+  text-align: center;
+  margin-top: 5%;
+}
+
+.contenedor_descripcionProblema-descripcion{
+  color: #FFFFFF;
+  font-weight: bold;
+  font-size: 18px;
+  padding-top: 4%;
+}
+
+.problema_mensaje {
+  margin: auto;
+  margin-top: 3%;
+  width: 80%;
+  font-size: 19px;
+  text-align: center;
+  font-style: italic;
+}
+
+.contenedor_opcionesProblema {
+  padding-top: 8%;
+}
+
+.contenedor_opcionesProblema-btn{
+  display: block;
+  background-color: #FFC281;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 30px;
+  width: 55%;
+  height: 40px;
+  margin-top: 3%;
+  font-weight: bold;
+  font-size: 125%;
+  margin-left: 23%;
+}
+
 @media (min-width: 480px) {
   .contenedor-buscador {
     width: 93%;
