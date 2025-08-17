@@ -10,6 +10,7 @@ import SeccionFactura from "./SeccionFactura";
 import SeccionReclamosYConsultas from "./SeccionReclamosYConsultas";
 import Compra_exito from "../../mensajes_server/Compra_exito";
 import Compra_fallo from "../../mensajes_server/Compra_fallo";
+import Consulta_exito from "../../mensajes_server/Consulta_exito";
 
 import LogoMenu from '../../iconos/icono_menuUsuario.png';
 import BiotoolsHeader from '../../imagenes/BIOTOOLS-19.svg';
@@ -146,6 +147,7 @@ function Usuario() {
         <Route path="mensaje" element={<Compra_exito/>}/>
         <Route path="mensajeE" element={<Compra_fallo/>}/>
         <Route path="consultas" element={<SeccionReclamosYConsultas/>}/>
+        <Route path="consulta-mensaje" element={<Consulta_exito/>}/>
       </Routes>
 
 

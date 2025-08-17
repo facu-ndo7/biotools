@@ -9,7 +9,7 @@ if (empty($data)) {
 
 require 'configuracion/base_de_datos.php';
 
-$peticion = $conexion->prepare('SELECT nombre, contrasena, rol, token FROM usuarios WHERE nombre = ?');
+$peticion = $conexion->prepare('SELECT id, nombre, contrasena, rol, token FROM usuarios WHERE nombre = ?');
 $peticion->bind_param('s', $data['usuario']);
 $peticion->execute();
 $resultado = $peticion->get_result();
@@ -22,7 +22,7 @@ if ($resultado->num_rows > 0) {
 
         echo json_encode([
             'autenticacion' => true,
-            'rol' => 'administrador'
+            'rol' => 'administrador',
         ]);
 
         exit;

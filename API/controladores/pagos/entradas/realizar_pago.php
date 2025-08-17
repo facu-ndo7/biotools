@@ -70,3 +70,32 @@ echo $response;
 
 
 descontar_stock($data['producto_id'], $data['cantidad']);
+
+require 'configuracion/base_de_datos.php';
+
+$usuario = $data['nombre'] . " " . $data['apellido'];
+
+$pedido = $conexion->prepare(
+    'INSERT INTO pedidos 
+    (producto_id, cantidad, color, pais, provincia, ciudad, direccion, cp, notas, usuario, telefono) 
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+);
+
+$pedido->bind_param(
+    'iisssssssss',
+    $data['producto_id'],
+    $data['cantidad'],
+    $data['color'],
+    $data['pais'],
+    $data['provincia'],
+    $data['ciudad'],
+    $data['direccion'],
+    $data['cp'],
+    $data['notas'],
+    $usuario,
+    $data['telefono']
+);
+$pedido->execute();
+$conexion->close();
+
+

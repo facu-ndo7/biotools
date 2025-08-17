@@ -9,10 +9,12 @@ const fondosPorRuta = {
   "/ver-mas": "white",
   "/carrito": "white",
   "/factura": "white",
-  "/mensaje": "linear-gradient(#73C8BE, #FFFFFF)",
+  "/mensaje": "linear-gradient(to bottom, #73C8BE 10%, #FFFFFF 70%)",
   "/mensajeE": "linear-gradient(#73C8BE, #FFFFFF)",
   "/login": "linear-gradient(#73C8BE, #FFFFFF)",
-  "/registro": "linear-gradient(to bottom, #FFFFFF 80%, #91e4daff 100%)"
+  "/registro": "linear-gradient(to bottom, #FFFFFF 80%, #91e4daff 100%)",
+  "/consultas": "linear-gradient(to bottom, #FFFFFF 60%, #73C8BE 80%)",
+  "/consulta-mensaje": "linear-gradient(to bottom, #FFFFFF 40%, #73C8BE 100%)"
 };
 
 function cambiarBackground(pathname) {

@@ -1,9 +1,22 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Accordion from 'react-bootstrap/Accordion';
 import Swal from 'sweetalert2';
 import { useNavigate } from "react-router-dom";
 
 function SeccionFactura() {
+
+  const nombre = useRef();
+  const apellido = useRef();
+  const dni = useRef();
+  const correo = useRef();
+  const telefono = useRef();
+  const pais = useRef();
+  const provincia = useRef();
+  const ciudad = useRef();
+  const direccion = useRef();
+  const cp = useRef();
+  const notas = useRef();
+
   const [total, setTotal] = useState(0);
   const [carrito, setCarrito] = useState([]);
   const navegar = useNavigate();
@@ -51,7 +64,18 @@ function SeccionFactura() {
               body: JSON.stringify({
                 ...data,
                 producto_id: carrito[0]?.producto_id,
-                cantidad: carrito[0]?.cantidad
+                cantidad: carrito[0]?.cantidad,
+                nombre: nombre.current.value,
+                apellido: apellido.current.value,
+                dni: dni.current.value,
+                correo: correo.current.value,
+                telefono: telefono.current.value,
+                pais: pais.current.value,
+                provincia: provincia.current.value,
+                ciudad: ciudad.current.value,
+                direccion: direccion.current.value,
+                cp: cp.current.value,
+                notas: notas.current.value
               })
             });
 
@@ -86,37 +110,37 @@ function SeccionFactura() {
         <hr />
 
         <label className="formulario-info">Nombre</label>
-        <input className="formulario-input" type="text" />
+        <input className="formulario-input" type="text" ref={nombre}/>
 
         <label className="formulario-info">Apellido</label>
-        <input className="formulario-input" type="text" />
+        <input className="formulario-input" type="text" ref={apellido} />
 
         <label className="formulario-info">Número de DNI</label>
-        <input className="formulario-input" type="text" />
+        <input className="formulario-input" type="text" ref={dni}/>
 
         <label className="formulario-info">Correo electronico</label>
-        <input className="formulario-input" type="text" />
+        <input className="formulario-input" type="text"ref={correo} />
 
         <label className="formulario-info">Teléfono</label>
-        <input className="formulario-input" type="text" />
+        <input className="formulario-input" type="text" ref={telefono}/>
 
         <label className="formulario-info">País</label>
-        <input className="formulario-input" type="text" />
+        <input className="formulario-input" type="text" ref={pais}/>
 
         <label className="formulario-info">Provincia</label>
-        <input className="formulario-input" type="text" />
+        <input className="formulario-input" type="text" ref={provincia}/>
 
         <label className="formulario-info">Ciudad</label>
-        <input className="formulario-input" type="text" />
+        <input className="formulario-input" type="text" ref={ciudad} />
 
         <label className="formulario-info">Dirección</label>
-        <input className="formulario-input" type="text" />
+        <input className="formulario-input" type="text" ref={direccion}/>
 
         <label className="formulario-info">Código postal</label>
-        <input className="formulario-input" type="text" />
+        <input className="formulario-input" type="text" ref={cp}/>
 
         <label className="formulario-info">Notas del pedido (opcional)</label>
-        <textarea className="formulario-info"></textarea>
+        <textarea className="formulario-info" ref={notas}></textarea>
 
         <div>
           <h1 className="formulario-titulo">Tu orden</h1>
