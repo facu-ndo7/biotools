@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 94.23">
+  <defs>
+    <style>
+      .cls-1 {
+        font-size: 30.11px;
+      }
+
+      .cls-1, .cls-2 {
+        font-family: Nunito-Bold, Nunito;
+        font-weight: 700;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        fill: #73c8be;
+      }
+
+      .cls-2 {
+        font-size: 15.52px;
+      }
+
+      .cls-4 {
+        letter-spacing: -.01em;
+      }
+
+      .cls-5 {
+        letter-spacing: 0em;
+      }
+
+      .cls-3 {
+        font-family: SkippySharp, 'Skippy Sharp';
+        font-size: 52.75px;
+      }
+    </style>
+  </defs>
+  <text class="cls-2" transform="translate(96.13 75.09)"><tspan x="0" y="0">en el p</tspan><tspan class="cls-5" x="48.58" y="0">r</tspan><tspan x="54.54" y="0">o</tspan><tspan class="cls-4" x="63.48" y="0">c</tspan><tspan x="70.65" y="0">eso!</tspan></text>
+  <text class="cls-1" transform="translate(58.72 61.99)"><tspan x="0" y="0">¡</tspan></text>
+  <text class="cls-3" transform="translate(67.44 58.76)"><tspan x="0" y="0">Confía</tspan></text>
+</svg>

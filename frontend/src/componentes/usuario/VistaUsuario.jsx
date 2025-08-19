@@ -154,19 +154,30 @@ function Usuario() {
       {(ubicacion.pathname === '/' || ubicacion.pathname === '/ver-mas') && (
         <>
         <div className="contenedor_personaje">
-          <img src={Personaje_duda} className="personaje_duda"/>
-
           <Accordion>
-            <Accordion.Item eventKey="0">
+            <Accordion.Item eventKey="0" className="quienes_somos">
               <Accordion.Header>Quiénes somos</Accordion.Header>
-              <Accordion.Body>AAAAA</Accordion.Body>
+              <Accordion.Body>
+                En Bio.Tools, nuestra misión es simple: ofrecer herramientas terapéuticas confiables. Nos enorgullece ser los primeros en Misiones en traer soluciones seguras y de calidad para profesionales y familias. Creemos que el bienestar comienza con la confianza en cada herramienta que usas.
+              </Accordion.Body>
             </Accordion.Item>
 
-            <Accordion.Item eventKey="1">
+            <Accordion.Item eventKey="1" className="quienes_somos">
               <Accordion.Header>Preguntas frecuentes</Accordion.Header>
-              <Accordion.Body>AAAAA</Accordion.Body>
+              <Accordion.Body>
+                ¿Cómo puedo comprar? 
+                  Podés realizar tu compra directamente en nuestra tienda online. Simplemente agregá los productos al carrito y seguí los pasos para finalizar tu pedido.
+                ¿Cuáles son los métodos de pago? 
+                  Aceptamos pagos en efectivo. Para coordinar el pago, seleccioná la opción de pago por WhatsApp al finalizar tu compra.
+                ¿Hacen envíos? 
+                  Sí, realizamos envíos a todo el país. Despachamos los paquetes los días miércoles y viernes. La entrega suele tardar entre 7 y 10 días hábiles en llegar a destino.
+                ¿Qué hago si tengo una consulta? 
+                  Para cualquier duda, podés contactarnos a través de nuestro formulario en el sitio web o enviándonos un correo a bio.tools.misiones@gmail.c
+              </Accordion.Body>
             </Accordion.Item>
           </Accordion>
+
+          <img src={Personaje_duda} className="personaje_duda"/>
         </div>
         </>
       )}

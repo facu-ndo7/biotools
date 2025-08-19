@@ -4,6 +4,9 @@ import { solicitarProductos } from "../../servicios/solicitarProducto.jsx";
 import Producto from "./Producto.jsx";
 import Carga from "../Carga.jsx";
 
+import Personaje_intro from '../../imagenes/personaje/personaje_intro.svg';
+import baner_binestar from '../../imagenes/baner_bienestar.png';
+
 function SeccionInicio() {
   const [productos, setProductos] = useState([]);
   const [totalProductos, setTotalProductos] = useState(0);
@@ -29,27 +32,40 @@ function SeccionInicio() {
 
   return (
     <>
-      <nav className="menu">
-        <a href="#productos" className="menu-opciones">PRODUCTOS</a>
-        <a href="/recetario" className="menu-opciones">RECETARIO</a>
-        <a href="#contacto" className="menu-opciones">CONTACTO</a>
-      </nav>
+      <div className="contenedor-bienvenida_fondo">
+          <nav className="menu">
+            <a href="#productos" className="menu-opciones">PRODUCTOS</a>
+            <a href="/recetario" className="menu-opciones">RECETARIO</a>
+            <a href="#contacto" className="menu-opciones">CONTACTO</a>
+          </nav>
 
-      <div className="payload-bienvenida">
-        <div className="payload-bienvenida_contenedor">
-          <p className="payload-bienvenida_titulo">Armá tu Maletín</p>
-          <p className="payload-bienvenida_titulo">Biotools</p>
+          <div className="payload-bienvenida">
+            <div className="payload-bienvenida_contenedor">
+              <p className="payload-bienvenida_titulo">¡Armá tu <b>Maletín Biotools!</b></p>
+            </div>
+            <p className="payload-bienvenida_descripcion">
+              Encontrá las herramientas esenciales para tu bienestar y para cada especialidad
+            </p>
+          </div>
+      </div>
+
+      <div className="presentacion_toli">
+        <div className="contenedor_toli">
+          <h3 className="presentacion_toli-saludo">¡Hola, <b>soy Toli</b>!</h3>
+          <img src={Personaje_intro} className="presentacion_toli-personaje"/>
         </div>
-        <p className="payload-bienvenida_descripcion">
-          Encontrá las herramientas esenciales para
-        </p>
-        <p className="payload-bienvenida_descripcion">
-          tu bienestar y para cada especialidad
-        </p>
-        <div className="contenedor-bienvenida_fondo"></div>
+
+        <p className="presentacion_toli-mensaje">Estoy acá para ayudarte a armar tu Maletín BIO.TOOLS y elegir tus herramientas de manera fácil y sencilla.</p>
+
+        <button className="presentacion_toli-btn">Empezar a armar mi Maletín</button>
       </div>
 
       <div className="seccion-productos" id="productos">
+
+        <h3 className="seccion-productos_titulo">Productos</h3>
+
+        <div className="ae"></div>
+        
         <Buscador />
 
         {cargando ? (
@@ -81,6 +97,8 @@ function SeccionInicio() {
         ) : (
           <p>No se encontraron productos.</p>
         )}
+
+        <img src={baner_binestar} className="baner_bienestar"/>
       </div>
     </>
   );

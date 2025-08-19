@@ -130,11 +130,11 @@ html {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 2rem; 
+  background-color: #57A39A;
+  gap: 2rem;
 }
 
 .menu-opciones {
-  margin-top: 7%;
   text-decoration: none;
   color: white;
   font-size: 1em;
@@ -149,7 +149,7 @@ html {
   font-family: "Nunito";
   margin: auto;
   padding: 5% 2%;
-  margin-top: 6%;
+  margin-top: 2%;
 }
 
 .payload-bienvenida_contenedor{
@@ -157,7 +157,7 @@ html {
   padding: 0px;
   text-align: center;
   margin: auto;
-  margin-bottom: 10%;
+  margin-bottom: 1%;
 }
 
 .payload-bienvenida_titulo {
@@ -171,17 +171,84 @@ html {
 }
 
 .contenedor-bienvenida_fondo {
-  background-image: url('./imagenes/tetxtura_de_biotools-23.svg');
+  background-image: url('./imagenes/banner_odontologa.png');
+  background-color: #73C8BE;
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
-  opacity: 0.5;
+  background-position-y: 10vh;
   width: 100%;
-  height: 70vh;
+  height: 100%;
   position: relative;
   z-index: -1;
+  padding-top: 6%;
 }
 
+.presentacion_toli {
+  background-color: #FFFFFF;
+}
+
+.contenedor_toli {
+  display: flex;
+}
+
+.presentacion_toli-saludo{
+  color: #57A39A;
+  font-size: 50px;
+  z-index: 10;
+  width: 50%;
+  margin-left: 10%;
+  margin-top: 5%;
+}
+
+.presentacion_toli-personaje{
+  width: 70%;
+  z-index: 20;
+  position: absolute;
+  top: 110%;
+  left: 41%;
+}
+
+.presentacion_toli-mensaje {
+  color: #57A39A;
+  font-size: 17px;
+  width: 85%;
+  margin: auto;
+  margin-top: 2%;
+}
+
+
+.presentacion_toli-btn {
+  border: none;
+  background-color: #C8B7D4;
+  font-size: 20px;
+  color: #FFFFFF;
+  font-weight: bold;
+  border-radius: 26px;
+  width: 80%;
+  height: 45px;
+  margin-top: 8%;
+  margin-left: 10%;
+  margin-bottom: 50%;
+}
+
+.seccion-productos {
+  background-color: #FFFFFF;
+  text-align: center;
+}
+
+.seccion-productos_titulo {
+  color: #CECECE;
+  font-size: 33px;
+}
+
+.ae {
+  background-color: #CECECE;
+  width: 85%;
+  height: 2px;
+  margin: auto;
+  margin-bottom: 10%;
+}
 .paginacion {
   width: 100%;
   display: flex;
@@ -204,6 +271,11 @@ html {
   color: #FFFFFF;
 }
 
+.baner_bienestar {
+  margin-top: 15%;
+  width: 100%;
+}
+
 
  /* buscador */
 
@@ -214,7 +286,7 @@ html {
   top: 3px;
   margin: auto;
   background-color: #FFFFFF;
-  box-shadow: 0px 0px 4px black ;
+  box-shadow: 0px 3px 15px -1px rgba(0, 0, 0, 0.233);
   text-align: center;
   display: flex;
   position: sticky;
@@ -1106,16 +1178,42 @@ td[colspan="2"] {
   width: 90%;
   margin: auto;
   margin-top: 18%;
+  display: flex;
 }
 
 .personaje_duda {
   width: 55%;
-  margin-left: 23%;
+  position: absolute;
+  left: 50%;
+  margin-top: -11%;
+  z-index: 40;
+}
+
+.quienes_somos .accordion-button.collapsed {
+  width: 100%;
+}
+
+.quienes_somos .accordion-button,
+.quienes_somos .accordion-button:not(.collapsed) {
+  width: 50%;
+  color: #73C8BE;
+  background-color: white;
+  border: none;
+  border-bottom: 2px solid #73C8BE;
+  box-shadow: none;
+  border-radius: 0;
+  padding-left: 0;
+}
+
+.quienes_somos .accordion-body {
+  width: 55%;
 }
 
 .footer {
   margin-top: 22%;
   height: 7rem;
+  background: linear-gradient(to bottom, #FFFFFF 5%, #73C8BE 20%);
+  padding-top: 6%;
 }
 
 .cabecera-imagen_logoFooter {

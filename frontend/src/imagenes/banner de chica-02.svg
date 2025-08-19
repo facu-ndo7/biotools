@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 572.18">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#Degradado_sin_nombre_32);
+      }
+    </style>
+    <linearGradient id="Degradado_sin_nombre_32" data-name="Degradado sin nombre 32" x1="180" y1="0" x2="180" y2="494.86" gradientUnits="userSpaceOnUse">
+      <stop offset=".19" stop-color="#69c5bb"/>
+      <stop offset=".22" stop-color="#69c5bb" stop-opacity=".91"/>
+      <stop offset=".32" stop-color="#6cc5bb" stop-opacity=".67"/>
+      <stop offset=".43" stop-color="#6ec5bc" stop-opacity=".47"/>
+      <stop offset=".53" stop-color="#70c5bc" stop-opacity=".3"/>
+      <stop offset=".64" stop-color="#72c5bc" stop-opacity=".17"/>
+      <stop offset=".75" stop-color="#73c5bc" stop-opacity=".07"/>
+      <stop offset=".87" stop-color="#73c5bc" stop-opacity=".02"/>
+      <stop offset="1" stop-color="#74c5bd" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <image width="3024" height="4032" transform="translate(-7.42 72.39) scale(.12)" xlink:href="DD.png"/>
+  <rect class="cls-1" width="360" height="494.86"/>
+  <image width="3024" height="4032" transform="translate(-7.38 69.19) scale(.12)" xlink:href="FFFF.png"/>
+</svg>

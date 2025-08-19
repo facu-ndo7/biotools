@@ -5,7 +5,7 @@ const fondosPorRuta = {
   "/administrador/clientes": "linear-gradient(90deg, rgba(209, 193, 220, 1) 29%, rgba(163, 179, 204, 1) 80%, rgba(146, 174, 198, 1) 100%, rgba(164, 198, 169, 1) 93%, rgba(115, 200, 190, 1) 100%)",
   "/administrador/reclamos": "pink",
   "/administrador/agregar-productos": "linear-gradient(#FFFFFF, rgb(130, 223, 212))",
-  "/": "#73C8BE",
+  "/": "white",
   "/ver-mas": "white",
   "/carrito": "white",
   "/factura": "white",

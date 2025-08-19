@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import LogoCarrito from '../../iconos/carrito.png';
+import LogoCarrito from '../../iconos/icono_maletinNaranja.svg';
 import { useNavigate } from "react-router-dom";
 
 function Carrito ({className}) {
