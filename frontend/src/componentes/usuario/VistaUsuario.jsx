@@ -153,7 +153,7 @@ function Usuario() {
 
       {(ubicacion.pathname === '/' || ubicacion.pathname === '/ver-mas') && (
         <>
-        <div className="contenedor_personaje">
+        {/* <div className="contenedor_personaje">
           <Accordion>
             <Accordion.Item eventKey="0" className="quienes_somos">
               <Accordion.Header>Quiénes somos</Accordion.Header>
@@ -178,7 +178,7 @@ function Usuario() {
           </Accordion>
 
           <img src={Personaje_duda} className="personaje_duda"/>
-        </div>
+        </div> */}
         </>
       )}
 
