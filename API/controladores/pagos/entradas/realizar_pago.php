@@ -1,19 +1,23 @@
 <?php
 require 'configuracion/headers.php';
+require 'controladores/pedidos/entradas/registrar_pedido.php';
 require 'controladores/productos/actualizaciones/descontar_stock.php';
 
 $data = json_decode(file_get_contents('php://input'), true);
 
+if (!isset($data['token'], $data['transaction_amount'], $data['payer'])) {
+    http_response_code(400);
+    echo json_encode(['status' => 'error', 'message' => 'Datos incompletos']);
+    exit;
+}
+
 $access_token = "TEST-4191346964979262-072816-9fe5a6cedae570ab234fb0bedb390a79-1427052693";
-
 $ch = curl_init();
-
 curl_setopt($ch, CURLOPT_HTTPHEADER, [
     "Content-Type: application/json",
     "Authorization: Bearer $access_token",
     "X-Idempotency-Key: " . uniqid('', true)
 ]);
-
 curl_setopt($ch, CURLOPT_URL, "https://api.mercadopago.com/v1/payments");
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_POST, true);
@@ -33,69 +37,38 @@ curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
 ]));
 
 $response = curl_exec($ch);
-
-if (curl_errno($ch)) {
-    http_response_code(500);
-    echo json_encode([
-        'error' => true,
-        'message' => curl_error($ch)
-    ]);
-    curl_close($ch);
-    exit;
-}
-
 $http_status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 curl_close($ch);
 
-$json = json_decode($response, true);
-if (json_last_error() !== JSON_ERROR_NONE) {
-
-    header('Content-Type: text/plain');
-    http_response_code(500);
-    echo "Error al parsear JSON de MercadoPago:\n\n";
-    echo $response;
+if ($http_status >= 400 || !$response) {
+    http_response_code($http_status ?: 500);
+    echo json_encode(['status'=>'error','message'=>'Error en pago']);
     exit;
 }
 
-if ($http_status >= 400) {
-    http_response_code($http_status);
-    header('Content-Type: application/json');
-    echo $response;
-    exit;
+$json_response = json_decode($response, true);
+if ($json_response['status'] === 'approved') {
+    try {
+        $nombre_usuario = $data['nombre'] . " " . $data['apellido'];
+        realizar_pedido(
+            $nombre_usuario,
+            $data['producto_id'],
+            $data['color'],
+            $data['cantidad'],
+            $data['pais'],
+            $data['provincia'],
+            $data['ciudad'],
+            $data['direccion'],
+            $data['cp'],
+            $data['notas'],
+            $data['telefono']
+        );
+        descontar_stock($data['producto_id'], $data['cantidad']);
+        echo json_encode(['status'=>'approved','message'=>'Pago y pedido registrados']);
+    } catch (Exception $e) {
+        http_response_code(500);
+        echo json_encode(['status'=>'error','message'=>$e->getMessage()]);
+    }
+} else {
+    echo json_encode(['status'=>'error','message'=>'Pago no aprobado']);
 }
-
-header('Content-Type: application/json');
-http_response_code($http_status);
-echo $response;
-
-
-descontar_stock($data['producto_id'], $data['cantidad']);
-
-require 'configuracion/base_de_datos.php';
-
-$usuario = $data['nombre'] . " " . $data['apellido'];
-
-$pedido = $conexion->prepare(
-    'INSERT INTO pedidos 
-    (producto_id, cantidad, color, pais, provincia, ciudad, direccion, cp, notas, usuario, telefono) 
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
-);
-
-$pedido->bind_param(
-    'iisssssssss',
-    $data['producto_id'],
-    $data['cantidad'],
-    $data['color'],
-    $data['pais'],
-    $data['provincia'],
-    $data['ciudad'],
-    $data['direccion'],
-    $data['cp'],
-    $data['notas'],
-    $usuario,
-    $data['telefono']
-);
-$pedido->execute();
-$conexion->close();
-
-

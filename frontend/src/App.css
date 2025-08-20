@@ -954,6 +954,17 @@ td[colspan="2"] {
   margin-top: 3%;
 }
 
+#RYC {
+  color: #F4A9B0;
+}
+
+.contenedor_reclamos {
+  background-color: #FFFFFF;
+  display: flex;
+  width: 50%;
+  margin: auto;
+}
+
 .boton_agregar {
   width: 60px;
   height: 60px;

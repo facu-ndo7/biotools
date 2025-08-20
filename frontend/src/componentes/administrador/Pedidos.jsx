@@ -8,21 +8,21 @@ function Pedidos({ pedido_id, cliente, estado, fecha, total, producto, cantidad,
         swal.fire({
             title: `#${pedido_id} ID pedido`,
             html: `
-                    <p><strong>Datos del cliente:</strong></p>
+                    <p>Productos comprados</p>
+
+                    <p>${producto} (x${cantidad}) ..............${total}</p>
+
+                    <p>Datos del cliente</p>
                     <p>${cliente}</p>
-                    <p>${correo}</p>
+                    <p>correo</p>
                     <p>${telefono}</p>
-                    <p><strong>Productos comprados:</strong></p>
-                    <p>${producto}...................x${cantidad}</p>
-                    <p><strong>Total:</strong> $${total}</p>
                     <p><strong>Estado actual:</strong></p>
-                        <select id="opciones" class="form-select mt-2">
-                            <option value="pendiente">Pendiente</option>
-                            <option value="enviado">Enviado</option>
-                            <option value="entregado">Entregado</option>
-                            <option value="cancelado">Cancelado</option>
-                        </select>
-                    <p class="mt-3"><strong>Fecha:</strong> ${fecha}</p>
+                    <select id="opciones" class="form-select mt-2">
+                        <option value="pendiente">Pendiente</option>
+                        <option value="enviado">Enviado</option>
+                        <option value="entregado">Entregado</option>
+                        <option value="cancelado">Cancelado</option>
+                    </select>
                 `,
             confirmButtonText: 'Actualizar estado',
             preConfirm: () => {

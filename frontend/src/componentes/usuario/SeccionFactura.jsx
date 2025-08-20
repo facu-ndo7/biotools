@@ -65,6 +65,7 @@ function SeccionFactura() {
                 ...data,
                 producto_id: carrito[0]?.producto_id,
                 cantidad: carrito[0]?.cantidad,
+                color: carrito[0]?.color,
                 nombre: nombre.current.value,
                 apellido: apellido.current.value,
                 dni: dni.current.value,
