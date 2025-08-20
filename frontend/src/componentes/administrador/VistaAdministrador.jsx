@@ -60,7 +60,7 @@ function Administrador() {
       navegar(ruta);
     };
 
-    document.getElementById('menu-inicio').addEventListener('click', () => cerrarMenuYNavegar(''));
+    document.getElementById('menu-inicio').addEventListener('click', () => cerrarMenuYNavegar('/administrador/'));
     document.getElementById('menu-productos').addEventListener('click', () => cerrarMenuYNavegar('productos'));
     document.getElementById('menu-pedidos').addEventListener('click', () => cerrarMenuYNavegar('pedidos'));
     document.getElementById('menu-clientes').addEventListener('click', () => cerrarMenuYNavegar('clientes'));

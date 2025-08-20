@@ -10,8 +10,8 @@ function Reclamos({asunto, fecha, estado}) {
             <p className="contenedor_reclamos-info">{fecha}</p>
             <p className="contenedor_reclamos-info">{estado}</p>
 
-            <img src={icono_ver}/>
-            <img src={icono_basura}/>
+            <img src={icono_ver} className="contenedor_reclamos-icono" />
+            <img src={icono_basura} className="contenedor_reclamos-icono" />
         </div>
         </>
     )

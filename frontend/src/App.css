@@ -961,8 +961,14 @@ td[colspan="2"] {
 .contenedor_reclamos {
   background-color: #FFFFFF;
   display: flex;
-  width: 50%;
+  width: 80%;
   margin: auto;
+  margin-bottom: 5%;
+}
+
+.contenedor_reclamos-icono {
+  width: 16%;
+  height: 16%;
 }
 
 .boton_agregar {
