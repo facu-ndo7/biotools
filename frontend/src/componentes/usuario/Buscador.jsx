@@ -2,10 +2,13 @@ import React, { useState, useRef, useEffect } from "react";
 import lupa from "../../iconos/buscador.png";
 
 import Carrito from "./Carrito";
+import solicitarProfesiones from "../../servicios/solicitarProfesiones";
 
-function Buscador() {
+function Buscador({ onSeleccionarProfesion, onBuscar }) {
   const [filtrosVisibles, setFiltrosVisibles] = useState(false);
   const [profesiones, setProfesiones] = useState([]);
+  const [seleccionado, setSeleccionado] = useState(null);
+  const [texto, setTexto] = useState("");
 
   const botonFiltrarRef = useRef(null);
   const contenedorFiltrosRef = useRef(null);
@@ -33,22 +36,31 @@ function Buscador() {
   }, []);
 
   useEffect(() => {
-    fetch("http://localhost:8080/API/index.php/profesiones-solicitar")
-      .then((respuesta) => {
-        if (!respuesta.ok) {
-          throw new Error("Error al cargar las profesiones");
-        }
-        return respuesta.json();
-      })
-      .then((data) => setProfesiones(data))
-      .catch((error) => {
-        console.error("Error al cargar las profesiones:", error);
-      });
+    async function cargarProfesiones() {
+      const carga = await solicitarProfesiones();
+      setProfesiones(carga);
+    }
+    cargarProfesiones();
   }, []);
+
+  const manejarCheckbox = (id) => {
+    setSeleccionado(id);
+    onSeleccionarProfesion(id);
+    setTexto("");
+    onBuscar("");
+  };
+
+  const manejarCambioTexto = (e) => {
+    const nuevoTexto = e.target.value;
+    setTexto(nuevoTexto);
+    onBuscar(nuevoTexto);
+    setSeleccionado(null);
+  };
 
   return (
     <>
       <div className="contenedor-buscador">
+
         <button
           ref={botonFiltrarRef}
           className="contenedor-buscador_boton"
@@ -57,33 +69,69 @@ function Buscador() {
           FILTRAR
         </button>
 
-        {/* <input
+        <input
           type="text"
-          className="contenedor-buscador_busqueda"
-          placeholder="Buscar..."
-        /> */}
+          value={texto}
+          onChange={manejarCambioTexto}
+          className="contenedor-buscador_input"
+        />
+
         <img
           src={lupa}
           className="contenedor-buscador_lupa"
           alt="Ícono de lupa"
         />
 
-        <Carrito className={"contenedor-contadorProductos_cantidad"}/>
+        <Carrito className={"contenedor-contadorProductos_cantidad"} />
       </div>
 
-      {filtrosVisibles && (
-        profesiones.length > 0 ? (
+      {filtrosVisibles &&
+        (profesiones.length > 0 ? (
           <div className="contenedor-filtros" ref={contenedorFiltrosRef}>
-            {profesiones.map((profesion, index) => (
-              <label className="contenedor-filtros_opcion" key={index}>
-                <input type="checkbox" /> {profesion.nombre}
+
+            <div className="contenedor-filtros_opcion">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={seleccionado === null}
+                  onChange={() => manejarCheckbox(null)}
+                />
+                Todos
               </label>
+            </div>
+
+            {profesiones.map((profesion, index) => (
+              <div key={index} className="contenedor-filtros_opcion">
+                <label>
+                  <input
+                    className="contenedor-filtros_opcion-profesion"
+                    type="checkbox"
+                    checked={seleccionado === profesion.id}
+                    onChange={() => manejarCheckbox(profesion.id)}
+                  />
+                  {profesion.nombre}
+                </label>
+
+                {seleccionado === profesion.id && (
+                  <div className="sub-opciones">
+                    <label className="sub-opciones_opciones">
+                      <input type="checkbox" /> set
+                    </label>
+                    <label className="sub-opciones_opciones">
+                      <input type="checkbox" /> kit
+                    </label>
+                    <label className="sub-opciones_opciones">
+                      <input type="checkbox" /> individual
+                    </label>
+                  </div>
+                )}
+              </div>
             ))}
+
           </div>
         ) : (
           <p>Cargando profesiones...</p>
-        )
-      )}
+        ))}
     </>
   );
 }
