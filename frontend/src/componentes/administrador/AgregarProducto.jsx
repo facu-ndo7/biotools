@@ -13,6 +13,7 @@ function AgregarProducto() {
     imagenInput: useRef(),
   };
 
+  const [clasificacionesSeleccionadas, setClasificacionesSeleccionadas] = useState();
   const [imagenSeleccionada, setImagenSeleccionada] = useState(null);
   const [variantesStock, setVariantesStock] = useState([]);
   const [profesiones, setProfesiones] = useState([]);
@@ -134,7 +135,8 @@ function AgregarProducto() {
         !inputRefs.descripcion.current.value.trim() ||
         !inputRefs.precio.current.value.trim() ||
         variantesStock.length === 0 ||
-        profesionesSeleccionadas.length === 0
+        profesionesSeleccionadas.length === 0 ||
+        clasificacionesSeleccionadas.length === 0
       ) {
         Swal.fire({
           icon: 'warning',
@@ -144,6 +146,7 @@ function AgregarProducto() {
         return;
       }
 
+
       const datos = {
         productoFoto: imagenSeleccionada,
         productoNombre: inputRefs.nombre.current.value.trim(),
@@ -152,6 +155,7 @@ function AgregarProducto() {
         productoStockTotal: totalStock,
         productoStockVariantes: variantesStock,
         profesionesRelacionadas: profesionesSeleccionadas,
+        clasificaciones: clasificacionesSeleccionadas,
       };
 
       Swal.fire({
@@ -282,6 +286,58 @@ function AgregarProducto() {
                   </label>
                 ))
               )}
+
+              <img
+                src={iconoAgregar}
+                id="agregarProfesion"
+                onClick={agregarProfesion}
+                style={{ cursor: 'pointer' }}
+              />
+            </Accordion.Body>
+          </Accordion.Item>
+
+          <Accordion.Item eventKey="1">
+            <Accordion.Header>Clasificación</Accordion.Header>
+            <Accordion.Body>
+
+              <label>
+                <span>Kit</span>
+                <input
+                  type="checkbox"
+                  value="Kit"
+                  checked={clasificacionesSeleccionadas === "Kit"}
+                  onChange={(e) => {
+                    const { checked, value } = e.target;
+                    setClasificacionesSeleccionadas(checked ? value : "");
+                  }}
+                />
+              </label>
+
+              <label>
+                <span>Set</span>
+                <input
+                  type="checkbox"
+                  value="Set"
+                  checked={clasificacionesSeleccionadas === "Set"}
+                  onChange={(e) => {
+                    const { checked, value } = e.target;
+                    setClasificacionesSeleccionadas(checked ? value : "");
+                  }}
+                />
+              </label>
+
+              <label>
+                <span>Producto</span>
+                <input
+                  type="checkbox"
+                  value="Producto"
+                  checked={clasificacionesSeleccionadas === "Producto"}
+                  onChange={(e) => {
+                    const { checked, value } = e.target;
+                    setClasificacionesSeleccionadas(checked ? value : "");
+                  }}
+                />
+              </label>
 
               <img
                 src={iconoAgregar}

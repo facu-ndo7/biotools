@@ -15,6 +15,8 @@ function SeccionInicio() {
   const [textoBusqueda, setTextoBusqueda] = useState("");
   const [cargando, setCargando] = useState(true);
   const [profesionSeleccionada, setProfesionSeleccionada] = useState(null);
+  const [clasificacionSeleccionada, setClasificacionSeleccionada] = useState(null);
+
 
   useEffect(() => {
     async function cargarProductos() {
@@ -70,7 +72,8 @@ function SeccionInicio() {
         <div className="ae"></div>
         
         <Buscador 
-          onSeleccionarProfesion={setProfesionSeleccionada} 
+          onSeleccionarProfesion={setProfesionSeleccionada}
+          onSeleccionarClasificacion={setClasificacionSeleccionada}  
           onBuscar={setTextoBusqueda} 
         />
 
@@ -79,23 +82,34 @@ function SeccionInicio() {
         ) : productos.length > 0 ? (
           <>
             {productos
-              .filter((producto) => {
-                if (textoBusqueda) {
-                  return producto.nombre.toLowerCase().includes(textoBusqueda.toLowerCase());
-                }
-                return !profesionSeleccionada || producto.profesion === profesionSeleccionada;
-              })
-              .map((producto) => (
-                <Producto
-                  key={producto.id}
-                  id={producto.id}
-                  imagen={`http://localhost:8080/API/controladores/productos/entradas/${producto.imagen}`}
-                  nombre={producto.nombre}
-                  precio={producto.precio}
-                  profesion={producto.profesion}
-                />
-              ))
-            }
+  .filter((producto) => {
+    if (textoBusqueda) {
+      return producto.nombre.toLowerCase().includes(textoBusqueda.toLowerCase());
+    }
+
+    if (profesionSeleccionada && producto.profesion !== profesionSeleccionada) {
+      return false;
+    }
+
+    if (clasificacionSeleccionada && producto.clasificacion !== clasificacionSeleccionada) {
+      return false;
+    }
+
+    return true;
+  })
+  .map((producto) => (
+    <Producto
+      key={producto.id}
+      id={producto.id}
+      imagen={`http://localhost:8080/API/controladores/productos/entradas/${producto.imagen}`}
+      nombre={producto.nombre}
+      precio={producto.precio}
+      profesion={producto.profesion}
+      clasificacion={producto.clasificacion}
+    />
+  ))
+}
+
 
             <div className="paginacion">
               {Array.from({ length: totalPaginas }, (_, i) => i + 1).map((num) => (

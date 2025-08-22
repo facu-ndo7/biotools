@@ -4,9 +4,10 @@ import lupa from "../../iconos/buscador.png";
 import Carrito from "./Carrito";
 import solicitarProfesiones from "../../servicios/solicitarProfesiones";
 
-function Buscador({ onSeleccionarProfesion, onBuscar }) {
+function Buscador({ onSeleccionarProfesion, onSeleccionarClasificacion, onBuscar }) {
   const [filtrosVisibles, setFiltrosVisibles] = useState(false);
   const [profesiones, setProfesiones] = useState([]);
+  const [clasificacion, setClasificacion] = useState(null);
   const [seleccionado, setSeleccionado] = useState(null);
   const [texto, setTexto] = useState("");
 
@@ -48,6 +49,8 @@ function Buscador({ onSeleccionarProfesion, onBuscar }) {
     onSeleccionarProfesion(id);
     setTexto("");
     onBuscar("");
+    setClasificacion(null); // reset al cambiar de profesión
+    onSeleccionarClasificacion(null);
   };
 
   const manejarCambioTexto = (e) => {
@@ -55,6 +58,15 @@ function Buscador({ onSeleccionarProfesion, onBuscar }) {
     setTexto(nuevoTexto);
     onBuscar(nuevoTexto);
     setSeleccionado(null);
+    setClasificacion(null);
+    onSeleccionarProfesion(null);
+    onSeleccionarClasificacion(null);
+  };
+
+  const manejarClasificacion = (valor) => {
+    const nueva = clasificacion === valor ? null : valor;
+    setClasificacion(nueva);
+    onSeleccionarClasificacion(nueva);
   };
 
   return (
@@ -115,13 +127,25 @@ function Buscador({ onSeleccionarProfesion, onBuscar }) {
                 {seleccionado === profesion.id && (
                   <div className="sub-opciones">
                     <label className="sub-opciones_opciones">
-                      <input type="checkbox" /> set
+                      <input
+                        type="checkbox"
+                        checked={clasificacion === "Set"}
+                        onChange={() => manejarClasificacion("Set")}
+                      /> set
                     </label>
                     <label className="sub-opciones_opciones">
-                      <input type="checkbox" /> kit
+                      <input
+                        type="checkbox"
+                        checked={clasificacion === "Kit"}
+                        onChange={() => manejarClasificacion("Kit")}
+                      /> kit
                     </label>
                     <label className="sub-opciones_opciones">
-                      <input type="checkbox" /> individual
+                      <input
+                        type="checkbox"
+                        checked={clasificacion === "Producto"}
+                        onChange={() => manejarClasificacion("Producto")}
+                      /> producto
                     </label>
                   </div>
                 )}

@@ -8,6 +8,7 @@ import SeccionVerMas from "./SeccionVerMas";
 import SeccionCarrito from "./SeccionCarrito";
 import SeccionFactura from "./SeccionFactura";
 import SeccionReclamosYConsultas from "./SeccionReclamosYConsultas";
+import RecetarioInicio from "./recetario/RecetarioInicio";
 import Compra_exito from "../../mensajes_server/Compra_exito";
 import Compra_fallo from "../../mensajes_server/Compra_fallo";
 import Consulta_exito from "../../mensajes_server/Consulta_exito";
@@ -144,6 +145,7 @@ function Usuario() {
         <Route path="ver-mas/:id" element={<SeccionVerMas />} />
         <Route path="carrito" element={<SeccionCarrito />} />
         <Route path="factura" element={<SeccionFactura />} />
+        <Route path='recetario' element={<RecetarioInicio />}/>
         <Route path="mensaje" element={<Compra_exito/>}/>
         <Route path="mensajeE" element={<Compra_fallo/>}/>
         <Route path="consultas" element={<SeccionReclamosYConsultas/>}/>

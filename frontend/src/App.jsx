@@ -7,7 +7,6 @@ import Administrador from './componentes/administrador/VistaAdministrador';
 import Usuario from './componentes/usuario/VistaUsuario';
 import { Register, Login } from './componentes/Login_Register';
 import cambiarBackground from './servicios/cambiarBackground';
-import Recetario from './componentes/usuario/recetario/VistaRecetario';
 
 import LogoBiotools from './imagenes/BIOTOOLS-19.svg';
 
@@ -33,7 +32,6 @@ function App() {
           <Route path='/login' element={<Login/>}/>
           <Route path='/registro' element={<Register/>}/>
           <Route path='/administrador/*' element={<Administrador/>}/>
-          <Route path='/recetario/*' element={<Recetario />}/>
         </Routes>
     </>
   )

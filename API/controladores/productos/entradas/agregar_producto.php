@@ -50,7 +50,7 @@ if (preg_match('/^data:image\/(\w+);base64,/', $data['productoFoto'], $tipo)) {
             echo 'Profesión encontrada: ' . $profesion_nombre . ' (ID: ' . $profesion_id . ")\n";
         }
 
-        $sql = 'INSERT INTO productos (nombre, descripcion, precio, profesion, stock, imagen) VALUES (?, ?, ?, ?, ?, ?)';
+        $sql = 'INSERT INTO productos (nombre, descripcion, precio, profesion, stock, imagen, clasificacion) VALUES (?, ?, ?, ?, ?, ?, ?)';
 
         $insercion = $conexion->prepare($sql);
 
@@ -59,13 +59,14 @@ if (preg_match('/^data:image\/(\w+);base64,/', $data['productoFoto'], $tipo)) {
         }
 
         $insercion->bind_param(
-            'ssdiis',
+            'ssdiiss',
             $data['productoNombre'],
             $data['productoDescripcion'],
             $data['productoPrecio'],
             $profesion_id,
             $data['productoStockTotal'],
-            $rutaRelativa
+            $rutaRelativa,
+            $data['clasificaciones']
         );
 
         if (!$insercion) {
