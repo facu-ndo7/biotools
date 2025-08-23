@@ -750,6 +750,16 @@ p.verMas-informacion_descripcion{
   font-size: 25px;
 }
 
+.contenedor_cotizacion {
+  border: solid black 2px;
+  width: 95%;
+  margin: auto;
+}
+
+.contenedor_cotizacion-opcion {
+  display: inline;
+}
+
 .boton_finalizarCompra {
   width: 90%;
   height: 39px;

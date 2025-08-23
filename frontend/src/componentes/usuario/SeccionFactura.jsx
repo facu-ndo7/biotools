@@ -24,21 +24,16 @@ function SeccionFactura() {
   useEffect(() => {
     const carritoLS = JSON.parse(localStorage.getItem("carrito")) || [];
     setCarrito(carritoLS);
+
+    // traemos el total con envío desde localStorage
+    const totalConEnvio = parseFloat(localStorage.getItem("totalConEnvio")) || 0;
+    setTotal(totalConEnvio);
   }, []);
 
   useEffect(() => {
-    const totalCalculado = carrito.reduce((total, item) => {
-      return total + parseFloat(item.precio) * item.cantidad;
-    }, 0);
-    setTotal(totalCalculado);
-  }, [carrito]);
-
-
-  useEffect(() => {
-
     if (!window.MercadoPago || total <= 0) return;
 
-    const mp = new window.MercadoPago ('TEST-8e0a68eb-5b2b-4e3c-9b27-3316f0da2c9a', {locale: 'es-AR'});
+    const mp = new window.MercadoPago('TEST-8e0a68eb-5b2b-4e3c-9b27-3316f0da2c9a', { locale: 'es-AR' });
     const generadorBricks = mp.bricks();
 
     document.getElementById('contenedor-pago').innerHTML = "";
@@ -85,6 +80,8 @@ function SeccionFactura() {
 
             if (respuesta.status === 'approved') {
               localStorage.removeItem("carrito");
+              localStorage.removeItem("costoEnvio");
+              localStorage.removeItem("totalConEnvio");
               setCarrito([]);
               navegar('/mensaje');
             } else {
@@ -95,14 +92,13 @@ function SeccionFactura() {
           } catch (error) {
             console.error('Error al enviar el pago:', error);
           }
-          
         },
         onError: (error) => {
           console.error('Error en el pago:', error);
         }
       }
     })
-  }, [total])
+  }, [total, carrito, navegar]);
 
   return (
     <>

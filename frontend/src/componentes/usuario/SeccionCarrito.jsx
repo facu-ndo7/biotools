@@ -1,20 +1,31 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ProductoCarrito from "./ProductoCarrito";
-
 import Carrito_vacio from '../../iconos/icono_carritoVacio.png';
-
-import Envios from "./Envios";
+import calcular_envio from "../../servicios/calcular_envio";
 
 function SeccionCarrito() {
   const [pedidos, setPedidos] = useState([]);
+  const [costoEnvio, setCostoEnvio] = useState(null);
+  const [errorEnvio, setErrorEnvio] = useState(null);
+  const [opcionEnvio, setOpcionEnvio] = useState(""); // 👈 nueva variable para saber qué eligió
   const navegar = useNavigate();
-  const [envio, setEnvio] = useState(null);
+  const codigo_postal = useRef();
 
   useEffect(() => {
     const carrito = localStorage.getItem("carrito");
     if (carrito) {
       setPedidos(JSON.parse(carrito));
+    }
+
+    const envioGuardado = localStorage.getItem("costoEnvio");
+    if (envioGuardado) {
+      setCostoEnvio(parseFloat(envioGuardado));
+    }
+
+    const opcionGuardada = localStorage.getItem("opcionEnvio");
+    if (opcionGuardada) {
+      setOpcionEnvio(opcionGuardada);
     }
   }, []);
 
@@ -29,6 +40,24 @@ function SeccionCarrito() {
     const nuevosPedidos = pedidos.filter(producto => producto.producto_id !== id);
     setPedidos(nuevosPedidos);
     localStorage.setItem("carrito", JSON.stringify(nuevosPedidos));
+  };
+
+  const manejarEnvio = async () => {
+    try {
+      const resultado = await calcular_envio(codigo_postal.current.value);
+      setCostoEnvio(resultado.precio);
+      setErrorEnvio(null);
+      localStorage.setItem("costoEnvio", resultado.precio);
+    } catch (error) {
+      setCostoEnvio(null);
+      setErrorEnvio("No se encontró costo de envío para ese código postal.");
+      localStorage.removeItem("costoEnvio");
+    }
+  };
+
+  const manejarSeleccionEnvio = (opcion) => {
+    setOpcionEnvio(opcion);
+    localStorage.setItem("opcionEnvio", opcion);
   };
 
   const finalizarCompra = async () => {
@@ -53,6 +82,15 @@ function SeccionCarrito() {
   };
 
   const total = pedidos.reduce((suma, producto) => suma + producto.precio * producto.cantidad, 0);
+
+  // 👇 Lógica: solo sumar costo de envío si la opción es "sucursal"
+  const totalConEnvio = opcionEnvio === "sucursal" && costoEnvio 
+    ? total + costoEnvio 
+    : total;
+
+  useEffect(() => {
+    localStorage.setItem("totalConEnvio", totalConEnvio);
+  }, [totalConEnvio]);
 
   return (
     <>
@@ -82,30 +120,52 @@ function SeccionCarrito() {
       )}
 
       <div className="envios">
-      <h2>Envío</h2>
-      <label>Provincia</label>
-      <input/>
+        <h2>Envío</h2>
+        <label>Código postal</label>
+        <input ref={codigo_postal} />
+        <button onClick={manejarEnvio}>Continuar</button>
+        {costoEnvio && (
+          <div className="contenedor_cotizacion">
+            <p className="contenedor_cotizacion-opcion">
+              Envío a sucursal: ${costoEnvio}
+              <input 
+                type="checkbox" 
+                checked={opcionEnvio === "sucursal"} 
+                onChange={() => manejarSeleccionEnvio("sucursal")} 
+              />
+            </p>
 
-      <label>Ciudad</label>
-      <input />
+            <br />
+            <p className="contenedor_cotizacion-opcion">
+              Retiro en tienda
+              <input 
+                type="checkbox" 
+                checked={opcionEnvio === "tienda"} 
+                onChange={() => manejarSeleccionEnvio("tienda")} 
+              />
+            </p>
 
-      <label>Código postal</label>
-      <input />
-
-      <button>Continuar</button>
-    </div>
+            <p>Santa Fe 2158, Posadas, Misiones</p>
+          </div>
+        )}
+        {errorEnvio && <p style={{ color: "red" }}>{errorEnvio}</p>}
+      </div>
 
       <div className="contenedor_carrito-total">
         <p className="carrito_total">Total</p>
         <div className="contenedor-carrito_total-suma">
-          <p className="carrito_total-suma">${total.toFixed(2)}</p>
+          <p className="carrito_total-suma">${totalConEnvio.toFixed(2)}</p>
         </div>
       </div>
 
-      {total.toFixed(2) > 0 ? (
-        <button onClick={finalizarCompra} className="boton_finalizarCompra">Sellar maletín y pagar</button>
+      {totalConEnvio > 0 ? (
+        <button onClick={finalizarCompra} className="boton_finalizarCompra">
+          Sellar maletín y pagar
+        </button>
       ) : (
-        <button disabled style={{backgroundColor: 'rgba(147, 147, 147, 1)'}} className="boton_finalizarCompra">Sellar maletín y pagar</button>
+        <button disabled style={{ backgroundColor: 'rgba(147, 147, 147, 1)' }} className="boton_finalizarCompra">
+          Sellar maletín y pagar
+        </button>
       )}
     </>
   );
