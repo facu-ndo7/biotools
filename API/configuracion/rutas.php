@@ -16,6 +16,7 @@ $rutas = [
     '/API/index.php/profesiones-agregar'     => 'controladores/profesiones/entradas/agregar_profesion.php',
     '/API/index.php/profesiones-solicitar'   => 'controladores/profesiones/salidas/enviar_profesiones.php',
     '/API/index.php/reclamos-ingresar'       => 'controladores/reclamos/entradas/registrar_reclamo.php',
-    '/API/index.php/reclamos-solicitar'      => 'controladores/reclamos/salidas/enviar_reclamos.php'
+    '/API/index.php/reclamos-solicitar'      => 'controladores/reclamos/salidas/enviar_reclamos.php',
+    '/API/index.php/envios'                  => 'controladores/productos/salidas/cotizar_envio.php',
 ];
 ?>

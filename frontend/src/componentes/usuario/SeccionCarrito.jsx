@@ -4,9 +4,12 @@ import ProductoCarrito from "./ProductoCarrito";
 
 import Carrito_vacio from '../../iconos/icono_carritoVacio.png';
 
+import Envios from "./Envios";
+
 function SeccionCarrito() {
   const [pedidos, setPedidos] = useState([]);
   const navegar = useNavigate();
+  const [envio, setEnvio] = useState(null);
 
   useEffect(() => {
     const carrito = localStorage.getItem("carrito");
@@ -77,6 +80,20 @@ function SeccionCarrito() {
           <p className="contenedor_carritoVacio-mensaje">El carrito de compras está vacío.</p>
         </div>
       )}
+
+      <div className="envios">
+      <h2>Envío</h2>
+      <label>Provincia</label>
+      <input/>
+
+      <label>Ciudad</label>
+      <input />
+
+      <label>Código postal</label>
+      <input />
+
+      <button>Continuar</button>
+    </div>
 
       <div className="contenedor_carrito-total">
         <p className="carrito_total">Total</p>
