@@ -24,8 +24,6 @@ function SeccionFactura() {
   useEffect(() => {
     const carritoLS = JSON.parse(localStorage.getItem("carrito")) || [];
     setCarrito(carritoLS);
-
-    // traemos el total con envío desde localStorage
     const totalConEnvio = parseFloat(localStorage.getItem("totalConEnvio")) || 0;
     setTotal(totalConEnvio);
   }, []);

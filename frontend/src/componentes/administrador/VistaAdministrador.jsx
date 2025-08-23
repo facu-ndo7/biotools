@@ -24,7 +24,7 @@ function Administrador() {
 
   async function solicitarPedidos() {
     try {
-      const solicitud = await fetch("http://localhost:8080/API/index.php/pedidos");
+      const solicitud = await fetch("http://localhost:8080/API/index.php/pedidos-solicitar");
 
       if (!solicitud.ok) throw new Error("Error al procesar la solicitud");
 
@@ -87,7 +87,7 @@ function Administrador() {
           src={logo}
           alt="Logo Biotools"
         />
-        {location.pathname === "/" ? (
+        {location.pathname === "/administrador/" ? (
           <NotificacionPedidos
             cantidad_pedidos={pedidosInformacion.length}
             claseAnimacion="animacion-deslizar"
