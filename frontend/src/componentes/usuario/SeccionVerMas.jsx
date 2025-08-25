@@ -163,6 +163,7 @@ function SeccionVerMas () {
 
                                 <img 
                                     src={Flecha_izquierda}
+                                    id="flecha_izquierda"
                                     className="contenedor_productosRelacionados-btn"
                                     onClick={() => setPagina(p => Math.max(0, p - 1))}
                                     disabled={pagina === 0}
@@ -182,6 +183,7 @@ function SeccionVerMas () {
                                 <img 
                                     src={Flecha_derecha}
                                     className="contenedor_productosRelacionados-btn"
+                                    id="flecha_derecha"
                                     onClick={() => setPagina(p => Math.min(totalPaginas - 1, p + 1))}
                                     disabled={pagina === totalPaginas - 1}
                                 />

@@ -19,13 +19,13 @@ input[type="checkbox"] {
   width: 20px;
   height: 20px;
   border: 1px solid #333;
-  border-radius: 50%; 
+  border-radius: 20%; 
   outline: none;
   cursor: pointer;
 }
 
 input[type="checkbox"]:checked {
-  background-color: #007bff;
+  background-color: #FFC281
 }
 
 
@@ -118,8 +118,9 @@ html {
 
 #gotaBiotools {
   position: absolute;
-  width: 3em;
-  z-index: 0;
+  width: 2.3em;
+  z-index: 10;
+  right: 3%;
 }
 
 .cabecera {
@@ -277,12 +278,13 @@ html {
   margin: auto;
   margin-bottom: 10%;
 }
+
 .paginacion {
   width: 100%;
   display: flex;
   justify-content: center;
   gap: 0.5em;
-  margin-top: 3%;
+  margin-top: 10%;
 }
 
 .paginacion-opciones {
@@ -337,9 +339,9 @@ html {
 
 
 .contenedor-buscador_lupa {
-  margin-top: 4%;
-  width: 13%;
-  height: 53%;
+  margin-top: 6%;
+  width: 12%;
+  height: 42%;
   cursor: pointer;
 }
 
@@ -357,29 +359,40 @@ html {
 }
 
 .contenedor-buscador_input {
-  width: 33%;
+  width: 36%;
   height: 50%;
   margin-left: 2%;
   margin-top: 5%;
+  border-radius: 20px;
+  padding-left: 2%;
+  border: none;
 }
 
 .contenedor-filtros_opcion {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin-top: 2%;
-  margin-left: 3%;
+  margin-top: 3%;
+  margin-left: 8%;
+}
+
+.opcion_nombre {
+  margin-left: 8px;
+}
+.opcionProfesion_nombre {
+  margin-left: 3px;
 }
 
 .sub-opciones {
-  margin-left: 1.5rem;
+  margin-left: 15%;
+  margin-top: 2%;
 }
 
 .sub-opciones_opciones {
   display: flex;
   align-items: center;
+  margin-bottom: 4%;
 }
-
 
  /* productos */
 
@@ -390,7 +403,7 @@ html {
 
 .contenedor-productoAdministrador{
   position: relative;
-  width: 45vw;
+  width: 45%;
   height: 37vh;
   display: inline-table;
   margin-left: 3%;
@@ -440,15 +453,17 @@ html {
 
 
 .contenedor-producto{
-  width: 35%;
+  width: 40%;
   height: 53%;
   display: inline-block;
   background-color: white;
   margin-top: 6%;
+  margin-right: 4%;
+  margin-left: 4%;
   border-radius: 20px;
   text-align: center;
-  margin-right: 7%;
-  margin-left: 7%;
+  position: relative;
+  box-shadow: 2px 0px 5px 2px rgba(0, 0, 0, 0.267);
 }
 
 .contenedor-producto_imagen{
@@ -464,11 +479,12 @@ html {
 
 .contenedor-producto_boton {
   border-radius: 20px;
-  width: 75%;
+  width: 85%;
   height: 8%;
   margin-top: 4%;
   margin-bottom: 8%;
   cursor: pointer;
+  background-color: #FFFFFF;
   color: gray;
   border: solid gray 1px;
 }
@@ -524,7 +540,8 @@ html {
 .verMas-informacion_cantidad {
   width: 15%;
   display: inline;
-  margin-left: 37%;
+  position: absolute;
+  right: 3%;
   font-size: 130%;
   text-align: center;
   border-radius: 12px;
@@ -589,11 +606,24 @@ p.verMas-informacion_descripcion{
   justify-content: center;
   align-items: center;
   margin: auto;
+  position: relative;
 }
 
 .contenedor_productosRelacionados-btn {
   cursor: pointer;
-  width: 10%;
+  position: absolute;
+  z-index: 222;
+  width: 7%;
+  height: 35px;
+  background-color: #F3EFEF;
+}
+
+#flecha_izquierda {
+  left: 3%;
+}
+
+#flecha_derecha {
+  right: 3%;
 }
 
 .productosRelacionados-titulo {
@@ -605,9 +635,9 @@ p.verMas-informacion_descripcion{
 /* carrito */
 
 .icono_carrito {
-  height: 75%;
-  width: 15%;
-  margin-top: 2%;
+  height: 70%;
+  width: 13%;
+  margin-top: 3%;
   z-index: 333;
   position: relative;
 }
@@ -615,7 +645,7 @@ p.verMas-informacion_descripcion{
 .contenedor-contadorProductos_cantidad {
   z-index: 444;
   right: 4%;
-  top: 5%;
+  top: 12%;
   position: absolute;
   background-color: #FFC281;
   color: #FFFFFF;
@@ -903,11 +933,12 @@ td[colspan="2"] {
   background-color: rgba(0, 0, 0, 0.403);
   border-radius: 20px;
   height: 10%;
-  width: 64%;
+  width: 40%;
   text-align: center;
   display: flex;
   align-items: center;
-  margin-left: 19%;
+  position: absolute;
+  right: 6%;
 }
 
 .contenedor-notificacion_p {
@@ -1529,6 +1560,10 @@ td[colspan="2"] {
     left: 38%;
   }
 
+  .contenedor-filtros {
+    top: 9%;
+  }
+
 }
 
 @media (min-width: 390px) {
@@ -1536,6 +1571,10 @@ td[colspan="2"] {
     font-size: 44px;
     width: 43%;
     color: #57A39A;
+  }
+
+  .contenedor-filtros {
+    top: 7%;
   }
 
 }
@@ -1548,6 +1587,10 @@ td[colspan="2"] {
     margin-left: 9%;
     margin-top: 5%;
     color: #57A39A;
+  }
+
+  .contenedor-filtros {
+    top: 7%;
   }
 
 }

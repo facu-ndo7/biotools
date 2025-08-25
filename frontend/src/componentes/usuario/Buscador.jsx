@@ -104,11 +104,12 @@ function Buscador({ onSeleccionarProfesion, onSeleccionarClasificacion, onBuscar
             <div className="contenedor-filtros_opcion">
               <label>
                 <input
+                  className="contenedor-filtros_opcion-profesion"
                   type="checkbox"
                   checked={seleccionado === null}
                   onChange={() => manejarCheckbox(null)}
                 />
-                Todos
+                <span>Todos</span>
               </label>
             </div>
 
@@ -121,31 +122,37 @@ function Buscador({ onSeleccionarProfesion, onSeleccionarClasificacion, onBuscar
                     checked={seleccionado === profesion.id}
                     onChange={() => manejarCheckbox(profesion.id)}
                   />
-                  {profesion.nombre}
+                  <span className="opcionProfesion_nombre">{profesion.nombre}</span>
                 </label>
 
                 {seleccionado === profesion.id && (
                   <div className="sub-opciones">
                     <label className="sub-opciones_opciones">
                       <input
+                        className="sub-opciones_opciones-input"
                         type="checkbox"
                         checked={clasificacion === "Set"}
                         onChange={() => manejarClasificacion("Set")}
-                      /> set
+                      />
+                      <span className="opcion_nombre">Set</span>
                     </label>
                     <label className="sub-opciones_opciones">
                       <input
+                        className="sub-opciones_opciones-input"
                         type="checkbox"
                         checked={clasificacion === "Kit"}
                         onChange={() => manejarClasificacion("Kit")}
-                      /> kit
+                      />
+                      <span className="opcion_nombre">Kit</span>
                     </label>
                     <label className="sub-opciones_opciones">
                       <input
+                        className="sub-opciones_opciones-input"
                         type="checkbox"
                         checked={clasificacion === "Producto"}
                         onChange={() => manejarClasificacion("Producto")}
-                      /> producto
+                      />
+                      <span className="opcion_nombre">Producto</span>
                     </label>
                   </div>
                 )}

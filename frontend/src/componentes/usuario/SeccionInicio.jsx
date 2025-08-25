@@ -62,12 +62,12 @@ function SeccionInicio() {
           Estoy acá para ayudarte a armar tu Maletín BIO.TOOLS y elegir tus herramientas de manera fácil y sencilla.
         </p>
 
-        <button className="presentacion_toli-btn">Empezar a armar mi Maletín</button>
+        <button className="presentacion_toli-btn" onClick={() => document.getElementById("productos").scrollIntoView({ behavior: "smooth" })}>Empezar a armar mi Maletín</button>
       </div>
 
-      <div className="seccion-productos" id="productos">
+      <div className="seccion-productos">
 
-        <h3 className="seccion-productos_titulo">Productos</h3>
+        <h3 className="seccion-productos_titulo" id="productos">Productos</h3>
 
         <div className="ae"></div>
         
