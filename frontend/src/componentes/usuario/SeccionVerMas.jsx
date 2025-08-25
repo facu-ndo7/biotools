@@ -145,7 +145,7 @@ function SeccionVerMas () {
                         </button>
 
                         <p className="verMas-informacion_plus">
-                            Este producto podría llegar a tu domicilio dentro de 7 a 10 días hábiles por Andreani.
+                            Este producto podría llegar a tu domicilio dentro de 7 a 10 días hábiles <span style={{color: "red"}}>por Andreani</span>.
                         </p>
                     </div>
 

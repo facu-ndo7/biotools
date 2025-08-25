@@ -126,6 +126,7 @@ html {
   background-color: white;
   box-shadow: 0px 1px 10px black ;
   display: flex;
+  position: relative;
 }
 
 .cabecera-imagen_logo {
@@ -495,7 +496,7 @@ html {
   width: 9%;
   height: 10%;
   margin-left: 3%;
-  margin-top: 3%;
+  margin-top: 3.7%;
 }
 
 .verMas-imagen_logo {
@@ -705,6 +706,7 @@ p.verMas-informacion_descripcion{
   margin-top: 5%;
   display: flex;
   border-bottom: rgb(191, 191, 191) solid 2px;
+  position: relative;
 }
 
 .productoCarrito-contenedorImagen, .productoCarrito-contenedorImagen_imagen {
@@ -723,8 +725,9 @@ p.verMas-informacion_descripcion{
 }
 
 .cantidad_precio {
-  margin-left: 5%;
-  margin-top: 8%;
+  position: absolute;
+  bottom: 2%;
+  left: 33%;
   font-size: 20px;
 }
 
@@ -745,7 +748,7 @@ p.verMas-informacion_descripcion{
   cursor: pointer;
   width: 45%;
   height: 22%;
-  margin-top: 24.5%;
+  margin-top: 40%;
   margin-left: 2%;
 }
 
@@ -835,6 +838,10 @@ p.verMas-informacion_descripcion{
   border-radius: 50% !important;
 }
 
+.contenedor_cotizacion-input:checked {
+  background-color: red !important;
+}
+
 .envio_error {
   color: red;
   margin-top: 17%;
@@ -898,7 +905,7 @@ textarea.formulario-info {
 }
 
 .formulario-input {
-  width: 95%;
+  width: 65%;
   margin-bottom: 3%;
 }
 
@@ -1337,27 +1344,26 @@ td[colspan="2"] {
 }
 
 .contenedor_personaje {
-  width: 90%;
-  margin: auto;
-  margin-top: 18%;
-  display: flex;
+  margin-top: 27%;
+  margin-left: 7%;
+  position: relative;
 }
 
 .personaje_duda {
-  width: 55%;
+  width: 53%;
   position: absolute;
-  left: 50%;
-  margin-top: -11%;
+  right: 1%;
+  top: -75px;
   z-index: 40;
 }
 
 .quienes_somos .accordion-button.collapsed {
-  width: 100%;
+  width: 50%;
+  z-index: 0;
 }
 
 .quienes_somos .accordion-button,
 .quienes_somos .accordion-button:not(.collapsed) {
-  width: 50%;
   color: #73C8BE;
   background-color: white;
   border: none;
@@ -1365,11 +1371,13 @@ td[colspan="2"] {
   box-shadow: none;
   border-radius: 0;
   padding-left: 0;
+  z-index: 0;
 }
 
 .quienes_somos .accordion-body {
-  width: 55%;
+  width: 80%;
 }
+
 
 .footer {
   margin-top: 22%;
@@ -1627,6 +1635,29 @@ td[colspan="2"] {
     top: 9%;
   }
 
+  .contenedor-buscador_boton {
+  margin-top: 3.6%;
+  padding-top: 0.6%;
+  }
+
+  .contenedor-buscador_lupa {
+  margin-top: 5%;
+  width: 11%;
+  height: 42%;
+  }
+
+  .personaje_duda {
+  top: -98px;
+  }
+
+  .cantidad_precio {
+  left: 29%;
+  }
+
+  .icono_borrar-carrito {
+  width: 40%;
+  }
+
 }
 
 @media (min-width: 390px) {
@@ -1638,6 +1669,26 @@ td[colspan="2"] {
 
   .contenedor-filtros {
     top: 7%;
+  }
+
+  .contenedor-buscador_input {
+  margin-top: 4.5%;
+  }
+
+  .contenedor-buscador_boton {
+  margin-top: 3.3%;
+  }
+
+  .contenedor-buscador_lupa {
+  margin-top: 4.5%;
+  }
+
+  .icono_carrito {
+  margin-top: 2.7%;
+  }
+
+  .personaje_duda {
+  top: -103px;
   }
 
 }
@@ -1656,6 +1707,35 @@ td[colspan="2"] {
     top: 7%;
   }
 
+  .contenedor-buscador_boton {
+  margin-top: 3.3%;
+  }
+
+  .contenedor-buscador_lupa {
+  margin-top: 4%;
+  }
+
+  .contenedor-buscador_input {
+  margin-top: 4%;
+  }
+
+  .icono_carrito {
+  margin-top: 2.4%;
+  }
+
+  .personaje_duda {
+  top: -111px;
+  }
+
+  .cantidad_precio {
+  left: 26%;
+  }
+
+  .icono_borrar-carrito {
+  width: 36%;
+  margin-top: 37%;
+  }
+
 }
 
 @media (min-width: 480px) {
@@ -1666,6 +1746,37 @@ td[colspan="2"] {
     margin-left: 9%;
     margin-top: 5%;
     color: #57A39A;
+  }
+
+  .contenedor-buscador_boton {
+  margin-top: 2.5%;
+  }
+
+  .contenedor-buscador_lupa {
+  margin-top: 4%;
+  margin-left: 2%;
+  width: 10%;
+  }
+
+  .contenedor-buscador_input {
+  margin-top: 3%;
+  }
+
+  .icono_carrito {
+  margin-top: 2%;
+  }
+
+  .personaje_duda {
+  top: -139px;
+  }
+
+  .cantidad_precio {
+  left: 23%;
+  }
+
+  .icono_borrar-carrito {
+  width: 33%;
+  margin-top: 32%;
   }
 
 }

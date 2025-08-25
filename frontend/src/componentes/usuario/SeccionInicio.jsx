@@ -5,7 +5,7 @@ import Producto from "./Producto.jsx";
 import Carga from "../Carga.jsx";
 
 import Personaje_intro from '../../imagenes/personaje/personaje_intro.svg';
-import baner_binestar from '../../imagenes/baner_bienestar.png';
+import baner_binestar from '../../imagenes/redes biottools conflicto-33.webp';
 
 function SeccionInicio() {
   const [productos, setProductos] = useState([]);
