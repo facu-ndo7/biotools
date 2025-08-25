@@ -135,7 +135,7 @@ function Usuario() {
             <img className="verMas-imagen_menu" src={LogoMenu} alt="Icono Menú" onClick={desplegarMenu} style={{cursor: 'pointer'}} />
             <img className='verMas-imagen_logo' src={BiotoolsHeader} alt="Logo Biotools" onClick={() => navegar('/')} />
             <img className='verMas-imagen_icono' src={LogoUsuario} alt="Icono Usuario"  style={{cursor: "pointer"}} onClick={() => menuUsuario()}/>
-            <Carrito className={"contenedor-contadorProductos_cantidad-carrito"} onClick={() => navegar('/carrito')} />
+            <Carrito className={"contenedor-contadorProductos_cantidad-carrito"} seccion={'inicio'} onClick={() => navegar('/carrito')} />
           </>
         )}
       </header>

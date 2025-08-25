@@ -13,6 +13,7 @@ function Buscador({ onSeleccionarProfesion, onSeleccionarClasificacion, onBuscar
 
   const botonFiltrarRef = useRef(null);
   const contenedorFiltrosRef = useRef(null);
+  const inputRef = useRef(null); // referencia al input
 
   const mostrarFiltros = () => {
     setFiltrosVisibles(true);
@@ -82,6 +83,7 @@ function Buscador({ onSeleccionarProfesion, onSeleccionarClasificacion, onBuscar
         </button>
 
         <input
+          ref={inputRef} // referencia aplicada
           type="text"
           value={texto}
           onChange={manejarCambioTexto}
@@ -92,6 +94,10 @@ function Buscador({ onSeleccionarProfesion, onSeleccionarClasificacion, onBuscar
           src={lupa}
           className="contenedor-buscador_lupa"
           alt="Ícono de lupa"
+          onMouseDown={(e) => {
+            e.preventDefault(); // evita que pierda el foco
+            inputRef.current?.focus();
+          }}
         />
 
         <Carrito className={"contenedor-contadorProductos_cantidad"} />
@@ -100,7 +106,6 @@ function Buscador({ onSeleccionarProfesion, onSeleccionarClasificacion, onBuscar
       {filtrosVisibles &&
         (profesiones.length > 0 ? (
           <div className="contenedor-filtros" ref={contenedorFiltrosRef}>
-
             <div className="contenedor-filtros_opcion">
               <label>
                 <input
@@ -158,7 +163,6 @@ function Buscador({ onSeleccionarProfesion, onSeleccionarClasificacion, onBuscar
                 )}
               </div>
             ))}
-
           </div>
         ) : (
           <p>Cargando profesiones...</p>

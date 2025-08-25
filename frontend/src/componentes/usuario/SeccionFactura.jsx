@@ -104,6 +104,7 @@ function SeccionFactura() {
         <h1 className="formulario-titulo">Formulario de compra</h1>
         <hr />
 
+        <div className="formulario-datos">
         <label className="formulario-info">Nombre</label>
         <input className="formulario-input" type="text" ref={nombre}/>
 
@@ -136,6 +137,7 @@ function SeccionFactura() {
 
         <label className="formulario-info">Notas del pedido (opcional)</label>
         <textarea className="formulario-info" ref={notas}></textarea>
+        </div>
 
         <div>
           <h1 className="formulario-titulo">Tu orden</h1>

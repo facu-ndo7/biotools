@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
 import LogoCarrito from '../../iconos/icono_maletinNaranja.svg';
+import LogoCarritoAzul from '../../iconos/icono_maletin.svg';
 import { useNavigate } from "react-router-dom";
 
-function Carrito ({className}) {
+function Carrito ({className, seccion}) {
     const [productosCarrito, setProductosCarrito] = useState([]);
     const navegar = useNavigate();
 
@@ -15,7 +16,11 @@ function Carrito ({className}) {
 
     return (
         <>
-            <img className='icono_carrito' src={LogoCarrito} style={{cursor: "pointer"}} onClick={() => navegar('/carrito')}/>
+            {seccion === 'inicio' ? (
+                <img className='icono_carrito' src={LogoCarritoAzul} style={{cursor: "pointer"}} onClick={() => navegar('/carrito')}/>
+            ) : (
+                <img className='icono_carrito' src={LogoCarrito} style={{cursor: "pointer"}} onClick={() => navegar('/carrito')}/>
+            )}
             
             <div className="contenedor-contadorProductos">
                 {productosCarrito.length > 0 && (

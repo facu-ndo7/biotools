@@ -28,7 +28,6 @@ input[type="checkbox"]:checked {
   background-color: #FFC281
 }
 
-
 html {
   scroll-behavior: smooth;
 }
@@ -756,8 +755,43 @@ p.verMas-informacion_descripcion{
   text-align: center;
 }
 
+.envios {
+  width: 95%;
+  margin: auto;
+  position: relative;
+}
+
+.envios_titulo {
+  color: #73C8BE;
+  font-weight: bold;
+  margin-left: 2%;
+  margin-top: 4%;
+}
+
+.envios_info {
+  display: block;
+  color: #A69D9D;
+}
+
+.envios_info-input {
+  display: block;
+  width: 100%;
+  border-radius: 5px;
+  margin-bottom: 4%;
+  padding-left: 2%;
+}
+
+.envios_btn {
+  position: absolute;
+  background-color: #E1E1E1;
+  border-radius: 7px;
+  right: 3%;
+  border: none;
+  width: 30%;
+}
+
 .contenedor_carrito-total {
-  margin-top: 5%;
+  margin-top: 15%;
 }
 
 .carrito_total {
@@ -781,13 +815,37 @@ p.verMas-informacion_descripcion{
 }
 
 .contenedor_cotizacion {
-  border: solid black 2px;
+  border: solid black 1px;
   width: 95%;
   margin: auto;
+  margin-top: 22%;
+  border-radius: 5px;
+  position: relative;
+  padding-top: 3%;
 }
 
 .contenedor_cotizacion-opcion {
   display: inline;
+  padding-left: 3%;
+}
+
+.contenedor_cotizacion-input {
+  position: absolute;
+  right: 3%;
+  border-radius: 50% !important;
+}
+
+.envio_error {
+  color: red;
+  margin-top: 17%;
+  margin-left: 2%;
+}
+
+#ubicacion_biotools {
+  display: block;
+  padding-left: 3%;
+  color: #4C4C4C;
+  font-style: italic;
 }
 
 .boton_finalizarCompra {
@@ -834,8 +892,13 @@ textarea.formulario-info {
   height: 95px;
 }
 
+.formulario-datos {
+  margin: auto;
+  width: 95%;
+}
+
 .formulario-input {
-  width: 98%;
+  width: 95%;
   margin-bottom: 3%;
 }
 

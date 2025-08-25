@@ -120,35 +120,39 @@ function SeccionCarrito() {
       )}
 
       <div className="envios">
-        <h2>Envío</h2>
-        <label>Código postal</label>
-        <input ref={codigo_postal} />
-        <button onClick={manejarEnvio}>Continuar</button>
+        <h2 className="envios_titulo">Envío</h2>
+        <label className="envios_info">Código postal</label>
+        <input ref={codigo_postal}  className="envios_info-input"/>
+        <button onClick={manejarEnvio} className="envios_btn">Continuar</button>
         {costoEnvio && (
           <div className="contenedor_cotizacion">
             <p className="contenedor_cotizacion-opcion">
               Envío a sucursal: ${costoEnvio}
-              <input 
-                type="checkbox" 
-                checked={opcionEnvio === "sucursal"} 
-                onChange={() => manejarSeleccionEnvio("sucursal")} 
-              />
             </p>
 
+            <input 
+                type="checkbox" 
+                checked={opcionEnvio === "sucursal"} 
+                className="contenedor_cotizacion-input"
+                onChange={() => manejarSeleccionEnvio("sucursal")} 
+              />
+              
+            <br />
             <br />
             <p className="contenedor_cotizacion-opcion">
               Retiro en tienda
-              <input 
+            </p>
+            <input 
                 type="checkbox" 
-                checked={opcionEnvio === "tienda"} 
+                checked={opcionEnvio === "tienda"}
+                className="contenedor_cotizacion-input" 
                 onChange={() => manejarSeleccionEnvio("tienda")} 
               />
-            </p>
 
-            <p>Santa Fe 2158, Posadas, Misiones</p>
+            <p id="ubicacion_biotools">Santa Fe 2158, Posadas, Misiones</p>
           </div>
         )}
-        {errorEnvio && <p style={{ color: "red" }}>{errorEnvio}</p>}
+        {errorEnvio && <p className="envio_error">{errorEnvio}</p>}
       </div>
 
       <div className="contenedor_carrito-total">
