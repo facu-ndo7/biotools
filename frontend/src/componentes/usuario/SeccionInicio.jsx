@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import Buscador from "./Buscador.jsx";
 import { solicitarProductos } from "../../servicios/solicitarProducto.jsx";
 import Producto from "./Producto.jsx";
@@ -38,7 +39,7 @@ function SeccionInicio() {
       <div className="contenedor-bienvenida_fondo">
           <nav className="menu">
             <a href="#productos" className="menu-opciones">PRODUCTOS</a>
-            <a href="/recetario" className="menu-opciones">RECETARIO</a>
+            <Link to="/recetario" className="menu-opciones">RECETARIO</Link>
             <a href="#contacto" className="menu-opciones">CONTACTO</a>
           </nav>
 

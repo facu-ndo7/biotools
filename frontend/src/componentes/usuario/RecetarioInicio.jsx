@@ -1,7 +1,7 @@
 import React from "react";
 import {useNavigate} from 'react-router-dom'
 
-import Agregar from '../../../iconos/ICONOS BIOTOOLS_AGREGAR AMARILLO.png'
+import Agregar from '../../iconos/ICONOS BIOTOOLS_AGREGAR AMARILLO.png'
 
 
 function RecetarioInicio () {

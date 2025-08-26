@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { solicitarProductosAdministrador } from "../../../servicios/solicitarProducto";
+import { solicitarProductosAdministrador } from "../../servicios/solicitarProducto";
 import {useNavigate} from "react-router-dom";
 
 function RecetarioCreacion() {
