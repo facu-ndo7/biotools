@@ -36,14 +36,25 @@ function RecetarioFinal() {
     pdf.save(`Recetario-${paciente}.pdf`);
   };
 
+  useEffect(() => {
+    if (paciente && productos.length > 0) {
+      setTimeout(() => {
+        generarPDF();
+      }, 200);
+    }
+  }, [paciente, productos]);
+
   return (
     <>
-      <div>
-        <h1><b>¡Listo!</b></h1>
-        <p>Ya podés compartir el kit con {paciente}</p>
+      <div className="contenedor_final">
+        <h1 className="contenedor_final-saludo"><b>¡Listo!</b></h1>
+        <p className="contenedor_final-mensaje"><i>Ya podés compartir el recetario con {paciente}</i></p>
       </div>
 
-      <div ref={recetarioRef}>
+      <div 
+        ref={recetarioRef} 
+        style={{ position: "absolute", left: "-9999px", top: "-9999px" }}
+      >
         <Recetario 
           paciente={paciente} 
           implementacion={implementacion} 
@@ -51,12 +62,7 @@ function RecetarioFinal() {
         />
       </div>
 
-      <div>
-        <p>Elegí cómo enviarlo</p>
-      </div>
-
-      <button onClick={generarPDF}>Descargar PDF</button>
-      <button onClick={() => navegar("/recetario")}>Volver</button>
+      <button className="contenedor_final-btn" onClick={() => navegar("/recetario")}>Volver</button>
     </>
   );
 }

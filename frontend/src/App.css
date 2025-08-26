@@ -1720,6 +1720,7 @@ td[colspan="2"] {
   border-radius: 20px;
   height: 37px;
   margin-left: 18%;
+  margin-bottom: 80%;
   box-shadow: 1px 4px 3px rgba(0, 0, 0, 0.267);
 }
 
@@ -1771,6 +1772,27 @@ td[colspan="2"] {
 
 .contenedor_herramientasSugeridas-herramienta {
   padding-left: 3%;
+}
+
+.contenedor_final {
+  width: 86%;
+  margin: auto;
+  margin-top: 15%;
+  text-align: center;
+}
+
+.contenedor_final-btn {
+  background-color: #73C8BE;
+  color: #FFFFFF;
+  font-weight: bold;
+  border: none;
+  width: 60%;
+  border-radius: 20px;
+  height: 37px;
+  margin-left: 20%;
+  margin-top: 50%;
+  margin-bottom: 100%;
+  box-shadow: 1px 4px 3px rgba(0, 0, 0, 0.267);
 }
 
 
