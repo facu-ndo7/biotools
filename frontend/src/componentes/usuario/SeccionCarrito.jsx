@@ -83,7 +83,6 @@ function SeccionCarrito() {
 
   const total = pedidos.reduce((suma, producto) => suma + producto.precio * producto.cantidad, 0);
 
-  // 👇 Lógica: solo sumar costo de envío si la opción es "sucursal"
   const totalConEnvio = opcionEnvio === "sucursal" && costoEnvio 
     ? total + costoEnvio 
     : total;
@@ -121,6 +120,10 @@ function SeccionCarrito() {
 
       <div className="envios">
         <h2 className="envios_titulo">Envío</h2>
+        <label className="envios_info">Provincia</label>
+        <input ref={codigo_postal}  className="envios_info-input"/>
+        <label className="envios_info">Localidad</label>
+        <input ref={codigo_postal}  className="envios_info-input"/>
         <label className="envios_info">Código postal</label>
         <input ref={codigo_postal}  className="envios_info-input"/>
         <button onClick={manejarEnvio} className="envios_btn">Continuar</button>

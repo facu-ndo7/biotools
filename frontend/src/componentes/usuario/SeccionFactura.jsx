@@ -56,20 +56,26 @@ function SeccionFactura() {
               },
               body: JSON.stringify({
                 ...data,
-                producto_id: carrito[0]?.producto_id,
-                cantidad: carrito[0]?.cantidad,
-                color: carrito[0]?.color,
-                nombre: nombre.current.value,
-                apellido: apellido.current.value,
-                dni: dni.current.value,
-                correo: correo.current.value,
-                telefono: telefono.current.value,
-                pais: pais.current.value,
-                provincia: provincia.current.value,
-                ciudad: ciudad.current.value,
-                direccion: direccion.current.value,
-                cp: cp.current.value,
-                notas: notas.current.value
+                carrito: carrito.map(item => ({
+                  producto_id: item.producto_id,
+                  cantidad: item.cantidad,
+                  color: item.color,
+                  nombre: item.nombre,
+                  precio: item.precio
+                })),
+                datosCliente: {
+                  nombre: nombre.current.value,
+                  apellido: apellido.current.value,
+                  dni: dni.current.value,
+                  correo: correo.current.value,
+                  telefono: telefono.current.value,
+                  pais: pais.current.value,
+                  provincia: provincia.current.value,
+                  ciudad: ciudad.current.value,
+                  direccion: direccion.current.value,
+                  cp: cp.current.value,
+                  notas: notas.current.value
+                }
               })
             });
 

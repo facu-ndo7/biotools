@@ -9,6 +9,8 @@ import SeccionCarrito from "./SeccionCarrito";
 import SeccionFactura from "./SeccionFactura";
 import SeccionReclamosYConsultas from "./SeccionReclamosYConsultas";
 import RecetarioInicio from "./recetario/RecetarioInicio";
+import RecetarioCreacion from "./recetario/RecetarioCreacion";
+import RecetarioFinal from "./recetario/RecetarioFinal";
 import Compra_exito from "../../mensajes_server/Compra_exito";
 import Compra_fallo from "../../mensajes_server/Compra_fallo";
 import Consulta_exito from "../../mensajes_server/Consulta_exito";
@@ -146,6 +148,8 @@ function Usuario() {
         <Route path="carrito" element={<SeccionCarrito />} />
         <Route path="factura" element={<SeccionFactura />} />
         <Route path='recetario' element={<RecetarioInicio />}/>
+        <Route path='recetario/crear' element={<RecetarioCreacion/>}/>
+        <Route path='recetario/crear/finalizar' element={<RecetarioFinal/>}/>
         <Route path="mensaje" element={<Compra_exito/>}/>
         <Route path="mensajeE" element={<Compra_fallo/>}/>
         <Route path="consultas" element={<SeccionReclamosYConsultas/>}/>
@@ -193,9 +197,17 @@ function Usuario() {
       <footer className='footer' id='contacto'>
         <img className='cabecera-imagen_logoFooter' src={BiotoolsFooter} alt="Logo Biotools Footer" />
 
-        <img src={Whatsapp} className="redes_sociales"/>
-        <img src={Instagram} className="redes_sociales"/>
-        <img src={Facebook} className="redes_sociales"/>
+        <a href="https://wa.me/5493764420808" target="_blank" rel="noopener noreferrer">
+          <img src={Whatsapp} className="redes_sociales" />
+        </a>
+
+        <a href="https://www.instagram.com/biomimetica.posadas/" target="_blank" rel="noopener noreferrer">
+          <img src={Instagram} className="redes_sociales" alt="Instagram" />
+        </a>
+
+        <a href="https://www.facebook.com/biomimeticaok" target="_blank" rel="noopener noreferrer">
+          <img src={Facebook} className="redes_sociales"/>
+        </a>
       </footer>
     </>
   );

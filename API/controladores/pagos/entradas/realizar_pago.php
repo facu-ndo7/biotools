@@ -5,7 +5,7 @@ require 'controladores/productos/actualizaciones/descontar_stock.php';
 
 $data = json_decode(file_get_contents('php://input'), true);
 
-if (!isset($data['token'], $data['transaction_amount'], $data['payer'])) {
+if (!isset($data['token'], $data['transaction_amount'], $data['payer'], $data['carrito'], $data['datosCliente'])) {
     http_response_code(400);
     echo json_encode(['status' => 'error', 'message' => 'Datos incompletos']);
     exit;
@@ -47,24 +47,32 @@ if ($http_status >= 400 || !$response) {
 }
 
 $json_response = json_decode($response, true);
+
 if ($json_response['status'] === 'approved') {
     try {
-        $nombre_usuario = $data['nombre'] . " " . $data['apellido'];
-        realizar_pedido(
-            $nombre_usuario,
-            $data['producto_id'],
-            $data['color'],
-            $data['cantidad'],
-            $data['pais'],
-            $data['provincia'],
-            $data['ciudad'],
-            $data['direccion'],
-            $data['cp'],
-            $data['notas'],
-            $data['telefono']
-        );
-        descontar_stock($data['producto_id'], $data['cantidad']);
-        echo json_encode(['status'=>'approved','message'=>'Pago y pedido registrados']);
+        $cliente = $data['datosCliente'];
+
+        foreach ($data['carrito'] as $producto) {
+            $nombre_usuario = $cliente['nombre'] . " " . $cliente['apellido'];
+
+            realizar_pedido(
+                $nombre_usuario,
+                $producto['producto_id'],
+                $producto['color'],
+                $producto['cantidad'],
+                $cliente['pais'],
+                $cliente['provincia'],
+                $cliente['ciudad'],
+                $cliente['direccion'],
+                $cliente['cp'],
+                $cliente['notas'],
+                $cliente['telefono']
+            );
+
+            descontar_stock($producto['producto_id'], $producto['cantidad']);
+        }
+
+        echo json_encode(['status'=>'approved','message'=>'Pago y pedidos registrados']);
     } catch (Exception $e) {
         http_response_code(500);
         echo json_encode(['status'=>'error','message'=>$e->getMessage()]);
@@ -72,3 +80,4 @@ if ($json_response['status'] === 'approved') {
 } else {
     echo json_encode(['status'=>'error','message'=>'Pago no aprobado']);
 }
+?>

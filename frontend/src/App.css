@@ -1618,6 +1618,162 @@ td[colspan="2"] {
   margin-bottom: 13%;
 }
 
+.recetario-inicio {
+  text-align: center;
+  margin-top: 36%;
+  margin-bottom: 100%;
+}
+
+.recetario-inicio_btn {
+  width: 30%;
+  margin-bottom: 3%;
+  cursor: pointer;
+}
+
+.recetarioCreacion_titulo {
+  color: #73C8BE;
+  width: 80%;
+  margin-top: 10%;
+  margin-bottom: 5%;
+  margin-left: 5%;
+}
+
+.recetarioCreacion_paciente {
+  background-color: #F0F0F0;
+  width: 95%;
+  height: 30px;
+  border-radius: 14px;
+  border: none;
+  padding-left: 3%;
+  margin-left: 2.5%;
+}
+
+.contenedor_creacion-btn {
+  background-color: #D9D9D9;
+  border-radius: 14px;
+  border: none;
+  margin-left: 4%;
+  margin-top: 6%;
+  width: 21%;
+  height: 32px;
+}
+
+.contenedor_creacion-btn.activo {
+  background-color: #73C8BE;
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+.contenedor_creacion-productos {
+  border: solid rgba(128, 128, 128, 0.508) 1px;
+  height: 170px;
+  margin: auto;
+  margin-top: 6%;
+  width: 85%;
+  border-radius: 15px;
+  overflow-y: scroll;
+  position: relative;
+}
+
+.producto-item {
+  height: 30px;
+  padding-top: 2%;
+  padding-left: 4%;
+  position: relative;
+  margin-top: 3%;
+}
+
+.contenedor_creacion-productosSeleccionado {
+  position: absolute;
+  right: 4%;
+  top: 3px;
+  border-radius: 6px !important ;
+}
+
+.contenedor_creacion-productosSeleccionado:checked {
+  background-color: #73C8BE !important;
+}
+
+.recetarioCreacion_implementar {
+  margin-left: 5%;
+  margin-top: 8%;
+}
+
+.recetarioCreacion_descripciones {
+  resize: none;
+  display: block;
+  margin-left: 5%;
+  margin-bottom: 8%;
+  width: 90%;
+  height: 110px;
+  padding-left: 2%;
+  overflow-y: scroll;
+  border-radius: 10px;
+}
+
+.recetarioCreacion_btn {
+  background-color: #FFC281;
+  color: #FFFFFF;
+  font-weight: bold;
+  border: none;
+  width: 60%;
+  border-radius: 20px;
+  height: 37px;
+  margin-left: 18%;
+  box-shadow: 1px 4px 3px rgba(0, 0, 0, 0.267);
+}
+
+.recetario_cabecera {
+  background-color: #73C8BE;
+  text-align: center;
+  padding-top: 3%;
+  height: 310px;
+  width: 100%;
+}
+
+.recetario_logo {
+  width: 140px;
+}
+
+.recetario_titulo {
+  color: #73C8BE;
+  font-weight: bold;
+  text-align: center;
+  margin: 4%;
+}
+
+.recetario_paciente {
+  color: #FFFFFF;
+  font-weight: bold;
+  background-color: #73C8BE;
+  width: 40%;
+  height: 40px;
+  margin: auto;
+  padding-top: 0.5%;
+  padding-left: 2%;
+  font-size: 18px;
+  border-radius: 20px;
+}
+
+.contenedor_herramientasSugeridas {
+  background-color: #d4fffa8d;
+  width: 50%;
+  margin: auto;
+  border-radius: 20px;
+  margin-top: 3%;
+}
+
+.contenedor_herramientasSugeridas-titulo {
+  padding-left: 3%;
+  padding-top: 2%;
+  font-size: 20px;
+}
+
+.contenedor_herramientasSugeridas-herramienta {
+  padding-left: 3%;
+}
+
+
 @media (min-width: 375px) {
   .presentacion_toli-saludo{
     font-size: 44px;
