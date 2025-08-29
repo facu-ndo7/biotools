@@ -3,7 +3,6 @@ import Swal from "sweetalert2";
 import { useNavigate } from 'react-router-dom';
 import { useParams, useSearchParams } from "react-router-dom";
 
-
 import ColoresOpcion from "./ColoresOpcion";
 import Producto from "./Producto.jsx";
 
@@ -12,17 +11,16 @@ import Flecha_derecha from '../../iconos/flecha_derecha.png';
 
 function SeccionVerMas () {
     const navigate = useNavigate();
-
     const { id: productoId } = useParams();
     const [searchParams] = useSearchParams();
     const profesion = searchParams.get("profesion");
 
-    
     const [informacion, setInformacion] = useState(null);
     const [cantidad, setCantidad] = useState(1);
     const [colorSeleccionado, setColorSeleccionado] = useState(null);
     const [relaciones, setRelaciones] = useState([]);
     const [pagina, setPagina] = useState(0);
+    const [mensajeStock, setMensajeStock] = useState(""); // nuevo estado para el mensaje
 
     const productosPorPagina = 2;
     const totalPaginas = Math.ceil(relaciones.length / productosPorPagina);
@@ -94,7 +92,6 @@ function SeccionVerMas () {
                     profesion: parseInt(profesion),
                     producto_id: parseInt(productoId)
                 })
-
             });
 
             if (!request.ok) throw new Error('Error en la solicitud');
@@ -110,7 +107,6 @@ function SeccionVerMas () {
         productoVer();
         productosRelacionados();
     }, [productoId, profesion]);
-
 
     const productosMostrados = relaciones.slice(pagina * productosPorPagina, (pagina + 1) * productosPorPagina);
 
@@ -132,9 +128,26 @@ function SeccionVerMas () {
                         <input 
                             className="verMas-informacion_cantidad" 
                             type="number"
+                            min={1}
+                            max={informacion.stock} 
                             value={cantidad}
-                            onChange={(e) => setCantidad(Number(e.target.value))}
+                            onChange={(e) => {
+                                const valor = Number(e.target.value);
+
+                                if (valor > informacion.stock) {
+                                    setCantidad(informacion.stock);
+                                    setMensajeStock(`Lo lamentamos, solo nos queda ${informacion.stock} en stock`);
+                                } else if (valor < 1) {
+                                    setCantidad(1);
+                                    setMensajeStock(""); 
+                                } else {
+                                    setCantidad(valor);
+                                    setMensajeStock(""); 
+                                }
+                            }}
                         />
+
+                        {mensajeStock && <p style={{ color: 'red', marginTop: '5px' }}>{mensajeStock}</p>}
 
                         <ColoresOpcion onColorSeleccionado={setColorSeleccionado} />
 
@@ -160,7 +173,6 @@ function SeccionVerMas () {
                             <h3 className='productosRelacionados-titulo'>Completa tu maletín</h3>
 
                             <div className='contenedor_productosRelacionados'>
-
                                 <img 
                                     src={Flecha_izquierda}
                                     id="flecha_izquierda"

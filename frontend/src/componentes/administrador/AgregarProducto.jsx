@@ -231,6 +231,7 @@ function AgregarProducto() {
           placeholder="Descripción del producto"
           rows={5}
           ref={inputRefs.descripcion}
+          id="descripcionProducto"
         />
 
         <input
@@ -248,23 +249,24 @@ function AgregarProducto() {
           {variantesStock.map((item, index) => (
             <>
             <p className="contenedor-coloresStock_color" key={index}>
-              {item.color}: {item.cantidad}
+              {item.color}: <span className="contenedor-coloresStock_total-span">{item.cantidad}</span>
             </p>
             </>
           ))}
-          <p>
-            Total:{" "}
+          <p className="contenedor-coloresStock_total">
+            <b>Total: <span className="contenedor-coloresStock_total-span">{" "}</span>
             {variantesStock.reduce(
               (suma, item) => suma + Number(item.cantidad),
               0
             )}
+            </b>
           </p>
         </div>
 
         <Accordion>
-          <Accordion.Item eventKey="0">
+          <Accordion.Item eventKey="0" className="acordeon_opcion">
             <Accordion.Header>Profesión</Accordion.Header>
-            <Accordion.Body>
+            <Accordion.Body className="contenedor-profesiones">
               {profesiones.length === 0 ? (
                 <p>No se han registrado profesiones</p>
               ) : (
@@ -282,6 +284,7 @@ function AgregarProducto() {
                           : prev.filter((item) => item !== value)
                         );
                       }}
+                      className="contenedor-profesiones_checkbox"
                     />
                   </label>
                 ))
@@ -296,12 +299,12 @@ function AgregarProducto() {
             </Accordion.Body>
           </Accordion.Item>
 
-          <Accordion.Item eventKey="1">
+          <Accordion.Item eventKey="1" className="acordeon_opcion">
             <Accordion.Header>Clasificación</Accordion.Header>
-            <Accordion.Body>
+            <Accordion.Body className="contenedor-profesiones">
 
               <label>
-                <span>Kit</span>
+                <span className="profesion">Kit</span>
                 <input
                   type="checkbox"
                   value="Kit"
@@ -310,11 +313,12 @@ function AgregarProducto() {
                     const { checked, value } = e.target;
                     setClasificacionesSeleccionadas(checked ? value : "");
                   }}
+                  className="contenedor-profesiones_checkbox"
                 />
               </label>
-
+              <br />
               <label>
-                <span>Set</span>
+                <span className="profesion">Set</span>
                 <input
                   type="checkbox"
                   value="Set"
@@ -323,11 +327,13 @@ function AgregarProducto() {
                     const { checked, value } = e.target;
                     setClasificacionesSeleccionadas(checked ? value : "");
                   }}
+                  className="contenedor-profesiones_checkbox"
                 />
               </label>
 
+              <br />
               <label>
-                <span>Producto</span>
+                <span className="profesion">Producto</span>
                 <input
                   type="checkbox"
                   value="Producto"
@@ -336,21 +342,12 @@ function AgregarProducto() {
                     const { checked, value } = e.target;
                     setClasificacionesSeleccionadas(checked ? value : "");
                   }}
+                  className="contenedor-profesiones_checkbox"
                 />
               </label>
-
-              <img
-                src={iconoAgregar}
-                id="agregarProfesion"
-                onClick={agregarProfesion}
-                style={{ cursor: 'pointer' }}
-              />
             </Accordion.Body>
           </Accordion.Item>
         </Accordion>
-
-
-
 
         <button
           className="contenedor-descripciones_boton"

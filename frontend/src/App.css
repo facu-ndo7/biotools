@@ -68,6 +68,7 @@ html {
   width: 100%;
   height: 30px;
   margin-bottom: 7%;
+  border-radius: 8px;
 }
 
 #login-contrasena {
@@ -127,12 +128,14 @@ html {
   box-shadow: 0px 1px 10px black ;
   display: flex;
   position: relative;
+  padding-top: 2%;
 }
 
 .cabecera-imagen_logo {
   width: 40%;
   padding-left: 4%;
   margin-right: 32%;
+  margin-bottom: 2.5%;
 }
 
 .cabecera-imagen_icono{
@@ -268,7 +271,7 @@ html {
 
 .seccion-productos_titulo {
   color: #CECECE;
-  font-size: 33px;
+  font-size: 25px;
 }
 
 .ae {
@@ -399,6 +402,7 @@ html {
 .contenedor_productos {
   overflow-y: scroll;
   height: 500px;
+  margin-top: 7%;
 }
 
 .contenedor-productoAdministrador{
@@ -428,7 +432,7 @@ html {
 }
 
 #btn-eliminar {
-  margin-right: 38%;
+  z-index: 15;
 }
 
 .contenedor-NoStock {
@@ -440,11 +444,13 @@ html {
   border-radius: 20px;
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 10;
+  pointer-events: none;
 }
 
 .contenedor-NoStock_mensaje {
   color: white;
-  font-size: 2em;
+  font-size: 26px;
+  font-weight: bold;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -475,6 +481,7 @@ html {
 
 .contenedor-producto_informacion {
   margin-bottom: 0px;
+  font-size: 16px;
 }
 
 .contenedor-producto_boton {
@@ -839,11 +846,11 @@ p.verMas-informacion_descripcion{
 }
 
 .contenedor_cotizacion-input:checked {
-  background-color: red !important;
+  background-color: #73C8BE !important;
 }
 
 .envio_error {
-  color: red;
+  color: #73C8BE;
   margin-top: 17%;
   margin-left: 2%;
 }
@@ -1086,10 +1093,11 @@ td[colspan="2"] {
   text-align: center;
   color: #73C8BE;
   background-color: white;
-  width: 55%;
+  width: 63%;
   border-radius: 20px;
   margin-left: 5%;
   margin-top: 3%;
+  font-size: 24px;
 }
 
 #RYC {
@@ -1126,7 +1134,7 @@ td[colspan="2"] {
 
 .area-imagen {
     background-color: white;
-    box-shadow: 5px 5px 10px rgb(99, 99, 99);
+    box-shadow: 0px 6px 8px rgba(99, 99, 99, 0.667);
     width: 95vw;
     height: 40vh;
     margin: 1rem auto 0 auto;
@@ -1170,15 +1178,22 @@ td[colspan="2"] {
 
 .contenedor-descripciones_input {
   margin: 5% auto 0 auto;
-  text-align: center;
+  padding-left: 3%;
   width: 65vw;
+  height: 40px;
   display: block;
   font-size: 1.2em;
   border-radius: 20px;
   border: none;
   resize: none;
   outline: none;
-  box-shadow: 5px 5px 10px rgb(99, 99, 99);
+  box-shadow: 0px 6px 8px rgba(99, 99, 99, 0.667);
+}
+
+#descripcionProducto {
+  height: 130px;
+  border-radius: 22px;
+  padding-top: 2%;
 }
 
 
@@ -1224,6 +1239,11 @@ td[colspan="2"] {
   margin-top: 8%;
 }
 
+.contenedor-coloresStock_total-span {
+  position: absolute;
+  right: 10%;
+}
+
 #cantidad {
   width: 15%;
   text-align: center;
@@ -1241,13 +1261,54 @@ td[colspan="2"] {
   border-radius: 12px;
   width: 55%;
   padding: 1rem;
+  position: relative;
 }
 
 .contenedor-coloresStock_color {
   color: #FFFFFF;
-  margin: 0;
+  font-size: 18px;
+  margin-bottom: 5%;
 }
 
+.acordeon_opcion {
+  border: none !important;
+  width: 60% !important;
+  margin: auto;
+  border-radius: 30px !important;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15) !important;
+  margin-bottom: 12px;
+  overflow: hidden; 
+}
+
+.accordion-button {
+  background-color: white !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: #333;
+  font-weight: 500;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: white !important;
+  color: #333 !important;
+  box-shadow: none !important;
+}
+
+.contenedor-profesiones {
+  background-color: white !important;
+  border-top: none !important;
+  position: relative !important; 
+}
+
+.contenedor-profesiones_checkbox {
+  position: absolute;
+  right: 10%;
+}
+
+.contenedor-profesiones_checkbox:checked {
+  background-color: #73C8BE !important;
+}
 
 
 .contenedor-descripciones_boton{
@@ -1266,10 +1327,71 @@ td[colspan="2"] {
 }
 
 #agregarProfesion {
-  width: 12%;
+  width: 20%;
   cursor: pointer;
   position: relative;
-  margin-left: 146px;
+  margin-left: 43%;
+  margin-top: 10%;
+}
+
+.tablaReclamos {
+  display: grid;
+  gap: 4px;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1fr;
+  padding: 8px;
+  color: #737373;
+  background-color: #FFFFFF;
+  border-radius: 17px;
+  width: 95%;
+  height: 9vh;
+  margin: auto;
+  margin-bottom: 3%;
+  cursor: pointer;
+}
+
+.fila.encabezado {
+  border-bottom: 2px solid #737373;
+  width: 100%;
+  padding-bottom: 0;
+  background-color: transparent;
+  border-radius: 0px;
+}
+
+.asunto {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reclamoInfo_titulo {
+  font-size: 19px;
+}
+
+.reclamoInfo_datos {
+  font-weight: bold;
+}
+
+.reclamoInfo_btn {
+  border-radius: 30px;
+  width: 100%;
+  height: 35px;
+  margin-top: 8%;
+  margin-bottom: 5%;
+  border: none;
+}
+
+#btnActualizar {
+  background-color: #FFFFFF;
+  color: #FFC281;
+}
+
+#btnResponder {
+  color: #FFFFFF;
+  background-color: #FFC281;
 }
 
 .profesion::first-letter {
@@ -1382,7 +1504,7 @@ td[colspan="2"] {
 .footer {
   margin-top: 22%;
   height: 7rem;
-  background: linear-gradient(to bottom, #FFFFFF 5%, #73C8BE 20%);
+  background-color: #73C8BE;
   padding-top: 6%;
 }
 
@@ -1957,4 +2079,13 @@ td[colspan="2"] {
   margin-top: 32%;
   }
 
+}
+
+
+/* RESPONSIVE ADMIN */
+
+@media (min-width: 390px) {
+  .contenedor-productoAdministrador{
+  height: 30vh;
+  }
 }

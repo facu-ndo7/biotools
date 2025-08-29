@@ -8,9 +8,9 @@ import SeccionVerMas from "./SeccionVerMas";
 import SeccionCarrito from "./SeccionCarrito";
 import SeccionFactura from "./SeccionFactura";
 import SeccionReclamosYConsultas from "./SeccionReclamosYConsultas";
-import RecetarioInicio from "./recetario/RecetarioInicio";
-import RecetarioCreacion from "./recetario/RecetarioCreacion";
-import RecetarioFinal from "./recetario/RecetarioFinal";
+import RecetarioInicio from "./RecetarioInicio";
+import RecetarioCreacion from "./RecetarioCreacion";
+import RecetarioFinal from "./RecetarioFinal";
 import Compra_exito from "../../mensajes_server/Compra_exito";
 import Compra_fallo from "../../mensajes_server/Compra_fallo";
 import Consulta_exito from "../../mensajes_server/Consulta_exito";
@@ -37,8 +37,9 @@ function Usuario() {
       showCloseButton: false,
       showConfirmButton: false,
       html: `
-        <p id="menu-inicio" class="swal2-styled">Inicio</p>
+        <p id="menu-inicio" class="swal2-styled">Productos</p>
         <p id="menu-carrito" class="swal2-styled">Carrito</p>
+        <p id="menu-recetario" class="swal2-styled">Recetario</p>
       `,
       didOpen: () => {
         const cerrarMenuYNavegar = (ruta) => {
@@ -48,6 +49,7 @@ function Usuario() {
     
         document.getElementById('menu-inicio').addEventListener('click', () => cerrarMenuYNavegar('/'));
         document.getElementById('menu-carrito').addEventListener('click', () => cerrarMenuYNavegar('/carrito'));
+        document.getElementById('menu-recetario').addEventListener('click', () => cerrarMenuYNavegar('/recetario'));
     
         const cerrarToast = (e) => {
           const popup = Swal.getPopup();

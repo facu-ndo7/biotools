@@ -161,7 +161,7 @@ function SeccionCarrito() {
       <div className="contenedor_carrito-total">
         <p className="carrito_total">Total</p>
         <div className="contenedor-carrito_total-suma">
-          <p className="carrito_total-suma">${totalConEnvio.toFixed(2)}</p>
+          <p className="carrito_total-suma">${totalConEnvio.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
         </div>
       </div>
 

@@ -11,8 +11,8 @@ const fondosPorRuta = {
   "/factura": "white",
   "/mensaje": "linear-gradient(to bottom, #73C8BE 10%, #FFFFFF 70%)",
   "/mensajeE": "linear-gradient(#73C8BE, #FFFFFF)",
-  "/login": "linear-gradient(#73C8BE, #FFFFFF)",
-  "/registro": "linear-gradient(to bottom, #FFFFFF 80%, #91e4daff 100%)",
+  "/login": "linear-gradient(#FFFFFF)",
+  "/registro": "linear-gradient(#FFFFFF)",
   "/consultas": "linear-gradient(to bottom, #FFFFFF 60%, #73C8BE 80%)",
   "/consulta-mensaje": "linear-gradient(to bottom, #FFFFFF 40%, #73C8BE 100%)"
 };

@@ -3,7 +3,6 @@ import Swal from 'sweetalert2';
 import Eliminar from '../../iconos/icono_eliminar.png';
 import Editar from '../../iconos/icono_editar.png';
 
-
 function ProductoAdministrador ({imagen, id, cantidad}) {
 
     const eliminarProducto = () => {
@@ -28,7 +27,7 @@ function ProductoAdministrador ({imagen, id, cantidad}) {
                     return respuesta.json();
                 })
                 .then (mensaje => {
-                    if (mensaje === 'Producto eliminado correctamente') {
+                    if (mensaje) {
                         Swal.fire(
                             'Eliminado',
                             'El producto ha sido eliminado.',
@@ -57,13 +56,13 @@ function ProductoAdministrador ({imagen, id, cantidad}) {
             {cantidad > 0 ? (
                 <>
                 <img src={Eliminar} className="contenedor-productoAdministrador_icono" id="btn-eliminar" onClick={() => eliminarProducto()}/>
-                <img src={Editar} className="contenedor-productoAdministrador_icono"/>
                 </>
             ):(
                 <>
                 <div className="contenedor-NoStock">
                     <p className="contenedor-NoStock_mensaje">Sin stock</p>
                 </div>
+                <img src={Eliminar} className="contenedor-productoAdministrador_icono" id="btn-eliminar" onClick={() => eliminarProducto()}/>
                 </>
             )}
         </div>

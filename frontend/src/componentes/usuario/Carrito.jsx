@@ -17,9 +17,9 @@ function Carrito ({className, seccion}) {
     return (
         <>
             {seccion === 'inicio' ? (
-                <img className='icono_carrito' src={LogoCarritoAzul} style={{cursor: "pointer"}} onClick={() => navegar('/carrito')}/>
+                <img className='icono_carrito' src={LogoCarritoAzul} style={{cursor: "pointer"}} onClick={() => navegar('/carrito')} title="Carrito"/>
             ) : (
-                <img className='icono_carrito' src={LogoCarrito} style={{cursor: "pointer"}} onClick={() => navegar('/carrito')}/>
+                <img className='icono_carrito' src={LogoCarrito} style={{cursor: "pointer"}} onClick={() => navegar('/carrito')} title="Carrito"/>
             )}
             
             <div className="contenedor-contadorProductos">

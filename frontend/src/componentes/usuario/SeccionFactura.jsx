@@ -29,24 +29,21 @@ function SeccionFactura() {
   }, []);
 
   useEffect(() => {
-    if (!window.MercadoPago || total <= 0) return;
+  if (!window.MercadoPago || total <= 0) return;
 
-    const mp = new window.MercadoPago('TEST-8e0a68eb-5b2b-4e3c-9b27-3316f0da2c9a', { locale: 'es-AR' });
-    const generadorBricks = mp.bricks();
+  const mp = new window.MercadoPago('TEST-8e0a68eb-5b2b-4e3c-9b27-3316f0da2c9a', { locale: 'es-AR' });
+  const generadorBricks = mp.bricks();
 
-    document.getElementById('contenedor-pago').innerHTML = "";
+  document.getElementById('contenedor-pago').innerHTML = "";
 
-    generadorBricks.create('cardPayment', 'contenedor-pago', {
-      initialization: {
-        amount: total.toFixed(2),
-      },
+  let brickController;
+
+  (async () => {
+    brickController = await generadorBricks.create('cardPayment', 'contenedor-pago', {
+      initialization: { amount: total.toFixed(2) },
       callbacks: {
-        onReady: () => {
-          console.log('Brick listo');
-        },
+        onReady: () => console.log('Brick listo'),
         onSubmit: async (data) => {
-          console.log('Pago enviado:', data);
-
           try {
             const solicitud = await fetch('http://localhost:8080/API/index.php/pago-realizar', {
               method: 'POST',
@@ -82,6 +79,8 @@ function SeccionFactura() {
             const respuesta = await solicitud.json();
             console.log('Respuesta del servidor: ', respuesta);
 
+            brickController.unmount();
+
             if (respuesta.status === 'approved') {
               localStorage.removeItem("carrito");
               localStorage.removeItem("costoEnvio");
@@ -95,14 +94,25 @@ function SeccionFactura() {
 
           } catch (error) {
             console.error('Error al enviar el pago:', error);
+            brickController?.unmount();
           }
         },
         onError: (error) => {
           console.error('Error en el pago:', error);
+          brickController?.unmount();
         }
       }
-    })
-  }, [total, carrito, navegar]);
+    });
+  })();
+  return () => {
+    if (brickController) {
+      brickController.unmount();
+    }
+  };
+
+}, [total, carrito, navegar]);
+
+
 
   return (
     <>

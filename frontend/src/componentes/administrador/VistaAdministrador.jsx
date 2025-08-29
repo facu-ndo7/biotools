@@ -29,7 +29,6 @@ function Administrador() {
       if (!solicitud.ok) throw new Error("Error al procesar la solicitud");
 
       const pedidos = await solicitud.json();
-
       setPedidosInformacion(pedidos);
     } catch (error) {
       console.error(error.message);

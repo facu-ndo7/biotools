@@ -10,12 +10,13 @@ function SeccionReclamosYConsultas() {
 
     const navegar = useNavigate();
 
-    async function enviarReclamo(correo, asunto, descripcion) {
+    async function enviarReclamo(nombre, correo, asunto, descripcion) {
         try {
             const peticion = await fetch('http://localhost:8080/API/index.php/reclamos-ingresar', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({
+                    "nombre": nombre,
                     "gmail": correo,
                     "asunto": asunto,
                     "descripcion": descripcion
@@ -47,7 +48,7 @@ function SeccionReclamosYConsultas() {
             <input placeholder="Asunto" type="text" className="contenedor_seccionReclamos-input" ref={asunto}/>
             <textarea placeholder="Descripcion" className="contenedor_seccionReclamos-input" id="reclamo" ref={descripcion}></textarea>
         </div>
-        <button className="contenedor_seccionReclamos-btn" onClick={() => enviarReclamo(correo.current.value, asunto.current.value, descripcion.current.value)}>Enviar</button>
+        <button className="contenedor_seccionReclamos-btn" onClick={() => enviarReclamo(usuario, correo.current.value, asunto.current.value, descripcion.current.value)}>Enviar</button>
         </>
     )
 }
