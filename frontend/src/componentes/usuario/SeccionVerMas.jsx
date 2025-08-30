@@ -8,6 +8,7 @@ import Producto from "./Producto.jsx";
 
 import Flecha_izquierda from '../../iconos/flecha_izquierda.png';
 import Flecha_derecha from '../../iconos/flecha_derecha.png';
+import Personaje_dato from '../../imagenes/personaje/personaje_dato.svg';
 
 function SeccionVerMas () {
     const navigate = useNavigate();
@@ -20,7 +21,7 @@ function SeccionVerMas () {
     const [colorSeleccionado, setColorSeleccionado] = useState(null);
     const [relaciones, setRelaciones] = useState([]);
     const [pagina, setPagina] = useState(0);
-    const [mensajeStock, setMensajeStock] = useState(""); // nuevo estado para el mensaje
+    const [mensajeStock, setMensajeStock] = useState("");
 
     const productosPorPagina = 2;
     const totalPaginas = Math.ceil(relaciones.length / productosPorPagina);
@@ -136,7 +137,7 @@ function SeccionVerMas () {
 
                                 if (valor > informacion.stock) {
                                     setCantidad(informacion.stock);
-                                    setMensajeStock(`Lo lamentamos, solo nos queda ${informacion.stock} en stock`);
+                                    setMensajeStock(`Lo lamentamos, solo nos queda ${informacion.stock} en stock.`);
                                 } else if (valor < 1) {
                                     setCantidad(1);
                                     setMensajeStock(""); 
@@ -147,7 +148,7 @@ function SeccionVerMas () {
                             }}
                         />
 
-                        {mensajeStock && <p style={{ color: 'red', marginTop: '5px' }}>{mensajeStock}</p>}
+                        {mensajeStock && <p className="mensajeStock">{mensajeStock}</p>}
 
                         <ColoresOpcion onColorSeleccionado={setColorSeleccionado} />
 
@@ -166,6 +167,7 @@ function SeccionVerMas () {
 
                     <div className="contenedor-verMas_descripcion">
                         <p className="contenedor-verMas_descripcionP">{informacion.descripcion}</p>
+                        <img src={Personaje_dato} className="contenedor-verMas_descripcionImg" />
                     </div>
 
                     {relaciones.length > 0 && (

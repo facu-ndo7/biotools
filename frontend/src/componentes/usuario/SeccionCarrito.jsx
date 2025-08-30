@@ -8,7 +8,7 @@ function SeccionCarrito() {
   const [pedidos, setPedidos] = useState([]);
   const [costoEnvio, setCostoEnvio] = useState(null);
   const [errorEnvio, setErrorEnvio] = useState(null);
-  const [opcionEnvio, setOpcionEnvio] = useState(""); // 👈 nueva variable para saber qué eligió
+  const [opcionEnvio, setOpcionEnvio] = useState("");
   const navegar = useNavigate();
   const codigo_postal = useRef();
 

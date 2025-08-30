@@ -382,8 +382,10 @@ html {
 .opcion_nombre {
   margin-left: 8px;
 }
+
 .opcionProfesion_nombre {
   margin-left: 3px;
+  text-transform: capitalize;
 }
 
 .sub-opciones {
@@ -511,6 +513,7 @@ html {
   padding-left: 4%;
   margin-left: 13%;
   margin-right: 6%;
+  margin-bottom: 2%;
   cursor: pointer;
 }
 
@@ -554,6 +557,13 @@ html {
   border-radius: 12px;
 }
 
+.mensajeStock {
+  color: red;
+  width: 90%;
+  margin-left: 7%;
+  margin-top: 4%;
+}
+
 .verMas-informacion_boton {
   background-color: #FFC281;
   width: 95%;
@@ -576,6 +586,7 @@ html {
 
 p.verMas-informacion_descripcion{
   margin-bottom: 0px;
+  width: 36%;
 }
 
 .verMas-informacion_descripcion {
@@ -595,6 +606,14 @@ p.verMas-informacion_descripcion{
   width: 85%;
   height: 10em;
   margin: auto;
+  position: relative;
+}
+
+.contenedor-verMas_descripcionImg {
+  width: 50%;
+  position: absolute;
+  right: -9%;
+  bottom: -45%;
 }
 
 .contenedor-verMas_descripcionP {
@@ -645,6 +664,14 @@ p.verMas-informacion_descripcion{
   height: 70%;
   width: 13%;
   margin-top: 3%;
+  z-index: 333;
+  position: relative;
+}
+
+.icono_carritoVerMas {
+  height: 70%;
+  width: 13%;
+  margin-top: 2%;
   z-index: 333;
   position: relative;
 }
@@ -768,6 +795,7 @@ p.verMas-informacion_descripcion{
 .envios {
   width: 95%;
   margin: auto;
+  margin-top: 7%;
   position: relative;
 }
 
@@ -781,13 +809,16 @@ p.verMas-informacion_descripcion{
 .envios_info {
   display: block;
   color: #A69D9D;
+  margin-left: 2%;
 }
 
 .envios_info-input {
   display: block;
-  width: 100%;
+  width: 95%;
+  height: 35px;
   border-radius: 5px;
   margin-bottom: 4%;
+  margin-left: 2%;
   padding-left: 2%;
 }
 
@@ -862,6 +893,7 @@ p.verMas-informacion_descripcion{
   font-style: italic;
 }
 
+
 .boton_finalizarCompra {
   width: 90%;
   height: 39px;
@@ -876,7 +908,6 @@ p.verMas-informacion_descripcion{
   margin-bottom: 55%;
 }
 
-
 /* formulario */
 
 .formulario {
@@ -886,7 +917,7 @@ p.verMas-informacion_descripcion{
 
 .formulario-titulo {
   color: #73C8BE;
-  margin-top: 6%;
+  margin-top: 10%;
   margin-bottom: 2%;
   margin-left: 3%;
   font-weight: bold;
@@ -894,6 +925,7 @@ p.verMas-informacion_descripcion{
 
 label.formulario-info{
   color: #BBB5B5;
+  margin-left: 2%;
 }
 
 .formulario-info {
@@ -912,8 +944,10 @@ textarea.formulario-info {
 }
 
 .formulario-input {
-  width: 65%;
-  margin-bottom: 3%;
+  width: 70%;
+  height: 35px;
+  margin-bottom: 7%;
+  margin-left: 2%;
 }
 
 
@@ -1479,26 +1513,18 @@ td[colspan="2"] {
   z-index: 40;
 }
 
-.quienes_somos .accordion-button.collapsed {
-  width: 50%;
-  z-index: 0;
+.contenedor_quienes-somos {
+  width: 60%;
 }
 
-.quienes_somos .accordion-button,
-.quienes_somos .accordion-button:not(.collapsed) {
-  color: #73C8BE;
+.contenedor_quienes-somosTitulo .accordion-button {
+  color: #73C8BE !important;
   background-color: white;
-  border: none;
-  border-bottom: 2px solid #73C8BE;
   box-shadow: none;
+  border-bottom: 2px solid #73C8BE;
   border-radius: 0;
-  padding-left: 0;
-  z-index: 0;
 }
 
-.quienes_somos .accordion-body {
-  width: 80%;
-}
 
 
 .footer {
@@ -1517,6 +1543,11 @@ td[colspan="2"] {
 .redes_sociales {
   width: 7%;
   margin-left: 4%;
+}
+
+#facebook {
+  width: 10%;
+  margin-left: 2.5%;
 }
 
 @keyframes deslizar-izquierda {
@@ -1754,27 +1785,29 @@ td[colspan="2"] {
 
 .recetarioCreacion_titulo {
   color: #73C8BE;
+  font-size: 26px;
   width: 80%;
   margin-top: 10%;
   margin-bottom: 5%;
-  margin-left: 5%;
+  margin-left: 9%;
 }
 
 .recetarioCreacion_paciente {
   background-color: #F0F0F0;
-  width: 95%;
+  width: 83%;
+  font-size: 15px;
   height: 30px;
   border-radius: 14px;
   border: none;
   padding-left: 3%;
-  margin-left: 2.5%;
+  margin-left: 9%;
 }
 
 .contenedor_creacion-btn {
   background-color: #D9D9D9;
   border-radius: 14px;
   border: none;
-  margin-left: 4%;
+  margin-left: 9%;
   margin-top: 6%;
   width: 21%;
   height: 32px;
@@ -1817,16 +1850,17 @@ td[colspan="2"] {
 }
 
 .recetarioCreacion_implementar {
-  margin-left: 5%;
+  margin-left: 9%;
   margin-top: 8%;
+  margin-bottom: 2%;
 }
 
 .recetarioCreacion_descripciones {
   resize: none;
   display: block;
-  margin-left: 5%;
+  margin-left: 9%;
   margin-bottom: 8%;
-  width: 90%;
+  width: 83%;
   height: 110px;
   padding-left: 2%;
   overflow-y: scroll;
@@ -1841,7 +1875,7 @@ td[colspan="2"] {
   width: 60%;
   border-radius: 20px;
   height: 37px;
-  margin-left: 18%;
+  margin-left: 21%;
   margin-bottom: 80%;
   box-shadow: 1px 4px 3px rgba(0, 0, 0, 0.267);
 }

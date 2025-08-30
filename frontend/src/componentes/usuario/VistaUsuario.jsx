@@ -164,14 +164,14 @@ function Usuario() {
         <div className="contenedor_personaje">
           <Accordion className="contenedor_quienes-somos">
             <Accordion.Item eventKey="0" className="quienes_somos">
-              <Accordion.Header>Quiénes somos</Accordion.Header>
+              <Accordion.Header className="contenedor_quienes-somosTitulo">Quiénes somos</Accordion.Header>
               <Accordion.Body>
                 En <b>Bio.Tools</b>, nuestra misión es simple: ofrecer herramientas terapéuticas confiables. Nos enorgullece ser los primeros en Misiones en traer soluciones seguras y de calidad para profesionales y familias. Creemos que el bienestar comienza con la confianza en cada herramienta que usas.
               </Accordion.Body>
             </Accordion.Item>
 
             <Accordion.Item eventKey="1" className="quienes_somos">
-              <Accordion.Header>Preguntas frecuentes</Accordion.Header>
+              <Accordion.Header className="contenedor_quienes-somosTitulo">Preguntas frecuentes</Accordion.Header>
               <Accordion.Body>
                 ⬤ <b>¿Cómo puedo comprar?</b> 
                 Podés realizar tu compra directamente en nuestra tienda online. Simplemente agregá los productos al carrito y seguí los pasos para finalizar tu pedido.
@@ -208,7 +208,7 @@ function Usuario() {
         </a>
 
         <a href="https://www.facebook.com/biomimeticaok" target="_blank" rel="noopener noreferrer">
-          <img src={Facebook} className="redes_sociales"/>
+          <img src={Facebook} className="redes_sociales" id="facebook"/>
         </a>
       </footer>
     </>
