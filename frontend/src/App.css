@@ -2014,6 +2014,10 @@ td[colspan="2"] {
   padding-top: 1.7%;
   margin-bottom: 3%;
   }
+
+  #pregunta-cuenta {
+  margin-left: 8.6%;
+  }
 }
 
 
@@ -2057,6 +2061,9 @@ td[colspan="2"] {
   width: 40%;
   }
 
+  #pregunta-cuenta {
+  margin-left: 11%;
+  }
 
 }
 
@@ -2112,6 +2119,10 @@ td[colspan="2"] {
   padding-top: 7%;
 }
 
+#pregunta-cuenta {
+  margin-left: 12.7%;
+  }
+
 }
 
 @media (min-width: 414px) {
@@ -2159,6 +2170,10 @@ td[colspan="2"] {
 
   .contenedor-contadorProductos_cantidad-carrito {
   top: 19%;
+  }
+
+  #pregunta-cuenta {
+  margin-left: 15%;
   }
 
 }
@@ -2218,6 +2233,10 @@ td[colspan="2"] {
   .contenedor_descripcionProblema-descripcion{
   padding-top: 6%;
 }
+
+#pregunta-cuenta {
+  margin-left: 19.5%;
+  }
 
 }
 
