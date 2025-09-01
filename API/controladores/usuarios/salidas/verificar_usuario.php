@@ -9,7 +9,7 @@ if (empty($data)) {
 
 require 'configuracion/base_de_datos.php';
 
-$peticion = $conexion->prepare('SELECT id, nombre, contrasena, rol, token FROM usuarios WHERE nombre = ?');
+$peticion = $conexion->prepare('SELECT id, nombre, contrasena, rol, token, correo FROM usuarios WHERE correo = ?');
 $peticion->bind_param('s', $data['usuario']);
 $peticion->execute();
 $resultado = $peticion->get_result();
@@ -17,43 +17,44 @@ $resultado = $peticion->get_result();
 if ($resultado->num_rows > 0) {
     $usuario = $resultado->fetch_assoc();
 
+    // Caso administrador (no se verifica contraseña)
     if ($usuario['rol'] === 'administrador') {
         $conexion->close();
 
         echo json_encode([
             'autenticacion' => true,
             'rol' => 'administrador',
+            'nombre' => $usuario['nombre']
         ]);
-
         exit;
     }
 
-    if (password_verify($data['contrasena'], $usuario['contrasena'])){
-        if ($usuario['token'] !== $_COOKIE['token']) {
+    // Verificamos la contraseña
+    if (password_verify($data['contrasena'], $usuario['contrasena'])) {
+        
+        // Si el token es distinto al de la cookie, generamos uno nuevo
+        if (!isset($_COOKIE['token']) || $usuario['token'] !== $_COOKIE['token']) {
             $token = bin2hex(random_bytes(32));
             setcookie('token', $token, time() + (86400 * 30), "/", "", false, true);
 
-            $nuevo_token = $conexion->prepare('UPDATE usuarios SET token = ? WHERE nombre = ?');
-            $nuevo_token->bind_param('ss', $token, $data['usuario']);
+            $nuevo_token = $conexion->prepare('UPDATE usuarios SET token = ? WHERE id = ?');
+            $nuevo_token->bind_param('si', $token, $usuario['id']);
             $nuevo_token->execute();
-
-            $conexion->close();
-
-            echo json_encode([
-                'autenticacion' => true
-            ]);
-        } else {
-            $conexion->close();
-
-            echo json_encode([
-                'autenticacion' => true
-            ]);
         }
+
+        $conexion->close();
+
+        echo json_encode([
+            'autenticacion' => true,
+            'nombre' => $usuario['nombre'],
+            'rol' => $usuario['rol']
+        ]);
+        exit;
     }
-} else {
-    $conexion->close();
-    echo json_encode([
-        'autenticacion' => false
-    ]);
-}
+} 
+
+$conexion->close();
+echo json_encode([
+    'autenticacion' => false
+]);
 ?>

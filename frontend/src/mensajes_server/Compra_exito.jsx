@@ -14,7 +14,7 @@ function Compra_exito() {
             <p className="contenedor_compraExito-subTitulo"><b>Recibiras todos los detalles por email.</b></p>
 
             <div className="contenedor_compraExito-agradecimiento">
-                <p className="contenedor_compraExito-agradecimientoSaludo">¡Gracias por comprar en BIOTOOLS!</p>
+                <p className="contenedor_compraExito-agradecimientoSaludo">¡Gracias por comprar en BIO.TOOLS!</p>
             </div>
 
             <p className="contenedor_compraExito-mensaje">Tu maletín está en preparación</p>

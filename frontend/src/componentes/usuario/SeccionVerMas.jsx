@@ -124,7 +124,10 @@ function SeccionVerMas () {
                     </div>
 
                     <div className="verMas-informacion">
-                        <p className="verMas-informacion_precio">${informacion.precio}</p>
+                        <p className="verMas-informacion_precio">
+                            {new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS" }).format(informacion.precio)}
+                        </p>
+
 
                         <input 
                             className="verMas-informacion_cantidad" 

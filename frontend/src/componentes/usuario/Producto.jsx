@@ -17,7 +17,9 @@ function Producto ({id, imagen, nombre, precio, profesion, clasificacion}) {
             <img src={GotaBiotools} id="gotaBiotools"/>
             <img src={imagen} className="contenedor-producto_imagen"/>
             <h3 className="contenedor-producto_informacion">{nombre}</h3>
-            <p className="contenedor-producto_informacion">${precio}</p>
+            <p className="contenedor-producto_informacion">
+              {new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS" }).format(precio)}
+            </p>
 
             <button className="contenedor-producto_boton" onClick={() => verMas()}>Ver más</button>
         </div>

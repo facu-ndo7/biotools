@@ -98,7 +98,7 @@ export function Register() {
                 ref={reCAPTCHA}
             />
 
-            <button onClick={crearCuenta} className="contenedor_login-btn">Crear cuenta</button>
+            <button onClick={crearCuenta} className="contenedor_register-btn">Crear cuenta</button>
 
             <p className="contenedor_login-opcionCrearCuenta" id="pregunta-cuenta">¿Ya tenés una cuenta? <span className="contenedor_login-opcionCrearCuenta" id="crear-cuenta" onClick={() => navegar('/login')}>Iniciá sesión</span></p>
         </div>
@@ -109,7 +109,7 @@ export function Register() {
 export function Login() {
     const navegar = useNavigate();
 
-    const usuario = useRef();
+    const correo = useRef();
     const contrasena = useRef();
 
     const verificar_usuario = async () => {
@@ -119,7 +119,7 @@ export function Login() {
                 headers: {'Content-type': 'application/json'},
                 credentials: 'include',
                 body: JSON.stringify({
-                    'usuario': usuario.current.value,
+                    'usuario': correo.current.value,
                     'contrasena': contrasena.current.value
                 })
             });
@@ -134,14 +134,15 @@ export function Login() {
             }
 
             if (respuesta.autenticacion) {
-                localStorage.setItem('usuario', usuario.current.value);
+                localStorage.setItem('usuario', respuesta.nombre);
                 navegar('/');
-            }else{
+            } else {
                 Swal.fire({
                     icon: 'error',
                     title: 'Usuario no encontrado'
-                })
+                });
             }
+
 
         } catch (error) {
             console.error(error);
@@ -154,8 +155,8 @@ export function Login() {
         <div className="contenedor_login">
             <h1 className="contenedor_login-titulo">INICIAR SESIÓN</h1>
 
-            <label className="contenedor_login-label">Usuario</label>
-            <input type="text" className="contenedor_login-input" ref={usuario}/>
+            <label className="contenedor_login-label">Correo</label>
+            <input type="text" className="contenedor_login-input" ref={correo}/>
 
             <label className="contenedor_login-label">Contraseña</label>
             <input type="password" className="contenedor_login-input" ref={contrasena} id='login-contrasena'/>

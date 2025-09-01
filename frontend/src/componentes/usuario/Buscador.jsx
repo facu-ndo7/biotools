@@ -83,7 +83,7 @@ function Buscador({ onSeleccionarProfesion, onSeleccionarClasificacion, onBuscar
         </button>
 
         <input
-          ref={inputRef} // referencia aplicada
+          ref={inputRef} 
           type="text"
           value={texto}
           onChange={manejarCambioTexto}
@@ -95,7 +95,7 @@ function Buscador({ onSeleccionarProfesion, onSeleccionarClasificacion, onBuscar
           className="contenedor-buscador_lupa"
           alt="Ícono de lupa"
           onMouseDown={(e) => {
-            e.preventDefault(); // evita que pierda el foco
+            e.preventDefault();
             inputRef.current?.focus();
           }}
         />
