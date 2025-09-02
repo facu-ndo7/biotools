@@ -1488,18 +1488,27 @@ td[colspan="2"] {
   overflow-y: auto;
 }
 
+.separacion {
+  background-color: #737373;
+  height: 2px;
+  width: 93%;
+  margin: auto;
+  margin-bottom: 4%;
+}
+
 .componenteCliente {
   height: 6vh;
-  background-color: white;
   display: flex;
   border-radius: 12px;
+  position: relative;
 }
 
 .componenteCliente-preview {
-  font-size: 1.2em;
-  width: 15em;
-  margin: auto;
-  margin-left: 3%;
+  font-size: 18px;
+  margin-left: 4%;
+  margin-top: 0;
+  padding-top: 0;
+  color: #737373;
 }
 
 .componenteCliente-iconos {
@@ -1507,12 +1516,27 @@ td[colspan="2"] {
   justify-content: flex-end;
 }
 
+.letra-titulo {
+  margin-top: 3%;
+  margin-left: 4%;
+  color: #737373;
+}
+
 .componenteCliente-iconos_icono {
-  width: 2.5em;
-  height: 2em;
-  margin-right: 14%;
+  width: 12%;
+  height: 22px;
   justify-content: flex-end;
   cursor: pointer;
+  position: absolute;
+  top: 2%;
+}
+
+#ojo {
+  right: 19%;
+}
+
+#mensaje {
+  right: 4%;
 }
 
 .contenedor_personaje {
@@ -1897,12 +1921,12 @@ td[colspan="2"] {
   background-color: #73C8BE;
   text-align: center;
   padding-top: 3%;
-  height: 310px;
   width: 100%;
+  height: 155px;
 }
 
 .recetario_logo {
-  width: 140px;
+  width: 435px;
 }
 
 .recetario_titulo {
@@ -1946,7 +1970,7 @@ td[colspan="2"] {
 .contenedor_final {
   width: 86%;
   margin: auto;
-  margin-top: 15%;
+  margin-top: 22%;
   text-align: center;
 }
 
@@ -1959,9 +1983,20 @@ td[colspan="2"] {
   border-radius: 20px;
   height: 37px;
   margin-left: 20%;
-  margin-top: 50%;
   margin-bottom: 100%;
   box-shadow: 1px 4px 3px rgba(0, 0, 0, 0.267);
+}
+
+.contenedor_final-compartir {
+  text-align: center;
+  margin-top: 20%;
+  margin-bottom: 12%;
+}
+
+.contenedor_final-compartir--img {
+  width: 13%;
+  margin-right: 2%;
+  cursor: pointer;
 }
 
 @media (min-width: 361px) {
@@ -1971,9 +2006,9 @@ td[colspan="2"] {
   }
 
   .presentacion_toli-personaje{
-    width: 60%;
+    width: 57%;
     top: -56%;
-    right: 5%;
+    right: 7%;
   }
 
   .contenedor-buscador_lupa {
@@ -2070,7 +2105,7 @@ td[colspan="2"] {
 @media (min-width: 390px) {
   .presentacion_toli-saludo{
     font-size: 44px;
-    width: 43%;
+    width: 48%;
     color: #57A39A;
   }
 
@@ -2239,6 +2274,7 @@ td[colspan="2"] {
   }
 
 }
+
 
 
 /* RESPONSIVE ADMIN */
