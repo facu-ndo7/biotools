@@ -1,11 +1,12 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ReCAPTCHA from "react-google-recaptcha";
 import Swal from "sweetalert2";
 
-export function Register() {
-    
+import iconoVer_contrasena from '../iconos/Personaje-25.svg';
+import iconoOcultar_contrasena from '../iconos/Personaje-26.svg';
 
+export function Register() {
     const navegar = useNavigate();
     
     const usuario = useRef();
@@ -15,6 +16,9 @@ export function Register() {
     const telefono = useRef();
     const reCAPTCHA = useRef();
 
+    const [mostrarContrasena, setMostrarContrasena] = useState(false);
+    const [mostrarConfirmar, setMostrarConfirmar] = useState(false);
+
     const crearCuenta = async () => {
         const tokenCAPTCHA = reCAPTCHA.current.getValue();
 
@@ -23,7 +27,6 @@ export function Register() {
                 icon: 'error',
                 title: 'Por favor, complete el CAPTCHA'
             });
-
             return;
         }
 
@@ -36,7 +39,6 @@ export function Register() {
                 icon: 'error',
                 title: 'Por favor, completá todos los campos'
             });
-
             return;
         }
 
@@ -45,7 +47,6 @@ export function Register() {
                 icon: 'error',
                 title: 'Las contraseñas no coinciden'
             })
-
             return;
         }
 
@@ -69,7 +70,7 @@ export function Register() {
 
             if (respuesta.estado === 'loggeado con exito') {
                 navegar('/login')
-            }else {
+            } else {
                 console.error('usuario no loggeado')
             }
 
@@ -79,19 +80,47 @@ export function Register() {
     }
 
     return(
-        <>
         <div className="contenedor_login">
             <h1 className="contenedor_login-titulo">CREAR CUENTA</h1>
+            
             <label className="contenedor_login-label">Nombre y apellido</label>
             <input type="text" className="contenedor_login-input" ref={usuario} />
+            
             <label className="contenedor_login-label">Email</label>
             <input type="text" className="contenedor_login-input" ref={correo} />
+            
             <label className="contenedor_login-label">Teléfono (opcional)</label>
             <input type="text" className="contenedor_login-input" ref={telefono} />
+            
             <label className="contenedor_login-label">Contraseña</label>
-            <input type="text" className="contenedor_login-input" ref={contrasena} />
+            <div className="contenedor_password">
+                <input 
+                    type={mostrarContrasena ? "text" : "password"} 
+                    className="contenedor_login-input" 
+                    ref={contrasena} 
+                />
+                <img 
+                    src={mostrarContrasena ? iconoVer_contrasena : iconoOcultar_contrasena} 
+                    alt="toggle password" 
+                    className="icono-password"
+                    onClick={() => setMostrarContrasena(!mostrarContrasena)}
+                />
+            </div>
+
             <label className="contenedor_login-label">Confirmar contraseña</label>
-            <input type="text" className="contenedor_login-input" ref={contrasena_confirmar} />
+            <div className="contenedor_password">
+                <input 
+                    type={mostrarConfirmar ? "text" : "password"} 
+                    className="contenedor_login-input" 
+                    ref={contrasena_confirmar} 
+                />
+                <img 
+                    src={mostrarConfirmar ? iconoVer_contrasena : iconoOcultar_contrasena} 
+                    alt="toggle password" 
+                    className="icono-password"
+                    onClick={() => setMostrarConfirmar(!mostrarConfirmar)}
+                />
+            </div>
 
             <ReCAPTCHA
                 sitekey="6LcqZKArAAAAAGb5NDY0_m8mn_ExrSAWP8aI2jtN"
@@ -100,17 +129,25 @@ export function Register() {
 
             <button onClick={crearCuenta} className="contenedor_register-btn">Crear cuenta</button>
 
-            <p className="contenedor_login-opcionCrearCuenta" id="pregunta-cuenta">¿Ya tenés una cuenta? <span className="contenedor_login-opcionCrearCuenta" id="crear-cuenta" onClick={() => navegar('/login')}>Iniciá sesión</span></p>
+            <p className="contenedor_login-opcionCrearCuenta" id="pregunta-cuenta">
+                ¿Ya tenés una cuenta? 
+                <span 
+                    className="contenedor_login-opcionCrearCuenta" 
+                    id="crear-cuenta" 
+                    onClick={() => navegar('/login')}
+                >
+                    Iniciá sesión
+                </span>
+            </p>
         </div>
-        </>
     )
 }
 
 export function Login() {
     const navegar = useNavigate();
-
     const correo = useRef();
     const contrasena = useRef();
+    const [mostrarContrasena, setMostrarContrasena] = useState(false);
 
     const verificar_usuario = async () => {
         try {
@@ -142,16 +179,12 @@ export function Login() {
                     title: 'Usuario no encontrado'
                 });
             }
-
-
         } catch (error) {
             console.error(error);
-            console.error(error.message);
         };
     };
 
     return(
-        <>
         <div className="contenedor_login">
             <h1 className="contenedor_login-titulo">INICIAR SESIÓN</h1>
 
@@ -159,14 +192,34 @@ export function Login() {
             <input type="text" className="contenedor_login-input" ref={correo}/>
 
             <label className="contenedor_login-label">Contraseña</label>
-            <input type="password" className="contenedor_login-input" ref={contrasena} id='login-contrasena'/>
+            <div className="contenedor_password">
+                <input 
+                    type={mostrarContrasena ? "text" : "password"} 
+                    className="contenedor_login-input" 
+                    ref={contrasena} 
+                />
+                <img 
+                    src={mostrarContrasena ? iconoVer_contrasena : iconoOcultar_contrasena} 
+                    alt="toggle password" 
+                    className="icono-password"
+                    onClick={() => setMostrarContrasena(!mostrarContrasena)}
+                />
+            </div>
 
             <p className="contenedor_login-opcionContraseña">¿Olvidaste tu contraseña?</p>
 
             <button className="contenedor_login-btn" onClick={verificar_usuario}>INICIAR SESIÓN</button>
 
-            <p className="contenedor_login-opcionCrearCuenta" id="pregunta-cuenta">¿No tenés cuenta aún? <span className="contenedor_login-opcionCrearCuenta" id="crear-cuenta" onClick={() => navegar('/registro')}>Crear cuenta</span></p>
+            <p className="contenedor_login-opcionCrearCuenta" id="pregunta-cuenta">
+                ¿No tenés cuenta aún? 
+                <span 
+                    className="contenedor_login-opcionCrearCuenta" 
+                    id="crear-cuenta" 
+                    onClick={() => navegar('/registro')}
+                >
+                    Crear cuenta
+                </span>
+            </p>
         </div>
-        </>
     )
 }

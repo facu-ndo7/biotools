@@ -11,7 +11,7 @@ if (!isset($data['token'], $data['transaction_amount'], $data['payer'], $data['c
     exit;
 }
 
-$access_token = "TEST-4191346964979262-072816-9fe5a6cedae570ab234fb0bedb390a79-1427052693";
+$access_token = "APP_USR-4562333845068205-090209-a860a159da59ece4f375d0883b5c5c83-302520975";
 $ch = curl_init();
 curl_setopt($ch, CURLOPT_HTTPHEADER, [
     "Content-Type: application/json",

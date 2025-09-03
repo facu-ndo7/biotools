@@ -31,7 +31,7 @@ function SeccionFactura() {
   useEffect(() => {
   if (!window.MercadoPago || total <= 0) return;
 
-  const mp = new window.MercadoPago('TEST-8e0a68eb-5b2b-4e3c-9b27-3316f0da2c9a', { locale: 'es-AR' });
+  const mp = new window.MercadoPago('APP_USR-b2c2c55a-c17d-4125-995b-5922b530681b', { locale: 'es-AR' });
   const generadorBricks = mp.bricks();
 
   document.getElementById('contenedor-pago').innerHTML = "";
