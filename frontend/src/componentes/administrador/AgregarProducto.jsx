@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import Accordion from 'react-bootstrap/Accordion'; 
+import Cropper from "react-easy-crop";
 
 import iconoAgregar from '../../iconos/icono_agregar.png';
 import borrar from '../../iconos/icono_basurero.png';
@@ -13,6 +14,46 @@ function AgregarProducto() {
     precio: useRef(),
     imagenInput: useRef(),
   };
+
+  const [crop, setCrop] = useState({ x: 0, y: 0 });
+  const [zoom, setZoom] = useState(1);
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
+
+  const onCropComplete = (croppedArea, croppedAreaPixels) => {
+    setCroppedAreaPixels(croppedAreaPixels);
+  };
+
+  const getCroppedImage = (imageSrc, cropPixels) => {
+  return new Promise((resolve) => {
+    const image = new Image();
+    image.src = imageSrc;
+    image.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = cropPixels.width;
+      canvas.height = cropPixels.height;
+      const ctx = canvas.getContext('2d');
+
+      ctx.drawImage(
+        image,
+        cropPixels.x,
+        cropPixels.y,
+        cropPixels.width,
+        cropPixels.height,
+        0,
+        0,
+        cropPixels.width,
+        cropPixels.height
+      );
+
+      canvas.toBlob((blob) => {
+        resolve(blob);
+      }, 'image/png');
+    };
+  });
+};
+
+
+
 
   const [clasificacionesSeleccionadas, setClasificacionesSeleccionadas] = useState();
   const [imagenSeleccionada, setImagenSeleccionada] = useState(null);
@@ -162,91 +203,71 @@ function AgregarProducto() {
 };
 
 
-  const enviarProducto = () => {
+  const enviarProducto = async () => {
+  if (!imagenSeleccionada) {
+    Swal.fire("Error", "Debes seleccionar una imagen", "error");
+    return;
+  }
 
-      const totalStock = variantesStock.reduce(
-        (suma, item) => suma + Number(item.cantidad),
-        0
-      );
+  const imagenBlob = await getCroppedImage(imagenSeleccionada, croppedAreaPixels);
 
-      if (
-        !imagenSeleccionada ||
-        !inputRefs.nombre.current.value.trim() ||
-        !inputRefs.descripcion.current.value.trim() ||
-        !inputRefs.precio.current.value.trim() ||
-        variantesStock.length === 0 ||
-        profesionesSeleccionadas.length === 0 ||
-        clasificacionesSeleccionadas.length === 0
-      ) {
-        Swal.fire({
-          icon: 'warning',
-          title: 'Campos incompletos',
-          text: 'Por favor, completa todos los campos y añade al menos una variante de stock.'
-        });
-        return;
-      }
+  const reader = new FileReader();
+  reader.onloadend = () => {
+    const imagenBase64 = reader.result;
 
-
-      const datos = {
-        productoFoto: imagenSeleccionada,
-        productoNombre: inputRefs.nombre.current.value.trim(),
-        productoDescripcion: inputRefs.descripcion.current.value.trim(),
-        productoPrecio: inputRefs.precio.current.value.trim(),
-        productoStockTotal: totalStock,
-        productoStockVariantes: variantesStock,
-        profesionesRelacionadas: profesionesSeleccionadas,
-        clasificaciones: clasificacionesSeleccionadas,
-      };
-
-      Swal.fire({
-        title: '¿Confirmar producto?',
-        text: "Se añadirá el producto a la base de datos",
-        icon: 'question',
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Sí, añadir',
-        cancelButtonText: 'Cancelar'
-      }).then((result) => {
-        if (result.isConfirmed) {
-          console.log(datos);
-          fetch("http://localhost:8080/API/index.php/productos-agregar", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(datos),
-          })
-          .then((res) => {
-            if (!res.ok) {
-              Swal.fire("Error", "No se ha añadido el producto", "error");
-            } else {
-              Swal.fire("Éxito", "Producto añadido con éxito", "success").then(() =>
-                navegarA("/administrador/productos")
-              );
-            }
-          })
-          .catch((err) => {
-            console.error(err);
-            Swal.fire("Error", "Ocurrió un error inesperado", "error");
-          });
-        }
-      });
+    const datos = {
+      productoFoto: imagenBase64,
+      productoNombre: inputRefs.nombre.current.value.trim(),
+      productoDescripcion: inputRefs.descripcion.current.value.trim(),
+      productoPrecio: inputRefs.precio.current.value.trim(),
+      productoStockTotal: variantesStock.reduce((suma, item) => suma + Number(item.cantidad), 0),
+      productoStockVariantes: variantesStock,
+      profesionesRelacionadas: profesionesSeleccionadas,
+      clasificaciones: clasificacionesSeleccionadas,
+    };
+    fetch("http://localhost:8080/API/index.php/productos-agregar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(datos),
+    })
+    .then((res) => {
+      if (!res.ok) Swal.fire("Error", "No se ha añadido el producto", "error");
+      else Swal.fire("Éxito", "Producto añadido con éxito", "success").then(() => navegarA("/administrador/productos"));
+    })
+    .catch((err) => {
+      console.error(err);
+      Swal.fire("Error", "Ocurrió un error inesperado", "error");
+    });
   };
+  reader.readAsDataURL(imagenBlob);
+};
+
 
 
   return (
     <>
-      <h1 className="seccionTitulo">Nuevo producto</h1>
+      <h1 className="seccionTitulo" id="nuevoProducto">Nuevo producto</h1>
 
       <div
         className="area-imagen"
         onClick={() => inputRefs.imagenInput.current.click()}
       >
         {imagenSeleccionada ? (
-          <img
-            className="imagen-cargada"
-            src={imagenSeleccionada}
-            alt="Producto"
-          />
+          <div className="area-imagen"> 
+            <Cropper
+              image={imagenSeleccionada}
+              crop={crop}
+              zoom={zoom}
+              aspect={1} 
+              onCropChange={setCrop}
+              onZoomChange={setZoom}
+              onCropComplete={onCropComplete}
+              style={{
+                containerStyle: { borderRadius: " 29px", background: "none" }
+              }}
+            />
+            
+          </div>
         ) : (
           <button className="boton_imagen">+</button>
         )}
@@ -257,7 +278,7 @@ function AgregarProducto() {
           className="input-subir"
           onChange={cargarImagen}
         />
-      </div>
+    </div>
 
       <div className="contenedor-descripciones">
         <input
