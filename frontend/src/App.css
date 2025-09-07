@@ -1021,6 +1021,13 @@ td[colspan="2"] {
 /* SECCION ADMINISTRADOR */
 
 
+.profesiones_borrar {
+  width: 12%;
+  position: absolute;
+  right: 22%;
+  cursor: pointer;
+}
+
 .swal2-input {
   width: 98%;
   margin: auto;

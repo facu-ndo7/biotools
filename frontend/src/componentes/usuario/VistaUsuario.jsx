@@ -173,19 +173,19 @@ function Usuario() {
             <Accordion.Item eventKey="1" className="quienes_somos">
               <Accordion.Header className="contenedor_quienes-somosTitulo">Preguntas frecuentes</Accordion.Header>
               <Accordion.Body>
-                ⬤ <b>¿Cómo puedo comprar?</b> 
+                ⬤ <b>¿Cómo puedo comprar?</b> <br/>
                 Podés realizar tu compra directamente en nuestra tienda online. Simplemente agregá los productos al carrito y seguí los pasos para finalizar tu pedido.
                   <br/>
                   <br/>
-                ⬤ <b>¿Cuáles son los métodos de pago?</b>
+                ⬤ <b>¿Cuáles son los métodos de pago?</b> <br/>
                   Aceptamos pagos en efectivo. Para coordinar el pago, seleccioná la opción de pago por WhatsApp al finalizar tu compra.
                   <br/>
                   <br/>
-                ⬤ <b>¿Hacen envíos? </b>
+                ⬤ <b>¿Hacen envíos? </b> <br/>
                   Sí, realizamos envíos a todo el país. Despachamos los paquetes los días miércoles y viernes. La entrega suele tardar entre 7 y 10 días hábiles en llegar a destino.
                   <br/>
                   <br/>
-                ⬤ <b>¿Qué hago si tengo una consulta?</b> 
+                ⬤ <b>¿Qué hago si tengo una consulta?</b> <br/> 
                   Para cualquier duda, podés contactarnos a través de nuestro formulario en el sitio web o enviándonos un correo a bio.tools.misiones@gmail.com
               </Accordion.Body>
             </Accordion.Item>

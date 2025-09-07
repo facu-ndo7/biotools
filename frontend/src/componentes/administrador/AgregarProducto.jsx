@@ -4,6 +4,7 @@ import Swal from "sweetalert2";
 import Accordion from 'react-bootstrap/Accordion'; 
 
 import iconoAgregar from '../../iconos/icono_agregar.png';
+import borrar from '../../iconos/icono_basurero.png';
 
 function AgregarProducto() {
   const inputRefs = {
@@ -31,7 +32,7 @@ function AgregarProducto() {
     })
     .then (respuesta => {
       if (respuesta.length > 0) {
-        setProfesiones(respuesta.map(profesion => profesion.nombre));
+        setProfesiones(respuesta);
       }
     })
     .catch (error => {
@@ -57,7 +58,7 @@ function AgregarProducto() {
   };
 
   const abrirModalStock = async () => {
-    const { value: valores } = await Swal.fire({ //* Desestructuración de objeto
+    const { value: valores } = await Swal.fire({
       title: "Agregar variante de stock",
       html: `
         <input id="swal-cantidad" class="swal2-input" type="number" placeholder="Cantidad">
@@ -81,46 +82,85 @@ function AgregarProducto() {
     });
 
     if (valores) {
-      setVariantesStock((prev) => [...prev, valores]); //* Operador de propagación
+      setVariantesStock((prev) => [...prev, valores]);
     }
   };
 
   const agregarProfesion = async () => {
-    const { value: profesion } = await Swal.fire({
-      title: "Agregar profesión",
-      input: "text",
-      inputPlaceholder: "Escribe una profesión",
-      showCancelButton: true,
-      confirmButtonText: "Agregar",
-      cancelButtonText: "Cancelar",
-      inputValidator: (value) => {
-        if (!value.trim()) {
-          return "La profesión no puede estar vacía";
-        }
+  const { value: profesion } = await Swal.fire({
+    title: "Agregar profesión",
+    input: "text",
+    inputPlaceholder: "Escribe una profesión",
+    showCancelButton: true,
+    confirmButtonText: "Agregar",
+    cancelButtonText: "Cancelar",
+    inputValidator: (value) => {
+      if (!value.trim()) {
+        return "La profesión no puede estar vacía";
       }
+    }
+  });
+
+  if (profesion) {
+    fetch("http://localhost:8080/API/index.php/profesiones-agregar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nombre: profesion }),
+    })
+    .then((solicitud) => {
+      if (!solicitud.ok) throw new Error("Error al procesar la solicitud");
+      return solicitud.json();
+    })
+    .then((respuesta) => {
+      console.log("Respuesta del servidor: ", respuesta);
+      solicitarProfesiones();
+    })
+    .catch((error) => {
+      console.error("Error al agregar profesión: ", error);
+    });
+  }
+};
+
+
+  const eliminarProfesion = async (profesion_id, profesion_nombre) => {
+  const confirmacion = await Swal.fire({
+    title: `¿Eliminar "${profesion_nombre}"?`,
+    text: "Esta acción no se puede deshacer",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#3085d6",
+    cancelButtonColor: "#d33",
+    confirmButtonText: "Sí, eliminar",
+    cancelButtonText: "Cancelar",
+  });
+
+  if (!confirmacion.isConfirmed) return;
+
+  try {
+    const peticion = await fetch("http://localhost:8080/API/index.php/profesiones-eliminar", {
+      method: "POST",
+      headers: { "Content-type": "application/json" },
+      body: JSON.stringify({ id: parseInt(profesion_id) }),
     });
 
-    if (profesion) {
-      setProfesiones((prev) => [...prev, profesion]);
-
-      fetch("http://localhost:8080/API/index.php/profesiones-agregar", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nombre: profesion }),
-      })
-      .then (solicitud => {
-        if (!solicitud.ok) throw new Error('Error al procesar la solicitud');
-
-        return solicitud.json();
-      })
-      .then(respuesta => {
-        console.log("Respuesta del servidor: ", respuesta);
-      })
-      .catch(error => {
-        console.error("Error al agregar profesión: ", error);
-      });
+    if (!peticion.ok) {
+      throw new Error("Error al procesar la solicitud");
     }
-  };
+
+    const respuesta = await peticion.json();
+
+    if (respuesta.success) {
+      Swal.fire("Eliminado", "La profesión se eliminó correctamente", "success");
+      solicitarProfesiones();
+    } else {
+      Swal.fire("Error", respuesta.message || "No se pudo eliminar la profesión", "error");
+    }
+  } catch (error) {
+    console.error("Error al eliminar profesión:", error);
+    Swal.fire("Error", "Ocurrió un error inesperado", "error");
+  }
+};
+
 
   const enviarProducto = () => {
 
@@ -270,12 +310,14 @@ function AgregarProducto() {
               {profesiones.length === 0 ? (
                 <p>No se han registrado profesiones</p>
               ) : (
-                profesiones.map((profesion, index) => (
-                  <label key={index} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span className="profesion">{profesion}</span>
+                profesiones.map((profesion) => (
+                  <>
+                  <label key={profesion.id} style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6%' }}>
+                    <span className="profesion">{profesion.nombre}</span>
+                    <img src={borrar} className="profesiones_borrar" onClick={() => eliminarProfesion(profesion.id, profesion.nombre)}/>
                     <input
                       type="checkbox"
-                      value={profesion}
+                      value={profesion.nombre}
                       onChange={(e) => {
                         const { checked, value } = e.target;
                         setProfesionesSeleccionadas((prev) =>
@@ -287,6 +329,7 @@ function AgregarProducto() {
                       className="contenedor-profesiones_checkbox"
                     />
                   </label>
+                  </>
                 ))
               )}
 

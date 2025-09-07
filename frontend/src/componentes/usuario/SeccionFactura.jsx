@@ -71,7 +71,8 @@ function SeccionFactura() {
                   ciudad: ciudad.current.value,
                   direccion: direccion.current.value,
                   cp: cp.current.value,
-                  notas: notas.current.value
+                  notas: notas.current.value,
+                  formaPago: 'tarjeta'
                 }
               })
             });
@@ -111,6 +112,59 @@ function SeccionFactura() {
   };
 
 }, [total, carrito, navegar]);
+
+
+const handleTransferencia = async () => {
+  try {
+    const solicitud = await fetch('http://localhost:8080/API/index.php/pago-realizar', {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json', 
+        'X-Idempotency-Key': Date.now().toString(), 
+      },
+      body: JSON.stringify({
+        carrito: carrito.map(item => ({
+          producto_id: item.producto_id,
+          cantidad: item.cantidad,
+          color: item.color,
+          nombre: item.nombre,
+          precio: item.precio
+        })),
+        datosCliente: {
+          nombre: nombre.current.value,
+          apellido: apellido.current.value,
+          dni: dni.current.value,
+          correo: correo.current.value,
+          telefono: telefono.current.value,
+          pais: pais.current.value,
+          provincia: provincia.current.value,
+          ciudad: ciudad.current.value,
+          direccion: direccion.current.value,
+          cp: cp.current.value,
+          notas: notas.current.value,
+          formaPago: 'transferencia'
+        }
+      })
+    });
+
+    const respuesta = await solicitud.json();
+    console.log('Respuesta transferencia: ', respuesta);
+
+    if (respuesta.status === 'ok') {
+      localStorage.removeItem("carrito");
+      localStorage.removeItem("costoEnvio");
+      localStorage.removeItem("totalConEnvio");
+      setCarrito([]);
+      navegar('/mensaje');
+    } else {
+      navegar('/mensajeE');
+    }
+
+  } catch (error) {
+    console.error('Error transferencia:', error);
+    navegar('/mensajeE');
+  }
+};
 
 
 
@@ -205,15 +259,17 @@ function SeccionFactura() {
           <Accordion.Body>
             <p>Realizá tu pago a la siguiente cuenta bancaria</p>
             <p>Banco o billetera</p>
-            <p>Titular: xxxxxxx</p>
-            <p>CBU: xxxxxxx</p>
-            <p>Alias: xxxxxxx</p>
+            <p>Titular: Maria Griselda Acosta</p>
+            <p>CVU: 0000139300000011568625</p>
+            <p>Alias: bio.tools.misiones</p>
 
             <p>Una vez realizado el pago, usá el número de pedido como referencia de pago. El pedido no será procesado hasta que se haya recibido el importe en nuestra cuenta.</p>
 
             <p>Envía una captura del comprobante y el número de pedido a mi WhatsApp.</p>
 
             <p>+54 3764 000000</p>
+
+            <button className="boton_finalizarCompra" onClick={handleTransferencia}>Realizar pedido</button>
           </Accordion.Body>
         </Accordion.Item>
 
