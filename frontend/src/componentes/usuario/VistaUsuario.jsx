@@ -14,11 +14,12 @@ import RecetarioFinal from "./RecetarioFinal";
 import Compra_exito from "../../mensajes_server/Compra_exito";
 import Compra_fallo from "../../mensajes_server/Compra_fallo";
 import Consulta_exito from "../../mensajes_server/Consulta_exito";
+import CompraEfectivo_exito from "../../mensajes_server/CompraEfectivo_exito";
 
 import LogoMenu from '../../iconos/icono_menuUsuario.png';
 import BiotoolsHeader from '../../imagenes/BIOTOOLS-19.svg';
 import LogoUsuario from '../../iconos/usuario.svg';
-import BiotoolsFooter from '../../imagenes/BIOTOOLS-22.svg';
+import BiotoolsFooter from '../../imagenes/biotools_logo_blanco.png';
 import Carrito from "./Carrito";
 
 import Instagram from '../../iconos/logo_instagram.png';
@@ -154,6 +155,7 @@ function Usuario() {
         <Route path='recetario/crear/finalizar' element={<RecetarioFinal/>}/>
         <Route path="mensaje" element={<Compra_exito/>}/>
         <Route path="mensajeE" element={<Compra_fallo/>}/>
+        <Route path="mensaje-efectivo" element={<CompraEfectivo_exito/>}/>
         <Route path="consultas" element={<SeccionReclamosYConsultas/>}/>
         <Route path="consulta-mensaje" element={<Consulta_exito/>}/>
       </Routes>

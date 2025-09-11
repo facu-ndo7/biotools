@@ -429,7 +429,6 @@ html {
 
 .contenedor_productos {
   overflow-y: scroll;
-  height: 500px;
   margin-top: 7%;
 }
 
@@ -497,6 +496,7 @@ html {
   text-align: center;
   position: relative;
   box-shadow: 2px 0px 5px 2px rgba(0, 0, 0, 0.267);
+  vertical-align: top;
 }
 
 .contenedor-producto_imagen{
@@ -508,13 +508,16 @@ html {
 
 .contenedor-producto_informacion {
   margin-bottom: 0px;
-  font-size: 16px;
+  font-size: 15px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .contenedor-producto_boton {
   border-radius: 20px;
   width: 85%;
-  height: 11%;
   margin-top: 7%;
   margin-bottom: 8%;
   cursor: pointer;
@@ -629,7 +632,6 @@ p.verMas-informacion_descripcion{
   background-color: #DDEDEB;
   border-radius: 0px 30px 30px 30px;
   width: 85%;
-  height: 10em;
   margin: auto;
   position: relative;
 }
@@ -638,13 +640,16 @@ p.verMas-informacion_descripcion{
   width: 50%;
   position: absolute;
   right: -9%;
-  bottom: -45%;
+  bottom: -25%;
 }
 
 .contenedor-verMas_descripcionP {
   padding-left: 3%;
   padding-top: 1%;
-  font-size: 1.1em;
+  margin-bottom: 20%;
+  font-size: 16px;
+  height: 240px;
+  overflow-y: scroll;
 }
 
 .contenedor-colores {
@@ -781,11 +786,12 @@ p.verMas-informacion_descripcion{
 .productoCarrito-contenedorInformacion_descripcion {
   margin-left: 5%;
   text-align: left;
+  font-size: 14px;
 }
 
 .cantidad_precio {
   position: absolute;
-  bottom: 2%;
+  bottom: -9%;
   left: 33%;
   font-size: 20px;
 }
@@ -969,10 +975,51 @@ textarea.formulario-info {
 }
 
 .formulario-input {
-  width: 70%;
+  width: 95%;
   height: 35px;
   margin-bottom: 7%;
   margin-left: 2%;
+}
+
+#mensajeEfectivo-titulo {
+  font-size: 27px;
+  width: 90%;
+  margin: auto;
+  margin-bottom: 15%;
+}
+
+#mensajeEfectivo-agradecimiento {
+  height: 74px;
+  border-radius: 50px;
+  position: relative;
+  padding-top: 2%;
+  margin-bottom: 10%;
+}
+
+#mensajeEfectivo-agradecimientoUbi {
+  color: #FFFFFF;
+  font-style: italic;
+  font-size: 18px;
+}
+
+.logo_ubicacion {
+  position: absolute;
+  width: 8%;
+  left: 10%;
+  top: 13%;
+}
+
+.aclaracionEfectivo {
+  color: #5c5c5c;
+}
+
+#contenedor_compraExitoEfectivo-btn {
+  margin-bottom: 90%;
+}
+
+#mensajeEfectivo-agradecimientoTitulo {
+  font-size: 25px;
+  margin-bottom: 0%;
 }
 
 
@@ -1598,8 +1645,8 @@ td[colspan="2"] {
 }
 
 .cabecera-imagen_logoFooter {
-  width: 40%;
-  margin-left: 7%;
+  width: 35%;
+  margin-left: 11%;
   margin-right: 10%;
 }
 
@@ -2023,6 +2070,17 @@ td[colspan="2"] {
 }
 
 @media (min-width: 361px) {
+
+  .logo_ubicacion {
+    left: 15%;
+    top: 15%;
+    width: 7%;
+  }
+
+  .productoCarrito-contenedorInformacion_descripcion {
+    font-size: 17px;
+  }
+
   .presentacion_toli-saludo{
     width: 47%;
     color: #57A39A;
@@ -2131,6 +2189,17 @@ td[colspan="2"] {
 }
 
 @media (min-width: 390px) {
+
+  .logo_ubicacion {
+    left: 17%;
+    top: 15%;
+    width: 7%;
+  }
+
+  .productoCarrito-contenedorInformacion_descripcion {
+    font-size: 18px;
+  }
+
   .presentacion_toli-saludo{
     font-size: 44px;
     width: 48%;
@@ -2194,6 +2263,13 @@ td[colspan="2"] {
 }
 
 @media (min-width: 414px) {
+
+  .logo_ubicacion {
+    left: 19%;
+    top: 15%;
+    width: 7%;
+  }
+
   .presentacion_toli-saludo{
     font-size: 44px;
     z-index: 10;
@@ -2247,6 +2323,13 @@ td[colspan="2"] {
 }
 
 @media (min-width: 480px) {
+
+  .logo_ubicacion {
+    left: 22%;
+    top: 15%;
+    width: 6%;
+  }
+
   .presentacion_toli-saludo{
     font-size: 49px;
     z-index: 10;

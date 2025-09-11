@@ -111,10 +111,10 @@ function SeccionFactura() {
     }
   };
 
-}, [total, carrito, navegar]);
+  }, [total, carrito, navegar]);
 
 
-const handleTransferencia = async () => {
+  const handleTransferencia = async () => {
   try {
     const solicitud = await fetch('http://localhost:8080/API/index.php/pago-realizar', {
       method: 'POST',
@@ -164,9 +164,61 @@ const handleTransferencia = async () => {
     console.error('Error transferencia:', error);
     navegar('/mensajeE');
   }
-};
 
+  };
 
+  const handleEfectivo = async () => {
+  try {
+    const solicitud = await fetch('http://localhost:8080/API/index.php/pago-realizar', {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json', 
+        'X-Idempotency-Key': Date.now().toString(), 
+      },
+      body: JSON.stringify({
+        carrito: carrito.map(item => ({
+          producto_id: item.producto_id,
+          cantidad: item.cantidad,
+          color: item.color,
+          nombre: item.nombre,
+          precio: item.precio
+        })),
+        datosCliente: {
+          nombre: nombre.current.value,
+          apellido: apellido.current.value,
+          dni: dni.current.value,
+          correo: correo.current.value,
+          telefono: telefono.current.value,
+          pais: pais.current.value,
+          provincia: provincia.current.value,
+          ciudad: ciudad.current.value,
+          direccion: direccion.current.value,
+          cp: cp.current.value,
+          notas: notas.current.value,
+          formaPago: 'efectivo'
+        }
+      })
+    });
+
+    const respuesta = await solicitud.json();
+    console.log('Respuesta efectivo: ', respuesta);
+
+    if (respuesta.status === 'ok') {
+      localStorage.removeItem("carrito");
+      localStorage.removeItem("costoEnvio");
+      localStorage.removeItem("totalConEnvio");
+      setCarrito([]);
+      navegar('/mensaje-efectivo');
+    } else {
+      navegar('/mensajeE');
+    }
+
+  } catch (error) {
+    console.error('Error efectivo:', error);
+    navegar('/mensajeE');
+  }
+
+  };
 
   return (
     <>
@@ -257,17 +309,15 @@ const handleTransferencia = async () => {
         <Accordion.Item eventKey="1">
           <Accordion.Header>Pagar con transferencia</Accordion.Header>
           <Accordion.Body>
-            <p>Realizá tu pago a la siguiente cuenta bancaria</p>
-            <p>Banco o billetera</p>
-            <p>Titular: Maria Griselda Acosta</p>
-            <p>CVU: 0000139300000011568625</p>
-            <p>Alias: bio.tools.misiones</p>
+            <p>Realizá tu pago a la siguiente billetera virtual.</p>
+            <p>Titular: <b>Maria Griselda Acosta</b></p>
+            <p>CVU: <b>0000139300000011568625</b></p>
+            <p>Alias: <b>bio.tools.misiones</b></p>
 
-            <p>Una vez realizado el pago, usá el número de pedido como referencia de pago. El pedido no será procesado hasta que se haya recibido el importe en nuestra cuenta.</p>
+            <p>El pedido no será procesado hasta que se haya recibido el importe en nuestra cuenta.</p>
 
             <p>Envía una captura del comprobante y el número de pedido a mi WhatsApp.</p>
-
-            <p>+54 3764 000000</p>
+            <p>+54 376 504-0386</p>
 
             <button className="boton_finalizarCompra" onClick={handleTransferencia}>Realizar pedido</button>
           </Accordion.Body>
@@ -276,6 +326,11 @@ const handleTransferencia = async () => {
         <Accordion.Item eventKey="2">
           <Accordion.Header>Pagar en efectivo</Accordion.Header>
           <Accordion.Body>
+            <p className="aclaracionEfectivo">
+              Eligiendo pago en efectivo, recordá que el retiro es únicamente en el local. (Santa Fe 2158)
+            </p>
+
+            <button className="boton_finalizarCompra" onClick={handleEfectivo}>Realizar pedido</button>
           </Accordion.Body>
         </Accordion.Item>
       </Accordion>
