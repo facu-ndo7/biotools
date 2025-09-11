@@ -85,7 +85,7 @@ function RecetarioCreacion() {
           ) : (
             productosFiltrados.map((producto) => (
               <div key={producto.id} className="producto-item">
-                <p>{producto.nombre}</p>
+                <p className="producto_nombre">{producto.nombre}</p>
                 <input
                   type="checkbox"
                   className="contenedor_creacion-productosSeleccionado"

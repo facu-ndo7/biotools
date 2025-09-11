@@ -364,6 +364,11 @@ html {
   margin-top: 4%;
   cursor: pointer;
   font-weight: bold;
+
+}
+
+.producto_nombre {
+  width: 80%;
 }
 
 
@@ -1938,11 +1943,10 @@ td[colspan="2"] {
 }
 
 .producto-item {
-  height: 30px;
   padding-top: 2%;
   padding-left: 4%;
   position: relative;
-  margin-top: 3%;
+  margin-top: 5%;
 }
 
 .contenedor_creacion-productosSeleccionado {
