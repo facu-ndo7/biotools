@@ -3,7 +3,7 @@ import Swal from 'sweetalert2';
 import Eliminar from '../../iconos/icono_eliminar.png';
 import Editar from '../../iconos/icono_editar.png';
 
-function ProductoAdministrador ({imagen, id, cantidad}) {
+function ProductoAdministrador ({imagen, id, cantidad, nombre, descripcion, precio}) {
 
     const eliminarProducto = () => {
         Swal.fire({
@@ -46,7 +46,52 @@ function ProductoAdministrador ({imagen, id, cantidad}) {
                 });
             }
         })
-    }
+    };
+
+    const detallesProducto = async () => {
+        Swal.fire({
+            html: `
+            <label class="label-descripciones">Nombre</label>
+            <input type="text" value="${nombre}" class="input-descripciones" id="nombre_producto"/>
+            <label class="label-descripciones">Descripción</label>
+            <textarea class="input-descripciones" id="textarea-descripciones"> ${descripcion} </textarea>
+            <label class="label-descripciones">Precio</label>
+            <input type="number" value="${precio}" class="input-descripciones" id="precio_producto"/>
+            `,
+            confirmButtonText: "Editar"
+        })
+        .then((resultado) => {
+            if (resultado.isConfirmed) {
+                let nombre_producto = document.getElementById('nombre_producto').value;
+                let descripcion_producto = document.getElementById('textarea-descripciones').value;
+                let precio_producto = document.getElementById('precio_producto').value;
+
+                fetch('http://localhost:8080/API/index.php/productos-editar', {
+                    method: 'POST',
+                    headers: {'Content-type':'application/json'},
+                    body: JSON.stringify({
+                        'producto_id': parseInt(id),
+                        'nombre_producto': nombre_producto,
+                        'descripcion_producto': descripcion_producto,
+                        'precio_producto': parseFloat(precio_producto)
+                    })
+                })
+                .then(resultado => {
+                    if (!resultado.ok) throw new Error('Error al enviar las actualizaciones');
+
+                    return resultado.json();
+                })
+                .then(data => {
+                    Swal.fire({
+                        title: `${data.message}`,
+                    });
+                })
+                .cath(error => {
+                    console.error(error.message);
+                })
+            }
+        });
+    };
 
     return(
         <>
@@ -56,6 +101,7 @@ function ProductoAdministrador ({imagen, id, cantidad}) {
             {cantidad > 0 ? (
                 <>
                 <img src={Eliminar} className="contenedor-productoAdministrador_icono" id="btn-eliminar" onClick={() => eliminarProducto()}/>
+                <img src={Editar} className="contenedor-productoAdministrador_icono" id="btn-editar" onClick={() => detallesProducto()}/>
                 </>
             ):(
                 <>

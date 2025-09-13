@@ -648,6 +648,19 @@ p.verMas-informacion_descripcion{
   bottom: -25%;
 }
 
+.label-descripciones {
+}
+
+.input-descripciones {
+  resize: none;
+  width: 100%;
+  font-size: 14px;
+}
+
+#textarea-descripciones {
+  height: 140px;
+}
+
 .contenedor-verMas_descripcionP {
   padding-left: 3%;
   padding-top: 1%;
