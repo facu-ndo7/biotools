@@ -16,7 +16,7 @@ function ProductoAdministrador ({imagen, id, cantidad, nombre, descripcion, prec
             confirmButtonText: 'Sí, eliminarlo'
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch('http://192.168.1.6/biotools/API/index.php/productos-eliminar', {
+                fetch('http://192.168.1.7/biotools/API/index.php/productos-eliminar', {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
                     body: JSON.stringify({ id: parseInt(id) })
@@ -66,7 +66,7 @@ function ProductoAdministrador ({imagen, id, cantidad, nombre, descripcion, prec
                 let descripcion_producto = document.getElementById('textarea-descripciones').value;
                 let precio_producto = document.getElementById('precio_producto').value;
 
-                fetch('http://192.168.1.6/biotools/API/index.php/productos-editar', {
+                fetch('http://192.168.1.7/biotools/API/index.php/productos-editar', {
                     method: 'POST',
                     headers: {'Content-type':'application/json'},
                     body: JSON.stringify({

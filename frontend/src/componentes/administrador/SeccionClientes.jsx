@@ -7,7 +7,7 @@ function SeccionClientes() {
 
     const solicitarClientes = async () => {
         try {
-            const solicitud = await fetch("http://192.168.1.6/biotools/API/index.php/usuarios-solicitar");
+            const solicitud = await fetch("http://192.168.1.7/biotools/API/index.php/usuarios-solicitar");
 
             if (solicitud.status === 500) {
                 throw new ErrorServidor("Ruta desconocida", solicitud.status, solicitud.details);
