@@ -455,16 +455,25 @@ html {
   height: 78%;
   margin-top: 8%;
   border-radius: 20px;
+  position: relative;
 }
 
 .contenedor-productoAdministrador_icono {
   width: 18%;
   height: 15%;
   cursor: pointer;
+  position: absolute;
 }
 
 #btn-eliminar {
   z-index: 15;
+  left: 10%;
+  bottom: 7%;
+}
+
+#btn-editar {
+  bottom: 7%;
+  right: 10%;
 }
 
 .contenedor-NoStock {
