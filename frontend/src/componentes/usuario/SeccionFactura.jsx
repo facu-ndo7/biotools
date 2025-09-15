@@ -45,7 +45,7 @@ function SeccionFactura() {
         onReady: () => console.log('Brick listo'),
         onSubmit: async (data) => {
           try {
-            const solicitud = await fetch('http://localhost:8080/API/index.php/pago-realizar', {
+            const solicitud = await fetch('http://192.168.1.6/biotools/API/index.php/pago-realizar', {
               method: 'POST',
               headers: { 
                 'Content-Type': 'application/json', 
@@ -116,7 +116,7 @@ function SeccionFactura() {
 
   const handleTransferencia = async () => {
   try {
-    const solicitud = await fetch('http://localhost:8080/API/index.php/pago-realizar', {
+    const solicitud = await fetch('http://192.168.1.6/biotools/API/index.php/pago-realizar', {
       method: 'POST',
       headers: { 
         'Content-Type': 'application/json', 
@@ -169,7 +169,7 @@ function SeccionFactura() {
 
   const handleEfectivo = async () => {
   try {
-    const solicitud = await fetch('http://localhost:8080/API/index.php/pago-realizar', {
+    const solicitud = await fetch('http://192.168.1.6/biotools/API/index.php/pago-realizar', {
       method: 'POST',
       headers: { 
         'Content-Type': 'application/json', 

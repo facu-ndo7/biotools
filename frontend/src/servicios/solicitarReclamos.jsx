@@ -1,6 +1,6 @@
 async function solicitarReclamos() {
     try {
-        const solicitud = await fetch('http://localhost:8080/API/index.php/reclamos-solicitar');
+        const solicitud = await fetch('http://192.168.1.6/biotools/API/index.php/reclamos-solicitar');
 
         if (!solicitud.ok) throw new Error ("Error al solicitar reclamos");
 

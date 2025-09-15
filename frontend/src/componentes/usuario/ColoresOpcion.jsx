@@ -10,7 +10,7 @@ function ColoresOpcion({ onColorSeleccionado }) {
 
   async function solicitarColores() {
     try {
-      const solicitud = await fetch('http://localhost:8080/API/index.php/colores', {
+      const solicitud = await fetch('http://192.168.1.6/biotools/API/index.php/colores', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: Number(id) })

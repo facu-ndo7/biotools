@@ -67,7 +67,7 @@ function SeccionVerMas () {
 
     async function productoVer() {
         try {
-            const solicitud = await fetch('http://localhost:8080/API/index.php/selector', {
+            const solicitud = await fetch('http://192.168.1.6/biotools/API/index.php/selector', {
                 method: 'POST',
                 headers: {'Content-type': 'application/json'},
                 body: JSON.stringify({ producto: parseInt(productoId) })
@@ -86,7 +86,7 @@ function SeccionVerMas () {
 
     async function productosRelacionados () {
         try {
-            const request = await fetch('http://localhost:8080/API/index.php/productos-relacionados', {
+            const request = await fetch('http://192.168.1.6/biotools/API/index.php/productos-relacionados', {
                 method: 'POST',
                 headers: {'Content-type':'application/json'},
                 body: JSON.stringify({
@@ -117,7 +117,7 @@ function SeccionVerMas () {
                 <>
                     <div className="verMas-cabeceras">
                         <img 
-                            src={`http://localhost:8080/API/controladores/productos/entradas/${informacion.imagen}`}
+                            src={`http://192.168.1.6/biotools/API/controladores/productos/entradas/${informacion.imagen}`}
                             className="verMas-cabeceras_imagen"
                         />
                         <p className="verMas-cabeceras_producto">{informacion.producto}</p>
@@ -190,7 +190,7 @@ function SeccionVerMas () {
                                     <Producto
                                         key={productoRelacionado.id}
                                         id={productoRelacionado.id}
-                                        imagen={`http://localhost:8080/API/controladores/productos/entradas/${productoRelacionado.imagen}`}
+                                        imagen={`http://192.168.1.6/biotools/API/controladores/productos/entradas/${productoRelacionado.imagen}`}
                                         nombre={productoRelacionado.nombre}
                                         precio={productoRelacionado.precio}
                                         profesion={productoRelacionado.profesion}
