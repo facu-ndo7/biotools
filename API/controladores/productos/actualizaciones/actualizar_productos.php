@@ -15,5 +15,5 @@ if ($peticion->execute()) {
     echo json_encode([
         'error' => 'Error al actualizar producto'
     ]);
-}
+};
 ?>
