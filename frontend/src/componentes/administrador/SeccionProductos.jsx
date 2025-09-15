@@ -34,7 +34,7 @@ function SeccionProductos() {
           productos.map((producto) => (
             <ProductoAdministrador
               key={producto.id}
-              imagen={`http://192.168.1.6/biotools/API/controladores/productos/entradas/${producto.imagen}`}
+              imagen={`http://192.168.1.7/biotools/API/controladores/productos/entradas/${producto.imagen}`}
               id={producto.id}
               cantidad={producto.stock}
               nombre={producto.nombre}
