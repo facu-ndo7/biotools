@@ -5,6 +5,7 @@ $rutas = [
     '/biotools/API/index.php/usuario-autenticar'      => 'controladores/usuarios/salidas/autenticar_usuario.php',
     '/biotools/API/index.php/usuarios-solicitar'      => 'controladores/usuarios/salidas/enviar_usuarios.php',
     '/biotools/API/index.php/productos-agregar'       => 'controladores/productos/entradas/agregar_producto.php',
+    '/biotools/API/index.php/productos-editar'        => 'controladores/productos/actualizaciones/actualizar_productos.php',
     '/biotools/API/index.php/productos-solicitar'     => 'controladores/productos/salidas/enviar_productos.php',
     '/biotools/API/index.php/productos-solicitarAdministrador'   => 'controladores/productos/salidas/enviar_productosAdministrador.php',
     '/biotools/API/index.php/productos-relacionados'  => 'controladores/productos/salidas/enviar_productos-relacionados.php',
