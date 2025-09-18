@@ -1,14 +1,14 @@
 import React from "react";
 
+import biotools from '/imagenes/BIOTOOLS-22.svg';
+
 function Recetario({ paciente, implementacion, productos }) {
   return (
     <>
       <div className="recetario_cabecera">
         <img
-          src="/imagenes/BIOTOOLS-22.svg"
-          alt="Logo"
+          src={biotools}
           className="recetario_logo"
-          crossOrigin="anonymous"
         />
       </div>
 
@@ -28,7 +28,7 @@ function Recetario({ paciente, implementacion, productos }) {
           )
 
           ) : (
-            <p>No seleccionaste productos</p>
+            <p className="contenedor_herramientasSugeridas-herramienta">No seleccionaste productos</p>
           )}
         </div>
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import { solicitarProductosAdministrador } from "../../servicios/solicitarProducto";
 import {useNavigate} from "react-router-dom";
 import Recetario from "./Recetario";
@@ -11,8 +11,7 @@ function RecetarioCreacion() {
   const [recomendaciones, setRecomendaciones] = useState("");
   const [productosSeleccionados, setProductosSeleccionados] = useState([]);
 
-  const targetRef = useRef();
-  const { toPDF } = usePDF({ filename: `Recetario-${paciente}.pdf` });
+  const { toPDF, targetRef } = usePDF({ filename: `recetario-${paciente}.pdf` });
 
   const navegar = useNavigate();
 
@@ -32,21 +31,20 @@ function RecetarioCreacion() {
   const botonClase = (nombreBoton) => 
     `contenedor_creacion-btn ${clasificacionFiltrada === nombreBoton ? "activo" : ""}`;
 
-  const manejarCheck = (productoNombre) => {
-  setProductosSeleccionados(prev => {
-    if (prev.includes(productoNombre)) {
-      return prev.filter(nombre => nombre !== productoNombre);
-    } else {
-      return [...prev, productoNombre];
-    }
-  });
-};
+    const manejarCheck = (productoNombre) => {
+      setProductosSeleccionados(prev => {
+        if (prev.includes(productoNombre)) {
+        return prev.filter(nombre => nombre !== productoNombre);
+      } else {
+        return [...prev, productoNombre];
+      }
+    });
+  };
 
-    const crearRecetario = async () => {
-
-      await toPDF(); // genera PDF
-      navegar("finalizar");
-    };
+  const crearRecetario = async () => {
+    await toPDF();
+    navegar("finalizar");
+  };
 
   return (
     <>
@@ -109,7 +107,9 @@ function RecetarioCreacion() {
         GUARDAR
       </button>
 
-      <div ref={targetRef} style={{ position: "absolute", left: "-9999px" }}>
+      {/* <div ref={targetRef} style={{ position: "absolute", left: "-9999px" }}> */}
+
+      <div ref={targetRef}>
         <Recetario 
           paciente={paciente} 
           implementacion={recomendaciones} 

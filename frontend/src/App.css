@@ -2034,11 +2034,11 @@ td[colspan="2"] {
   text-align: center;
   padding-top: 3%;
   width: 100%;
-  height: 155px;
+  height: 155px
 }
 
 .recetario_logo {
-  width: 435px;
+  width: 145px;
 }
 
 .recetario_titulo {
@@ -2052,27 +2052,25 @@ td[colspan="2"] {
   color: #FFFFFF;
   font-weight: bold;
   background-color: #73C8BE;
-  width: 40%;
-  height: 40px;
+  width: 70%;
   margin: auto;
-  padding-top: 0.5%;
-  padding-left: 2%;
-  font-size: 18px;
+  padding-left: 4%;
+  font-size: 16px;
   border-radius: 20px;
 }
 
 .contenedor_herramientasSugeridas {
   background-color: #d4fffa8d;
-  width: 50%;
+  width: 70%;
   margin: auto;
   border-radius: 20px;
   margin-top: 3%;
 }
 
 .contenedor_herramientasSugeridas-titulo {
-  padding-left: 3%;
-  padding-top: 2%;
-  font-size: 20px;
+  text-align: center;
+  padding-top: 5%;
+  font-size: 16px;
 }
 
 .contenedor_herramientasSugeridas-herramienta {
@@ -2186,6 +2184,11 @@ td[colspan="2"] {
 
 
 @media (min-width: 375px) {
+
+
+.contenedor-buscador_input {
+    margin-top: 4.5%;
+}
   .presentacion_toli-saludo{
     font-size: 44px;
     width: 50%;
