@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { solicitarProductosAdministrador } from "../../servicios/solicitarProducto";
 import {useNavigate} from "react-router-dom";
+import Recetario from "./Recetario";
+import { usePDF } from "react-to-pdf";
 
 function RecetarioCreacion() {
   const [productos, setProductos] = useState([]);
@@ -8,6 +10,9 @@ function RecetarioCreacion() {
   const [paciente, setPaciente] = useState("");
   const [recomendaciones, setRecomendaciones] = useState("");
   const [productosSeleccionados, setProductosSeleccionados] = useState([]);
+
+  const targetRef = useRef();
+  const { toPDF } = usePDF({ filename: `Recetario-${paciente}.pdf` });
 
   const navegar = useNavigate();
 
@@ -37,16 +42,11 @@ function RecetarioCreacion() {
   });
 };
 
+    const crearRecetario = async () => {
 
-  const guardarLocalStorage = () => {
-    const datosAGuardar = {
-      paciente,
-      productos: productosSeleccionados,
-      recomendaciones
+      await toPDF(); // genera PDF
+      navegar("finalizar");
     };
-    localStorage.setItem("recetarioCreacion", JSON.stringify(datosAGuardar));
-    navegar("finalizar");
-  };
 
   return (
     <>
@@ -105,9 +105,17 @@ function RecetarioCreacion() {
         onChange={(e) => setRecomendaciones(e.target.value)}
       ></textarea>
 
-      <button className="recetarioCreacion_btn" onClick={guardarLocalStorage}>
+      <button className="recetarioCreacion_btn" onClick={crearRecetario}>
         GUARDAR
       </button>
+
+      <div ref={targetRef} style={{ position: "absolute", left: "-9999px" }}>
+        <Recetario 
+          paciente={paciente} 
+          implementacion={recomendaciones} 
+          productos={productosSeleccionados}
+        />
+      </div>
     </>
   );
 }

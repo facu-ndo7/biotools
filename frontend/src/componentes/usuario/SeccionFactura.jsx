@@ -7,7 +7,6 @@ function SeccionFactura() {
 
   const nombre = useRef();
   const apellido = useRef();
-  const dni = useRef();
   const correo = useRef();
   const telefono = useRef();
   const pais = useRef();
@@ -63,7 +62,6 @@ function SeccionFactura() {
                 datosCliente: {
                   nombre: nombre.current.value,
                   apellido: apellido.current.value,
-                  dni: dni.current.value,
                   correo: correo.current.value,
                   telefono: telefono.current.value,
                   pais: pais.current.value,
@@ -133,7 +131,6 @@ function SeccionFactura() {
         datosCliente: {
           nombre: nombre.current.value,
           apellido: apellido.current.value,
-          dni: dni.current.value,
           correo: correo.current.value,
           telefono: telefono.current.value,
           pais: pais.current.value,
@@ -186,7 +183,6 @@ function SeccionFactura() {
         datosCliente: {
           nombre: nombre.current.value,
           apellido: apellido.current.value,
-          dni: dni.current.value,
           correo: correo.current.value,
           telefono: telefono.current.value,
           pais: pais.current.value,
@@ -232,9 +228,6 @@ function SeccionFactura() {
 
         <label className="formulario-info">Apellido</label>
         <input className="formulario-input" type="text" ref={apellido} />
-
-        <label className="formulario-info">Número de DNI</label>
-        <input className="formulario-input" type="text" ref={dni}/>
 
         <label className="formulario-info">Correo electronico</label>
         <input className="formulario-input" type="text"ref={correo} />

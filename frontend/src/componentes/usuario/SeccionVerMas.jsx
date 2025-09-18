@@ -10,6 +10,8 @@ import Flecha_izquierda from '../../iconos/flecha_izquierda.png';
 import Flecha_derecha from '../../iconos/flecha_derecha.png';
 import Personaje_dato from '../../imagenes/personaje/personaje_dato.svg';
 
+import logo_biotools from '../../iconos/simbolo_de_biotools-26.png';
+
 function SeccionVerMas () {
     const navigate = useNavigate();
     const { id: productoId } = useParams();
@@ -116,6 +118,7 @@ function SeccionVerMas () {
             {informacion ? (
                 <>
                     <div className="verMas-cabeceras">
+                        <img src={logo_biotools} className="logo_biotools" />
                         <img 
                             src={`http://192.168.1.7/biotools/API/controladores/productos/entradas/${informacion.imagen}`}
                             className="verMas-cabeceras_imagen"

@@ -26,8 +26,8 @@ function Clientes({nombre, email, telefono}) {
             <p className="componenteCliente-preview">{nombre}</p>
 
             <div className="componenteCliente-iconos">
-                <img src={Ojo} onClick={verMas} className="componenteCliente-iconos_icono"/>
-                <img src={Mensaje} onClick={enviarMensaje} className="componenteCliente-iconos_icono"/>
+                <img src={Ojo} onClick={verMas} className="componenteCliente-iconos_icono" id="ojo"/>
+                <img src={Mensaje} onClick={enviarMensaje} className="componenteCliente-iconos_icono" id="mensaje"/>
             </div>
         </div>
     );

@@ -568,6 +568,7 @@ html {
 
 .verMas-cabeceras {
   text-align: center;
+  position: relative;
 }
 
 .verMas-cabeceras_imagen {
@@ -1315,6 +1316,13 @@ td[colspan="2"] {
     margin: 0; 
 }
 
+.logo_biotools {
+  position: absolute;
+  width: 15%;
+  right: 3%;
+  top: 2%;
+}
+
 
 .contenedor-descripciones {
   width: 95vw;
@@ -1617,6 +1625,14 @@ td[colspan="2"] {
   margin-top: 3%;
   margin-left: 4%;
   color: #737373;
+}
+
+.logo_whatsapp, .logo_gmail {
+  width: 18%;
+  margin-left: 20%;
+  margin-top: 10%;
+  margin-bottom: 30%;
+  cursor: pointer;
 }
 
 .componenteCliente-iconos_icono {
@@ -2071,6 +2087,7 @@ td[colspan="2"] {
 }
 
 .contenedor_final-btn {
+  display: block;
   background-color: #73C8BE;
   color: #FFFFFF;
   font-weight: bold;
