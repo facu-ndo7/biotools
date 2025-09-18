@@ -83,7 +83,7 @@ try {
         );
 
         descontar_stock($producto['producto_id'], $producto['cantidad']);
-    }
+    }    
 
     echo json_encode(['status'=>'ok','message'=>'Pedido registrado con forma de pago '.$formaPago]);
 } catch (Exception $e) {

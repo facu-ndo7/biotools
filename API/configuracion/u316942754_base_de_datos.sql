@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1:3306
--- Tiempo de generación: 15-09-2025 a las 01:21:20
+-- Tiempo de generación: 17-09-2025 a las 01:19:52
 -- Versión del servidor: 10.11.10-MariaDB-log
 -- Versión de PHP: 7.2.34
 
@@ -129,6 +129,15 @@ CREATE TABLE `pedidos` (
   `telefono` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Volcado de datos para la tabla `pedidos`
+--
+
+INSERT INTO `pedidos` (`id`, `producto_id`, `color`, `cantidad`, `estado`, `fecha`, `pais`, `provincia`, `ciudad`, `direccion`, `cp`, `notas`, `usuario`, `telefono`) VALUES
+(18, 88, 'Amarillo', 1, 'cancelado', '2025-09-15 21:27:58', 'Argentina', 'Misiones', 'posadas', 'DIAGONAL 69 1145', '3300', '', 'u316942754_biotools', '0376154380362'),
+(19, 91, 'Rosado', 1, 'pendiente', '2025-09-15 21:27:58', 'Argentina', 'Misiones', 'posadas', 'DIAGONAL 69 1145', '3300', '', 'u316942754_biotools', '0376154380362'),
+(20, 121, 'Blanco', 1, 'enviado', '2025-09-15 21:27:58', 'Argentina', 'Misiones', 'posadas', 'DIAGONAL 69 1145', '3300', '', 'u316942754_biotools', '0376154380362');
+
 -- --------------------------------------------------------
 
 --
@@ -151,8 +160,8 @@ CREATE TABLE `productos` (
 --
 
 INSERT INTO `productos` (`id`, `nombre`, `descripcion`, `precio`, `profesion`, `stock`, `imagen`, `clasificacion`) VALUES
-(88, 'Guías Linguales', 'Consta de 7 piezas (2 aros, 2 medios aros, 2 curvos y 1 velo palatino. \nUn Set imprescindible para la práctica clínica y terapéutica.', 5000.00, 3, 25, 'imagenes/producto_68c03ba93e96d.png', 'Set'),
-(91, 'Ejercitador Lingual Extraoral Texturado', 'Su esfera con textura permite trabajar la discriminación táctil, el fortalecimiento muscular y la precisión de los movimientos de la lengua.', 4000.00, 8, 8, 'imagenes/producto_68c0435f08364.png', 'Producto'),
+(88, 'Guías Linguales', '   Consta de 7 piezas (2 aros, 2 medios aros, 2 curvos y 1 velo palatino. \nUn Set imprescindible para la práctica clínica y terapéutica.   ', 5000.00, 3, 24, 'imagenes/producto_68c03ba93e96d.png', 'Set'),
+(91, 'Ejercitador Lingual Extraoral Texturado', 'Su esfera con textura permite trabajar la discriminación táctil, el fortalecimiento muscular y la precisión de los movimientos de la lengua.', 4000.00, 8, 7, 'imagenes/producto_68c0435f08364.png', 'Producto'),
 (93, 'Ejercitador Lingual Extraoral Grande', 'Su aro con esfera móvil favorece la discriminación táctil, la coordinación y la precisión de los movimientos linguales.', 4000.00, 8, 15, 'imagenes/producto_68c0459c1ef28.png', 'Producto'),
 (100, 'Kit de Ejercitadores Linguales Extraorales', 'Incluye 3 productos: en forma de O, U y C. Recomendado para adolescentes y adultos en terapias de lenguaje y estimulación oro-facial.', 15000.00, 8, 15, 'imagenes/producto_68c0527147d24.png', 'Kit'),
 (102, 'Kit de Ejercitadores Linguales Extraorales Pediatrico', 'Consta de 4 piezas en forma de O/ T / I / C.\nIdeales para mejorar pronunciación, deglución y respiración. Diseñados especialmente para niños, hacen que la terapia sea más fácil y motivadora.', 15000.00, 8, 17, 'imagenes/producto_68c05ad4bc97c.png', 'Kit'),
@@ -167,7 +176,7 @@ INSERT INTO `productos` (`id`, `nombre`, `descripcion`, `precio`, `profesion`, `
 (116, 'Ejercitador Lingual Lateral', 'Herramienta utilizada en para trabajar la movilidad y fuerza lateral de la lengua. Favorece la precisión, coordinación y funciones como el habla y la deglución.', 3000.00, 8, 27, 'imagenes/producto_68c2a65c79384.png', 'Producto'),
 (118, 'Teléfono de Lectura acompañado de una Regla', 'Herramienta fonoaudiológica que amplifica la propia voz y favorece la atención auditiva durante la lectura. Incluye regla lectora para guiar el seguimiento visual y mejorar la concentración y comprensión lectora.', 10000.00, 8, 14, 'imagenes/producto_68c2a8bb3a0ea.png', 'Producto'),
 (119, 'Set de texturas para estimulacion sensorial', 'Juguetes sensoriales para la relajación del stress y ansiedad. \nFavorece la percepción táctil y el desarrollo de la motricidad orofacial.', 20000.00, 8, 1, 'imagenes/producto_68c2a9dac9d01.png', 'Set'),
-(121, 'Válvula One Way', 'Accesorio utilizado en fonoaudiología que permite el paso del aire en una sola dirección. Favorece el entrenamiento respiratorio y la coordinación en pacientes que requieren apoyo en terapia de habla y deglución.', 4000.00, 8, 14, 'imagenes/producto_68c2ab85b3343.png', 'Producto');
+(121, 'Válvula One Way', 'Accesorio utilizado en fonoaudiología que permite el paso del aire en una sola dirección. Favorece el entrenamiento respiratorio y la coordinación en pacientes que requieren apoyo en terapia de habla y deglución.', 4000.00, 8, 13, 'imagenes/producto_68c2ab85b3343.png', 'Producto');
 
 -- --------------------------------------------------------
 
@@ -227,7 +236,10 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id`, `nombre`, `contrasena`, `correo`, `telefono`, `rol`, `token`) VALUES
-(37, 'biomimetica', '$2y$10$NBVh7xd47pKJIbJ.MH5PgeSR7ijext8mDFdtpQv0vtRzw44ijOL2y', 'bio.tools.misiones@gmail.com', '', 'administrador', '49847ec231b03e846f0e92f67b723bd4');
+(37, 'biomimetica', '$2y$10$NBVh7xd47pKJIbJ.MH5PgeSR7ijext8mDFdtpQv0vtRzw44ijOL2y', 'bio.tools.misiones@gmail.com', '', 'administrador', '49847ec231b03e846f0e92f67b723bd4'),
+(38, 'Marcelo mander ', '$2y$10$g6yEAA6B2lVebT.017JIPO9mnXRO5wAb6P1visIXsC0GWlQkiZpAa', 'marcelomander@gmail.com', '', 'usuario', 'b3cc69e4ec4f92888fd150beff18c1b7'),
+(39, 'Acosta griselda', '$2y$10$Q2J5S.YENUv5D8m9lK1qL.Pi1nVAnl/zWV3a8xPj5iSC2yj3rA97C', 'acostagrisi31@gmail.com', '', 'usuario', '936bea2063d0e136ef093a49efe95009'),
+(40, 'lucia gonzalez', '$2y$10$zJgg/9nxWeZpogzz73KEuOJPFxlUkgV8PIzRTyj6XW0/BS6ANiKOW', 'Luchigonza62@gmail.com', '', 'usuario', 'd87adf907a1be89d4ccabfa42d0c8469');
 
 --
 -- Índices para tablas volcadas
@@ -286,7 +298,7 @@ ALTER TABLE `colores`
 -- AUTO_INCREMENT de la tabla `pedidos`
 --
 ALTER TABLE `pedidos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT de la tabla `productos`
@@ -310,7 +322,7 @@ ALTER TABLE `reclamos`
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
 
 --
 -- Restricciones para tablas volcadas
