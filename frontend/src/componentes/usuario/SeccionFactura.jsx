@@ -84,6 +84,8 @@ function SeccionFactura() {
               localStorage.removeItem("carrito");
               localStorage.removeItem("costoEnvio");
               localStorage.removeItem("totalConEnvio");
+              localStorage.setItem('monto', total.toFixed(2));
+              localStorage.setItem('dni', data.payer.identification.number);
               setCarrito([]);
               navegar('/mensaje');
             } else {

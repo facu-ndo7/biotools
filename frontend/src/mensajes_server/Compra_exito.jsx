@@ -28,7 +28,11 @@ function Compra_exito() {
         </div>
 
         <div ref={targetRef} style={{ position: "absolute", left: "-9999px" }}>
-            <Factura />
+            <Factura
+             paciente={localStorage.getItem('paciente')}
+             monto={localStorage.getItem('monto')}
+             dni={localStorage.getItem('dni')}
+            />
         </div>
 
         </>
