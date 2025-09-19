@@ -9,7 +9,7 @@ function RecetarioFinal() {
   return (
     <>
       <div className="contenedor_final">
-        <h1 className="contenedor_final-saludo"><b>¡Listo!</b></h1>
+        <h1 className="contenedor_final-saludo"><b>¡Listo! Ya podes compartir tu recetario con {localStorage.getItem('paciente')}</b></h1>
       </div>
 
       <img 

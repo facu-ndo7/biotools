@@ -42,6 +42,7 @@ function RecetarioCreacion() {
   };
 
   const crearRecetario = async () => {
+    localStorage.setItem('paciente', paciente);
     await toPDF();
     navegar("finalizar");
   };
