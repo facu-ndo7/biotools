@@ -1,20 +1,25 @@
 import React from "react";
-import {useNavigate} from 'react-router-dom'
+import { useNavigate } from "react-router-dom";
 
-import Agregar from '../../iconos/ICONOS BIOTOOLS_AGREGAR AMARILLO.png'
+import Agregar from '../../iconos/ICONOS BIOTOOLS_AGREGAR AMARILLO.png';
 
-
-function RecetarioInicio () {
-
+function RecetarioInicio() {
     const navegar = useNavigate();
-    return(
+
+    return (
         <>
-        <div className="recetario-inicio">
-            <img className="recetario-inicio_btn" src={Agregar} onClick={() => navegar("crear")}/>
-            <p className="recetario-inicio_descripcion">Crear nuevas recomendaciones</p>
-        </div>
+            <div className="recetario-inicio">
+                <img
+                    className="recetario-inicio_btn"
+                    src={Agregar}
+                    onClick={() => navegar("crear")}
+                />
+                <p className="recetario-inicio_descripcion">
+                    Crear nuevas recomendaciones
+                </p>
+            </div>
         </>
-    )
+    );
 }
 
 export default RecetarioInicio;
