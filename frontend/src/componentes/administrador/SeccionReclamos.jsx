@@ -54,7 +54,7 @@ function SeccionReclamos() {
                         const estado = Swal.getPopup().querySelector('#opciones').value;
 
                         try {
-                            const res = await fetch('http://192.168.1.7/biotools/API/index.php/actualizar-reclamo', {
+                            const res = await fetch('https://www.biotools.store/API/index.php/actualizar-reclamo', {
                                 method: 'POST',
                                 headers: { 'Content-Type': 'application/json' },
                                 body: JSON.stringify({ id: reclamo.id, estado })

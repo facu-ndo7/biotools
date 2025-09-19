@@ -12,7 +12,7 @@ function SeccionReclamosYConsultas() {
 
     async function enviarReclamo(nombre, correo, asunto, descripcion) {
         try {
-            const peticion = await fetch('http://192.168.1.7/biotools/API/index.php/reclamos-ingresar', {
+            const peticion = await fetch('https://www.biotools.store/API/index.php/reclamos-ingresar', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({

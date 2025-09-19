@@ -28,7 +28,7 @@ function Pedidos({ pedido_id, cliente, estado, fecha, total, producto, cantidad,
             preConfirm: () => {
                 const nuevoEstado = document.getElementById('opciones').value;
 
-                fetch(`http://192.168.1.7/biotools/API/index.php/pedidos-actualizar/${pedido_id}`, {
+                fetch(`https://www.biotools.store/API/index.php/pedidos-actualizar/${pedido_id}`, {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
                     body: JSON.stringify({ estado: nuevoEstado })

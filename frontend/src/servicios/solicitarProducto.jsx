@@ -1,6 +1,6 @@
 export async function solicitarProductos(pagina = 1, limite = 8, busqueda = "") {
   try {
-    const url = new URL("http://192.168.1.7/biotools/API/index.php/productos-solicitar");
+    const url = new URL("https://www.biotools.store/API/index.php/productos-solicitar");
     url.searchParams.append("pagina", pagina);
     url.searchParams.append("limite", limite);
     if (busqueda) url.searchParams.append("busqueda", busqueda);
@@ -21,7 +21,7 @@ export async function solicitarProductos(pagina = 1, limite = 8, busqueda = "") 
 
 export async function solicitarProductosAdministrador() {
   try {
-    const peticion = await fetch('http://192.168.1.7/biotools/API/index.php/productos-solicitarAdministrador');
+    const peticion = await fetch('https://www.biotools.store/API/index.php/productos-solicitarAdministrador');
 
     if (!peticion.ok) throw new Error('Error al procesar la solicitud');
 
