@@ -6,7 +6,7 @@ $solicitud = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
 if (isset($rutas[$solicitud])) {
     require $rutas[$solicitud];
-} elseif (preg_match('#^/API/index.php/pedidos-actualizar/(\d+)#', $solicitud, $coincidencias)) {
+} elseif (preg_match('#^/biotools/API/index.php/pedidos-actualizar/(\d+)#', $solicitud, $coincidencias)) {
     $_GET['pedido_id'] = $coincidencias[1];
     require 'controladores/pedidos/actualizaciones/actualizar_pedido.php';
 } else {
