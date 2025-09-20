@@ -1635,6 +1635,16 @@ td[colspan="2"] {
   cursor: pointer;
 }
 
+.input-descripciones-color {
+  width: 125px;
+  margin-right: 5px;
+}
+
+.input-color-picker {
+  width: 100px;
+  text-align: center;
+}
+
 .componenteCliente-iconos_icono {
   width: 12%;
   height: 22px;

@@ -44,7 +44,7 @@ function SeccionFactura() {
         onReady: () => console.log('Brick listo'),
         onSubmit: async (data) => {
           try {
-            const solicitud = await fetch('http://192.168.1.7/biotools/API/index.php/pago-realizar', {
+            const solicitud = await fetch('http://192.168.1.15/biotools/API/index.php/pago-realizar', {
               method: 'POST',
               headers: { 
                 'Content-Type': 'application/json', 
@@ -84,6 +84,8 @@ function SeccionFactura() {
               localStorage.removeItem("carrito");
               localStorage.removeItem("costoEnvio");
               localStorage.removeItem("totalConEnvio");
+              localStorage.setItem('monto', total.toFixed(2));
+              localStorage.setItem('dni', data.payer.identification.number);
               setCarrito([]);
               navegar('/mensaje');
             } else {
@@ -114,7 +116,7 @@ function SeccionFactura() {
 
   const handleTransferencia = async () => {
   try {
-    const solicitud = await fetch('http://192.168.1.7/biotools/API/index.php/pago-realizar', {
+    const solicitud = await fetch('http://192.168.1.15/biotools/API/index.php/pago-realizar', {
       method: 'POST',
       headers: { 
         'Content-Type': 'application/json', 
@@ -166,7 +168,7 @@ function SeccionFactura() {
 
   const handleEfectivo = async () => {
   try {
-    const solicitud = await fetch('http://192.168.1.7/biotools/API/index.php/pago-realizar', {
+    const solicitud = await fetch('http://192.168.1.15/biotools/API/index.php/pago-realizar', {
       method: 'POST',
       headers: { 
         'Content-Type': 'application/json', 

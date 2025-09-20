@@ -51,7 +51,7 @@ export function Register() {
         }
 
         try {
-            const peticion = await fetch('http://192.168.1.7/biotools/API/index.php/usuarios-registrar', {
+            const peticion = await fetch('http://192.168.1.15/biotools/API/index.php/usuarios-registrar', {
                 method: 'POST',
                 headers: {'Content-type': 'application/json'},
                 credentials: 'include',
@@ -151,7 +151,7 @@ export function Login() {
 
     const verificar_usuario = async () => {
         try {
-            const peticion = await fetch('http://192.168.1.7/biotools/API/index.php/usuarios-verificar', {
+            const peticion = await fetch('http://192.168.1.15/biotools/API/index.php/usuarios-verificar', {
                 method: 'POST',
                 headers: {'Content-type': 'application/json'},
                 credentials: 'include',

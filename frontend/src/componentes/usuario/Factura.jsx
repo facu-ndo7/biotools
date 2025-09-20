@@ -1,6 +1,6 @@
 import React from "react";
 
-function Factura() {
+function Factura(paciente, monto, dni) {
   const fecha = new Date().toLocaleString();
 
   return (
@@ -11,10 +11,10 @@ function Factura() {
       </div>
 
       <div>
-        <h2>$xxxx</h2>
+        <h2>${monto}</h2>
 
-        <p>De: <b>a</b></p>
-        <p>CUIT/CUIL: <b>12</b></p>
+        <p>De: <b>{paciente}</b></p>
+        <p>DNI: <b>{dni}</b></p>
 
         <p>Para: <b>Maria Griselda Acosta</b></p>
         <p>CVU: <b>0000139300000011568625</b></p>
