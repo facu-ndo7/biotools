@@ -24,7 +24,7 @@ function Administrador() {
 
   async function solicitarPedidos() {
     try {
-      const solicitud = await fetch("https://www.biotools.store/API/index.php/pedidos-solicitar");
+      const solicitud = await fetch("http://192.168.1.15/biotools/API/index.php/pedidos-solicitar");
 
       if (!solicitud.ok) throw new Error("Error al procesar la solicitud");
 
