@@ -108,9 +108,7 @@ function RecetarioCreacion() {
         GUARDAR
       </button>
 
-      {/* <div ref={targetRef} style={{ position: "absolute", left: "-9999px" }}> */}
-
-      <div ref={targetRef}>
+      <div ref={targetRef} style={{ position: "absolute", left: "-9999px" }}>
         <Recetario 
           paciente={paciente} 
           implementacion={recomendaciones} 

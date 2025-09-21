@@ -2026,6 +2026,56 @@ td[colspan="2"] {
   border-radius: 10px;
 }
 
+.aviso_recetario {
+  font-style: italic;
+  font-size: 10px;
+  text-align: center;
+}
+
+.contenedor_mensajeRecetario {
+  border: solid 2px #FFC281;
+  width: 70%;
+  height: 40px;
+  margin: auto;
+  text-align: center;
+  padding-top: 2%;
+  border-radius: 40px;
+  margin-top: 20%;
+}
+
+.mensajeRecetario {
+  font-weight: bold;
+  color: #FFC281;
+}
+
+.footer_recetario {
+  margin-top: 15%;
+  background-color: #73C8BE;
+  color: #FFFFFF;
+  position: relative;
+  height: 60px;
+}
+.footer_recetario {
+  display: flex;        
+  justify-content: space-between;
+  align-items: flex-start; 
+  gap: 20px;       
+}
+
+.footer_recetario--seccion1,
+.footer_recetario--seccion2 {
+  margin-top: 4%;
+  flex: 1;
+}
+
+
+.informacion--secciones {
+  font-size: 9px;
+  font-weight: bold;
+  margin: 0px;
+  margin-left: 2%;
+}
+
 .recetarioCreacion_btn {
   background-color: #FFC281;
   color: #FFFFFF;
@@ -2062,7 +2112,7 @@ td[colspan="2"] {
   color: #FFFFFF;
   font-weight: bold;
   background-color: #73C8BE;
-  width: 70%;
+  width: 90%;
   margin: auto;
   padding-left: 4%;
   font-size: 16px;
@@ -2071,7 +2121,7 @@ td[colspan="2"] {
 
 .contenedor_herramientasSugeridas {
   background-color: #d4fffa8d;
-  width: 70%;
+  width: 90%;
   margin: auto;
   border-radius: 20px;
   margin-top: 3%;
