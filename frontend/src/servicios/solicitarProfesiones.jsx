@@ -1,6 +1,6 @@
 async function solicitarProfesiones() {
     try {
-        const peticion = await fetch("http://192.168.1.15/biotools/API/index.php/profesiones-solicitar");
+        const peticion = await fetch("https://www.biotools.store/API/index.php/profesiones-solicitar");
 
         if (!peticion.ok) throw new Error("Error al solicitar las profesiones");
 
