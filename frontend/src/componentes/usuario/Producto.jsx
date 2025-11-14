@@ -9,6 +9,7 @@ function Producto ({id, imagen, nombre, precio, profesion, clasificacion}) {
 
     function verMas () {
         navegar(`/ver-mas/${id}?profesion=${profesion}`);
+        window.location.reload();
     }
 
     return(

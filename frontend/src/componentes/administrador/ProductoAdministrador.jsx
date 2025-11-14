@@ -18,7 +18,7 @@ function ProductoAdministrador ({imagen, id, cantidad, nombre, descripcion, prec
             confirmButtonText: 'Sí, eliminarlo'
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch('http://192.168.1.15/biotools/API/index.php/productos-eliminar', {
+                fetch('https://www.biotools.store/API/index.php/productos-eliminar', {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
                     body: JSON.stringify({ id: parseInt(id) })
@@ -53,7 +53,7 @@ function ProductoAdministrador ({imagen, id, cantidad, nombre, descripcion, prec
     async function detallesProducto (producto_id) {
 
         try {
-            const solicitud_colores = await fetch('http://192.168.1.15/biotools/API/index.php/colores-solicitar', {
+            const solicitud_colores = await fetch('https://www.biotools.store/API/index.php/colores-solicitar', {
                 method: 'POST',
                 headers: {'Content-type':'application/json'},
                 body: JSON.stringify({
@@ -106,7 +106,7 @@ function ProductoAdministrador ({imagen, id, cantidad, nombre, descripcion, prec
                     return { id, nombre, cantidad };
                 });
 
-                fetch('http://192.168.1.15/biotools/API/index.php/productos-editar', {
+                fetch('https://www.biotools.store/API/index.php/productos-editar', {
                     method: 'POST',
                     headers: {'Content-Type':'application/json'},
                     body: JSON.stringify({

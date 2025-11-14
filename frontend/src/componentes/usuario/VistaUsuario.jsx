@@ -201,7 +201,7 @@ function Usuario() {
       <footer className='footer' id='contacto'>
         <img className='cabecera-imagen_logoFooter' src={BiotoolsFooter} alt="Logo Biotools Footer" />
 
-        <a href="https://wa.me/5493764420808" target="_blank" rel="noopener noreferrer">
+        <a href="https://wa.me/5493765040386" target="_blank" rel="noopener noreferrer">
           <img src={Whatsapp} className="redes_sociales" />
         </a>
 

@@ -62,7 +62,7 @@ function SeccionCarrito() {
 
   const finalizarCompra = async () => {
     try {
-      const peticion = await fetch('http://192.168.1.15/biotools/API/index.php/usuario-autenticar', {
+      const peticion = await fetch('https://www.biotools.store/API/index.php/usuario-autenticar', {
         method: 'GET',
         credentials: 'include'
       });
@@ -102,7 +102,7 @@ function SeccionCarrito() {
           <ProductoCarrito
             key={index}
             producto_id={producto.producto_id}
-            imagen={`http://192.168.1.15/biotools/API/controladores/productos/entradas/${producto.imagen}`}
+            imagen={`https://www.biotools.store/API/controladores/productos/entradas/${producto.imagen}`}
             nombre={producto.nombre || producto.producto}
             color={producto.color}
             cantidad={producto.cantidad}

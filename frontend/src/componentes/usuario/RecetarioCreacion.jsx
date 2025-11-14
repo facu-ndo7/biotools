@@ -11,7 +11,7 @@ function RecetarioCreacion() {
   const [recomendaciones, setRecomendaciones] = useState("");
   const [productosSeleccionados, setProductosSeleccionados] = useState([]);
 
-  const { toPDF, targetRef } = usePDF({ filename: `recetario-${paciente}.pdf` });
+  const { toPDF, targetRef } = usePDF({ filename: `recomendacion-${paciente}.pdf` });
 
   const navegar = useNavigate();
 
@@ -108,9 +108,7 @@ function RecetarioCreacion() {
         GUARDAR
       </button>
 
-      {/* <div ref={targetRef} style={{ position: "absolute", left: "-9999px" }}> */}
-
-      <div ref={targetRef}>
+      <div ref={targetRef} style={{ position: "absolute", left: "-9999px" }}>
         <Recetario 
           paciente={paciente} 
           implementacion={recomendaciones} 
