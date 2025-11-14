@@ -1,7 +1,11 @@
 <?php
+require __DIR__.'/vendor/autoload.php';
 require 'configuracion/headers.php';
 require 'controladores/pedidos/entradas/registrar_pedido.php';
 require 'controladores/productos/actualizaciones/descontar_stock.php';
+
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
 
 $data = json_decode(file_get_contents('php://input'), true);
 
@@ -61,6 +65,31 @@ if ($formaPago === 'tarjeta') {
     if ($json_response['status'] !== 'approved') {
         echo json_encode(['status'=>'error','message'=>'Pago no aprobado']);
         exit;
+    }
+
+    $mail = new PHPMailer(true);
+
+    try {
+        $mail->isSMTP();
+        $mail->Host = 'smtp.gmail.com';
+        $mail->SMTPAuth = true;
+        $mail->Username = 'bio.tools.misiones@gmail.com';
+        $mail->Password = 'contraseña_de_aplicación'; // pedirle a las chicas.
+
+        $mail->SMTPSecure = 'tls';
+        $mail->Port = 587;
+
+        $mail->setFrom('bio.tools.misiones@gmail.com', 'Biotools');
+        $mail->addAddress($data['payer']['email']);
+
+        $mail->isHTML(true);
+        $mail->Subject = 'Tu pedido fue realizado con éxito ✅.';
+        $mail->Body = "<h2>¡Gracias por tu compra, " . $cliente['nombre'] . "! Ya estamos preparándolo y pronto será tuyo 🥰🙌📦</h2>";
+
+        $mail->send();
+
+    } catch (Exception $e) {
+        error_log("Error enviando correo: {$mail->ErrorInfo}");
     }
 }
 
