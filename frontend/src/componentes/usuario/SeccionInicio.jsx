@@ -102,7 +102,7 @@ function SeccionInicio() {
     <Producto
       key={producto.id}
       id={producto.id}
-      imagen={`https://www.biotools.store/API/controladores/productos/entradas/${producto.imagen}`}
+      imagen={`http://192.168.1.25/biotools/API/controladores/productos/entradas/${producto.imagen}`}
       nombre={producto.nombre}
       precio={producto.precio}
       profesion={producto.profesion}

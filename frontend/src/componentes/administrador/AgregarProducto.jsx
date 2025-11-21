@@ -65,7 +65,7 @@ function AgregarProducto() {
 
 
   const solicitarProfesiones = () => {
-    fetch('https://www.biotools.store/API/index.php/profesiones-solicitar')
+    fetch('http://192.168.1.25/biotools/API/index.php/profesiones-solicitar')
     .then (solicitud => {
       if (!solicitud.ok) throw new Error('Error al procesar la solicitud');
 
@@ -143,7 +143,7 @@ function AgregarProducto() {
   });
 
   if (profesion) {
-    fetch("https://www.biotools.store/API/index.php/profesiones-agregar", {
+    fetch("http://192.168.1.25/biotools/API/index.php/profesiones-agregar", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ nombre: profesion }),
@@ -178,7 +178,7 @@ function AgregarProducto() {
   if (!confirmacion.isConfirmed) return;
 
   try {
-    const peticion = await fetch("https://www.biotools.store/API/index.php/profesiones-eliminar", {
+    const peticion = await fetch("http://192.168.1.25/biotools/API/index.php/profesiones-eliminar", {
       method: "POST",
       headers: { "Content-type": "application/json" },
       body: JSON.stringify({ id: parseInt(profesion_id) }),
@@ -225,7 +225,7 @@ function AgregarProducto() {
       profesionesRelacionadas: profesionesSeleccionadas,
       clasificaciones: clasificacionesSeleccionadas,
     };
-    fetch("https://www.biotools.store/API/index.php/productos-agregar", {
+    fetch("http://192.168.1.25/biotools/API/index.php/productos-agregar", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(datos),

@@ -40,7 +40,7 @@ function Recetario({ paciente, implementacion, productos }) {
       <div className="footer_recetario">
         <div className="footer_recetario--seccion1">
           <p className="informacion--secciones">BIO.TOOLS</p>
-          <p className="informacion--secciones">https://www.biotools.store/</p>
+          <p className="informacion--secciones">/API/</p>
         </div>
 
         <div className="footer_recetario--seccion2">
