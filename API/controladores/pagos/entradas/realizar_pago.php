@@ -26,6 +26,7 @@ if ($formaPago === 'tarjeta') {
     }
 
     $access_token = "APP_USR-4562333845068205-090209-a860a159da59ece4f375d0883b5c5c83-302520975";
+    
     $ch = curl_init();
     curl_setopt($ch, CURLOPT_HTTPHEADER, [
         "Content-Type: application/json",
@@ -74,7 +75,7 @@ if ($formaPago === 'tarjeta') {
         $mail->Host = 'smtp.gmail.com';
         $mail->SMTPAuth = true;
         $mail->Username = 'bio.tools.misiones@gmail.com';
-        $mail->Password = 'contraseña_de_aplicación'; // pedirle a las chicas.
+        $mail->Password = 'nflpkcoibalmsfwy';
 
         $mail->SMTPSecure = 'tls';
         $mail->Port = 587;
