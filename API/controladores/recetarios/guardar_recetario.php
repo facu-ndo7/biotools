@@ -10,7 +10,7 @@ if (!file_exists($uploadDir)) {
 
 $log = fopen("log.txt", "a");
 
-fwrite($log, "---- NUEVO INTENTO ----\n");
+fwrite($log, "---- NUEVO INTENTO ---\n");
 
 // Debug: ver si llegó el archivo
 if (!isset($_FILES["pdf"])) {
