@@ -76,7 +76,7 @@ function RecetarioCreacion() {
 
 
   const crearRecetario = async () => {
-
+  localStorage.setItem('paciente', paciente);
   const pacienteLimpio = paciente.replace(/\s+/g, "");
   const blob = await generarPDF();
 
