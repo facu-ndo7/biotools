@@ -20,6 +20,7 @@ $rutas = [
     '/biotools/API/index.php/profesiones-eliminar'    => 'controladores/profesiones/actualizaciones/eliminar_profesiones.php',
     '/biotools/API/index.php/reclamos-ingresar'       => 'controladores/reclamos/entradas/registrar_reclamo.php',
     '/biotools/API/index.php/reclamos-solicitar'      => 'controladores/reclamos/salidas/enviar_reclamos.php',
-    '/biotools/API/index.php/actualizar-reclamo'      => 'controladores/reclamos/actualizaciones/actualizar_estado.php'
+    '/biotools/API/index.php/actualizar-reclamo'      => 'controladores/reclamos/actualizaciones/actualizar_estado.php',
+    '/biotools/API/index.php/guardar-recetario'       => 'controladores/recetarios/guardar_recetario.php'
 ];
 ?>
