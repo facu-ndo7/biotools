@@ -17,7 +17,7 @@ function RecetarioFinal() {
         className="logo_whatsapp"
         alt="WhatsApp"
         onClick={() => window.open(
-          "https://api.whatsapp.com/send?text=Hola%20👋,%20te%20envío%20unas%20indicaciones%20con%20ejercicios%20recomendados%20para%20que%20puedas%20realizarlos%20en%20casa%20✨.%0A%0ASi%20te%20falta%20algún%20elemento,%20puedes%20conseguirlo%20fácilmente%20en%20la%20tienda%20online%20de%20Biotools%20🛒%20👉%20www.biotools.store",
+          `https://api.whatsapp.com/send?text=Hola%20👋,%20te%20envío%20unas%20indicaciones%20con%20ejercicios%20recomendados%20para%20que%20puedas%20realizarlos%20en%20casa%20✨%20${localStorage.getItem('url_recetario')}.%0A%0ASi%20te%20falta%20algún%20elemento,%20puedes%20conseguirlo%20fácilmente%20en%20la%20tienda%20online%20de%20Biotools%20🛒%20👉%20www.biotools.store`,
           "_blank"
         )}
       />
